@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recycling - Apexpoint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ─────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top Bar ──────────────────────────────────────── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0d0d10;
+  border-bottom: 1px solid #1a1a1f;
+  padding: 0 32px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar-left { display: flex; align-items: center; gap: 20px; }
+.back-link {
+  color: #667;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.back-link:hover { color: #4fc3f7; }
+.top-bar-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+}
+.top-bar-breadcrumb {
+  font-size: 13px;
+  color: #445;
+}
+.top-bar-breadcrumb span { color: #e0e0e0; font-weight: 600; }
+.top-bar-right { display: flex; align-items: center; gap: 16px; }
+.top-bar-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #556;
+}
+.top-bar-user {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: #1e1e24;
+  border: 1px solid #2a2a30;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4fc3f7;
+}
+
+/* ── Page Header ──────────────────────────────────── */
+.page-header {
+  padding: 24px 32px 0;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.page-header-sub {
+  font-size: 14px;
+  color: #556;
+  margin-bottom: 20px;
+}
+.page-header-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: #111115;
+  border: 1px solid #1c1c22;
+  border-radius: 10px;
+  padding: 14px 20px;
+  min-width: 140px;
+}
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 4px;
+}
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+.stat-value.orange { color: #ffa726; }
+.stat-value.green { color: #66bb6a; }
+.stat-value.blue { color: #4fc3f7; }
+.stat-value.red { color: #ef5350; }
+
+/* ── Tabs ─────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #1c1c22;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.tab {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #556;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab:hover { color: #aab; }
+.tab.active {
+  color: #ffa726;
+  border-bottom-color: #ffa726;
+}
+.tab .tab-count {
+  background: rgba(255,167,38,0.15);
+  color: #ffa726;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.tab.active .tab-count {
+  background: rgba(255,167,38,0.25);
+}
+.tab:not(.active) .tab-count {
+  background: rgba(255,255,255,0.05);
+  color: #556;
+}
+
+/* ── Filter Bar ───────────────────────────────────── */
+.filter-bar {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #111115;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.filter-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #445;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.filter-btn {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: #889;
+  background: #141418;
+  border: 1px solid #222228;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: #333; color: #bbc; }
+.filter-btn.active {
+  background: rgba(255,167,38,0.1);
+  border-color: rgba(255,167,38,0.3);
+  color: #ffa726;
+}
+select.filter-select {
+  padding: 7px 28px 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: #889;
+  background: #141418;
+  border: 1px solid #222228;
+  border-radius: 6px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23667' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  outline: none;
+  transition: all 0.15s;
+}
+select.filter-select:hover { border-color: #333; color: #bbc; }
+select.filter-select option { background: #141418; color: #ccc; }
+.search-box {
+  padding: 7px 12px 7px 32px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  color: #ccc;
+  background: #141418;
+  border: 1px solid #222228;
+  border-radius: 6px;
+  outline: none;
+  width: 200px;
+  transition: all 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Ccircle cx='6' cy='6' r='4.5' stroke='%23556' stroke-width='1.5'/%3E%3Cpath d='M9.5 9.5L13 13' stroke='%23556' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+}
+.search-box:focus { border-color: #ffa726; background-color: #18181e; }
+.search-box::placeholder { color: #445; }
+.filter-spacer { flex: 1; }
+.clear-filters-btn {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: #ef5350;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.clear-filters-btn:hover { background: rgba(239,83,80,0.08); border-color: rgba(239,83,80,0.2); }
+
+/* ── Bulk Action Toolbar ──────────────────────────── */
+.bulk-bar {
+  position: sticky;
+  top: 52px;
+  z-index: 90;
+  background: #1a1a2e;
+  border-bottom: 1px solid #26264a;
+  padding: 10px 32px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  animation: bulkSlideIn 0.2s ease;
+}
+.bulk-bar.visible { display: flex; }
+@keyframes bulkSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.bulk-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffa726;
+  padding: 6px 14px;
+  background: rgba(255,167,38,0.12);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.bulk-divider {
+  width: 1px;
+  height: 28px;
+  background: #26264a;
+}
+.bulk-btn {
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.bulk-btn.primary {
+  background: #ffa726;
+  color: #0a0a0a;
+  border: none;
+}
+.bulk-btn.primary:hover { background: #ffb74d; }
+.bulk-btn.secondary {
+  background: rgba(255,255,255,0.06);
+  color: #ccd;
+  border: 1px solid #2a2a3a;
+}
+.bulk-btn.secondary:hover { background: rgba(255,255,255,0.1); border-color: #3a3a4a; }
+.bulk-btn.cancel {
+  background: transparent;
+  color: #778;
+  border: 1px solid transparent;
+  margin-left: auto;
+}
+.bulk-btn.cancel:hover { color: #ef5350; }
+.bulk-btn svg { width: 14px; height: 14px; }
+
+/* ── Table Container ──────────────────────────────── */
+.table-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px 60px;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table thead th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #445;
+  padding: 12px 12px;
+  text-align: left;
+  border-bottom: 1px solid #1a1a1f;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: #0a0a0a;
+  user-select: none;
+}
+.data-table thead th:first-child { padding-left: 16px; width: 40px; }
+.data-table tbody tr {
+  border-bottom: 1px solid #111115;
+  transition: background 0.1s;
+}
+.data-table tbody tr:hover { background: #111118; }
+.data-table tbody tr.selected { background: rgba(255,167,38,0.04); }
+.data-table tbody td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.data-table tbody td:first-child { padding-left: 16px; }
+
+/* ── Checkbox ─────────────────────────────────────── */
+.cb-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cb-wrap input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #333;
+  border-radius: 3px;
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+}
+.cb-wrap input[type="checkbox"]:checked {
+  background: #ffa726;
+  border-color: #ffa726;
+}
+.cb-wrap input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 5px;
+  width: 4px; height: 8px;
+  border: solid #0a0a0a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cb-wrap input[type="checkbox"]:hover { border-color: #555; }
+
+/* ── Vehicle Cell ─────────────────────────────────── */
+.vehicle-cell { display: flex; align-items: center; gap: 12px; }
+.vehicle-thumb {
+  width: 52px;
+  height: 38px;
+  border-radius: 6px;
+  background: #1a1a1f;
+  border: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.vehicle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vehicle-info { display: flex; flex-direction: column; gap: 1px; }
+.vehicle-name { font-weight: 600; color: #e0e0e0; font-size: 13px; }
+.vehicle-vin { font-family: 'Space Mono', monospace; font-size: 10px; color: #445; }
+
+/* ── REGO Cell ────────────────────────────────────── */
+.rego-cell { display: flex; flex-direction: column; gap: 2px; }
+.rego-plate {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffa726;
+  background: rgba(255,167,38,0.08);
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  letter-spacing: 1px;
+}
+.rego-state { font-size: 11px; color: #556; }
+
+/* ── Status Badge ─────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.status-undismantled { background: rgba(239,83,80,0.1); color: #ef5350; }
+.status-undismantled .dot { background: #ef5350; }
+.status-dismantling { background: rgba(255,167,38,0.1); color: #ffa726; }
+.status-dismantling .dot { background: #ffa726; }
+.status-dismantled { background: rgba(102,187,106,0.1); color: #66bb6a; }
+.status-dismantled .dot { background: #66bb6a; }
+.status-awaiting { background: rgba(79,195,247,0.1); color: #4fc3f7; }
+.status-awaiting .dot { background: #4fc3f7; }
+
+/* ── Counts & Tags ────────────────────────────────── */
+.count-chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #889;
+  background: #141418;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid #1c1c22;
+}
+
+/* ── Action Buttons ───────────────────────────────── */
+.action-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: #889;
+  background: #141418;
+  border: 1px solid #222228;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.action-btn:hover { border-color: #4fc3f7; color: #4fc3f7; }
+
+/* ── Tab Content ──────────────────────────────────── */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── Completed Tab Styling ────────────────────────── */
+.completed-table tbody tr { opacity: 0.65; }
+.completed-table tbody tr:hover { opacity: 0.85; }
+
+/* ── Empty State (for completed tab) ──────────────── */
+.completed-summary {
+  display: flex;
+  gap: 16px;
+  padding: 16px 32px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.completed-stat {
+  background: #111115;
+  border: 1px solid #1a1a1f;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 12px;
+  color: #667;
+}
+.completed-stat strong {
+  color: #66bb6a;
+  font-size: 18px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ── Row Highlight on Select ──────────────────────── */
+.data-table tbody tr.selected {
+  background: rgba(255,167,38,0.06);
+  border-left: 2px solid #ffa726;
+}
+
+/* ── Info Text / Descriptions (subtle contextual info) */
+.page-description {
+  font-size: 13px;
+  color: #667;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  max-width: 720px;
+}
+.tab-description {
+  font-size: 12px;
+  color: #556;
+  padding: 10px 32px 0;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.filter-helper {
+  font-size: 11px;
+  color: #4a4a5a;
+  padding: 0 32px 4px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.bulk-info {
+  font-size: 11px;
+  color: #778899;
+  font-style: italic;
+  margin-left: 4px;
+}
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 32px 4px;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-size: 11px;
+  color: #556;
+}
+.status-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.status-legend-item .legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-legend-item .legend-dot.red { background: #ef5350; }
+.status-legend-item .legend-dot.orange { background: #ffa726; }
+.status-legend-item .legend-dot.green { background: #66bb6a; }
+.column-hint {
+  font-size: 9px;
+  color: #445;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  display: block;
+  margin-top: 2px;
+  font-family: 'DM Sans', sans-serif;
+}
+.tip-banner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  font-size: 12px;
+  color: #5a6a7a;
+  border-top: 1px solid #111115;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tip-banner .tip-icon {
+  flex-shrink: 0;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 1200px) {
+  .top-bar, .page-header, .filter-bar, .table-container, .bulk-bar, .tabs, .completed-summary,
+  .tab-description, .filter-helper, .status-legend, .tip-banner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .page-header-stats { flex-wrap: wrap; }
+  .status-legend { gap: 10px; }
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #333; }
+
+/* ── Table Row Number ─────────────────────────────── */
+.row-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #333;
+  width: 20px;
+  text-align: right;
+  padding-right: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- ── Top Bar ──────────────────────────────────────── -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="../index.html" class="back-link">&larr; Back</a>
+    <div class="top-bar-logo">Apexpoint</div>
+    <div class="top-bar-breadcrumb">/ <span>Recycling</span></div>
+  </div>
+  <div class="top-bar-right">
+    <div class="top-bar-time" id="clock"></div>
+    <div class="top-bar-user">MK</div>
+  </div>
+</div>
+
+<!-- ── Page Header ─────────────────────────────────── -->
+<div class="page-header">
+  <h1>Recycling</h1>
+  <div class="page-header-sub">Bulk operations for vehicle dismantling workflow &mdash; process 20-40 vehicles per day</div>
+  <p class="page-description">Your daily workspace for processing vehicles. Select multiple vehicles to change status, print labels, or assign to containers in bulk. Completed vehicles automatically move to the &lsquo;Completed&rsquo; tab to keep your workspace clean.</p>
+  <div class="page-header-stats">
+    <div class="stat-card">
+      <div class="stat-label">Total Active</div>
+      <div class="stat-value">27</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Undismantled</div>
+      <div class="stat-value red">8</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Dismantling</div>
+      <div class="stat-value orange">11</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Dismantled</div>
+      <div class="stat-value green">8</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completed Today</div>
+      <div class="stat-value blue">5</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Tabs ─────────────────────────────────────────── -->
+<div class="tabs">
+  <div class="tab active" data-tab="in-progress">
+    In Progress
+    <span class="tab-count">27</span>
+  </div>
+  <div class="tab" data-tab="completed">
+    Completed
+    <span class="tab-count">143</span>
+  </div>
+</div>
+
+<!-- ── Tab Descriptions ────────────────────────────── -->
+<div class="tab-description" id="tab-desc-in-progress">Vehicles currently being processed in the yard. Use checkboxes to select multiple vehicles for bulk actions.</div>
+<div class="tab-description" id="tab-desc-completed" style="display:none;">Vehicles that have finished processing. Search by date or browse history.</div>
+
+<!-- ── Filter Bar ──────────────────────────────────── -->
+<div class="filter-helper">Filter by date, status, or brand to find specific vehicles. Tip: Use &lsquo;Today&rsquo; to see only today&rsquo;s work.</div>
+<div class="filter-bar">
+  <div class="filter-group">
+    <span class="filter-label">Date</span>
+    <button class="filter-btn active" onclick="setDateFilter(this)">Today</button>
+    <button class="filter-btn" onclick="setDateFilter(this)">This Week</button>
+    <button class="filter-btn" onclick="setDateFilter(this)">This Month</button>
+    <button class="filter-btn" onclick="setDateFilter(this)">Custom</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Status</span>
+    <select class="filter-select">
+      <option>All Statuses</option>
+      <option>Undismantled</option>
+      <option>Dismantling</option>
+      <option>Dismantled</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Brand</span>
+    <select class="filter-select">
+      <option>All Brands</option>
+      <option>Toyota</option>
+      <option>Holden</option>
+      <option>Ford</option>
+      <option>Mazda</option>
+      <option>Hyundai</option>
+      <option>Nissan</option>
+      <option>Mitsubishi</option>
+      <option>Kia</option>
+      <option>Subaru</option>
+      <option>Honda</option>
+    </select>
+  </div>
+  <input type="text" class="search-box" placeholder="Search REGO / VIN...">
+  <div class="filter-spacer"></div>
+  <button class="clear-filters-btn" onclick="clearFilters()">Clear Filters</button>
+</div>
+
+<!-- ── Status Legend ───────────────────────────────── -->
+<div class="status-legend">
+  <span class="status-legend-item"><span class="legend-dot red"></span> Undismantled = Not yet started</span>
+  <span class="status-legend-item"><span class="legend-dot orange"></span> Dismantling = Work in progress</span>
+  <span class="status-legend-item"><span class="legend-dot green"></span> Dismantled = Ready for next step</span>
+</div>
+
+<!-- ── Bulk Action Toolbar ─────────────────────────── -->
+<div class="bulk-bar" id="bulkBar">
+  <div class="bulk-count" id="bulkCount">0 selected</div>
+  <span class="bulk-info">Selected vehicles will be affected. Choose an action below.</span>
+  <div class="bulk-divider"></div>
+  <button class="bulk-btn primary" onclick="bulkAction('status')">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2v12"/></svg>
+    Change Status
+  </button>
+  <button class="bulk-btn secondary" onclick="bulkAction('print')">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="10" height="7" rx="1"/><path d="M3 9H1.5a1 1 0 01-1-1V4.5a1 1 0 011-1h13a1 1 0 011 1V8a1 1 0 01-1 1H13"/><path d="M5 3.5V1.5h6v2"/></svg>
+    Print Labels
+  </button>
+  <button class="bulk-btn secondary" onclick="bulkAction('container')">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="14" height="10" rx="1.5"/><path d="M1 7h14M5 7v7M11 7v7"/></svg>
+    Assign Container
+  </button>
+  <button class="bulk-btn cancel" onclick="clearSelection()">Cancel</button>
+</div>
+
+<!-- ============================================= -->
+<!-- ── TAB: In Progress ──────────────────────── -->
+<!-- ============================================= -->
+<div class="tab-content active" id="tab-in-progress">
+  <div class="table-container">
+    <table class="data-table" id="mainTable">
+      <thead>
+        <tr>
+          <th><div class="cb-wrap"><input type="checkbox" id="selectAll" onchange="toggleAll(this)"></div></th>
+          <th></th>
+          <th>Vehicle</th>
+          <th>Rego</th>
+          <th>Status</th>
+          <th>Labels<span class="column-hint">Dismantling label tags attached to the vehicle</span></th>
+          <th>Parts<span class="column-hint">Number of parts catalogued from this vehicle</span></th>
+          <th>Updated</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Row 1 -->
+        <tr data-id="1">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">1</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2019 Toyota HiLux SR5</span>
+                <span class="vehicle-vin">JTFDT4GN7KJ012345</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">BZ 41 WQ</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 2 -->
+        <tr data-id="2">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">2</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2017 Holden Commodore VF II</span>
+                <span class="vehicle-vin">6G1EK5E38HL543210</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">1MK 9PA</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">12</span></td>
+          <td><span class="count-chip">34</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 3 -->
+        <tr data-id="3">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">3</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2015 Ford Ranger XLT</span>
+                <span class="vehicle-vin">MNAUMFF55GW678901</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">567 XYZ</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">24</span></td>
+          <td><span class="count-chip">67</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 4 -->
+        <tr data-id="4">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">4</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2020 Mazda CX-5 Touring</span>
+                <span class="vehicle-vin">JM3KFBCM5L0234567</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">DJR 180</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">8</span></td>
+          <td><span class="count-chip">21</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 5 -->
+        <tr data-id="5">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">5</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2014 Hyundai i30 Active</span>
+                <span class="vehicle-vin">KMHD35LH5EU345678</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">7GF 12B</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 6 -->
+        <tr data-id="6">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">6</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2018 Nissan Navara ST-X</span>
+                <span class="vehicle-vin">JN1TBNT31Z0456789</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">CE 32 HH</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">6</span></td>
+          <td><span class="count-chip">18</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 7 -->
+        <tr data-id="7">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">7</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2016 Mitsubishi Triton GLX</span>
+                <span class="vehicle-vin">MMBJNKB40GD567890</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">1QA 2WS</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">18</span></td>
+          <td><span class="count-chip">52</span></td>
+          <td style="color:#556; font-size:12px;">25 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 8 -->
+        <tr data-id="8">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">8</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2021 Kia Sportage GT-Line</span>
+                <span class="vehicle-vin">KNAPH81C6L7678901</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">893 KLM</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 9 -->
+        <tr data-id="9">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">9</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2013 Subaru Forester XT</span>
+                <span class="vehicle-vin">JF2SJGDC5DH789012</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">SFC 247</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">14</span></td>
+          <td><span class="count-chip">41</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 10 -->
+        <tr data-id="10">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">10</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2019 Honda CR-V VTi-S</span>
+                <span class="vehicle-vin">JHLRM4H73KC890123</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">8AB 33C</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">3</span></td>
+          <td><span class="count-chip">9</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 11 -->
+        <tr data-id="11">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">11</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2016 Toyota Corolla Ascent</span>
+                <span class="vehicle-vin">JTDKN3DU3G0901234</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">DX 92 KF</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">20</span></td>
+          <td><span class="count-chip">58</span></td>
+          <td style="color:#556; font-size:12px;">25 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 12 -->
+        <tr data-id="12">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">12</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2018 Ford Everest Trend</span>
+                <span class="vehicle-vin">MNAUMFF55JW012345</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">3ED 7FG</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 13 -->
+        <tr data-id="13">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">13</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2020 Mazda BT-50 XTR</span>
+                <span class="vehicle-vin">MM7UD8YC1L0123456</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">456 NOP</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">10</span></td>
+          <td><span class="count-chip">28</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 14 -->
+        <tr data-id="14">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">14</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2015 Holden Colorado LTZ</span>
+                <span class="vehicle-vin">MMM136MD3FH234567</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">GWN 519</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">22</span></td>
+          <td><span class="count-chip">61</span></td>
+          <td style="color:#556; font-size:12px;">24 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 15 -->
+        <tr data-id="15">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">15</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2017 Nissan X-Trail ST-L</span>
+                <span class="vehicle-vin">JN1TBNT31Z0345678</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">9HJ 44D</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">5</span></td>
+          <td><span class="count-chip">15</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 16 -->
+        <tr data-id="16">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">16</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2022 Toyota RAV4 GXL Hybrid</span>
+                <span class="vehicle-vin">JTMAB3FV0N5456789</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">AK 78 MN</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 17 -->
+        <tr data-id="17">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">17</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2014 Mitsubishi Outlander LS</span>
+                <span class="vehicle-vin">JA4AZ3A39EZ567890</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">5RR 6TT</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">16</span></td>
+          <td><span class="count-chip">44</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 18 -->
+        <tr data-id="18">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">18</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2019 Hyundai Tucson Elite</span>
+                <span class="vehicle-vin">KMHJ3814AKU678901</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">789 QRS</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">19</span></td>
+          <td><span class="count-chip">55</span></td>
+          <td style="color:#556; font-size:12px;">25 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 19 -->
+        <tr data-id="19">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">19</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2016 Ford Focus Titanium</span>
+                <span class="vehicle-vin">1FAHP3H2XGL789012</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">TFN 381</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 20 -->
+        <tr data-id="20">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">20</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2021 Kia Cerato Sport</span>
+                <span class="vehicle-vin">KNAFK4A67L5890123</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">2WE 55F</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">7</span></td>
+          <td><span class="count-chip">19</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 21 -->
+        <tr data-id="21">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">21</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2018 Subaru WRX Premium</span>
+                <span class="vehicle-vin">JF1VA1E63H9901234</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">FF 14 GG</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">15</span></td>
+          <td><span class="count-chip">43</span></td>
+          <td style="color:#556; font-size:12px;">24 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 22 -->
+        <tr data-id="22">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">22</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2020 Toyota LandCruiser Prado GXL</span>
+                <span class="vehicle-vin">JTEBH9FJ5LK012345</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">8YY 3ZZ</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">4</span></td>
+          <td><span class="count-chip">12</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 23 -->
+        <tr data-id="23">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">23</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2015 Honda Civic VTi-S</span>
+                <span class="vehicle-vin">2HGFC2F53FH123456</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">321 UVW</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 24 -->
+        <tr data-id="24">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">24</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2017 Nissan Patrol Ti</span>
+                <span class="vehicle-vin">JN1TENY62Z0234567</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">NPT 762</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">9</span></td>
+          <td><span class="count-chip">26</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 25 -->
+        <tr data-id="25">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">25</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2013 Toyota Camry Altise</span>
+                <span class="vehicle-vin">6T1BF3EK5DU345678</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">4KL 88M</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Dismantled</span></td>
+          <td><span class="count-chip">21</span></td>
+          <td><span class="count-chip">63</span></td>
+          <td style="color:#556; font-size:12px;">23 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 26 -->
+        <tr data-id="26">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">26</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2019 Holden Trax LTZ</span>
+                <span class="vehicle-vin">KL7CJLSB7KB456789</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">HH 55 JJ</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-undismantled"><span class="dot"></span>Undismantled</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td><span class="count-chip">0</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+        <!-- Row 27 -->
+        <tr data-id="27">
+          <td><div class="cb-wrap"><input type="checkbox" class="row-cb" onchange="onRowCheck()"></div></td>
+          <td><span class="row-num">27</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2021 Mazda 3 G25 Evolve</span>
+                <span class="vehicle-vin">3MZBPBCM5LM567890</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">6UU 9VV</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantling"><span class="dot"></span>Dismantling</span></td>
+          <td><span class="count-chip">2</span></td>
+          <td><span class="count-chip">6</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td><button class="action-btn">Detail</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================= -->
+<!-- ── TAB: Completed ────────────────────────── -->
+<!-- ============================================= -->
+<div class="tab-content" id="tab-completed">
+  <div class="completed-summary">
+    <div class="completed-stat"><strong>143</strong>Total Completed</div>
+    <div class="completed-stat"><strong>5</strong>Completed Today</div>
+    <div class="completed-stat"><strong>27</strong>This Week</div>
+    <div class="completed-stat"><strong>89</strong>This Month</div>
+  </div>
+  <div class="table-container">
+    <table class="data-table completed-table">
+      <thead>
+        <tr>
+          <th style="width:40px;"></th>
+          <th>Vehicle</th>
+          <th>Rego</th>
+          <th>Status</th>
+          <th>Labels<span class="column-hint">Dismantling label tags attached to the vehicle</span></th>
+          <th>Parts<span class="column-hint">Number of parts catalogued from this vehicle</span></th>
+          <th>Completed</th>
+          <th>Destination</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="row-num">1</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2012 Toyota HiAce LWB</span>
+                <span class="vehicle-vin">JTFHX5BN7C0111222</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">WW 12 XX</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">26</span></td>
+          <td><span class="count-chip">72</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">2</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2014 Ford Territory Titanium</span>
+                <span class="vehicle-vin">6FPAAAJ6XEG333444</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">4MM 5NN</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">30</span></td>
+          <td><span class="count-chip">81</span></td>
+          <td style="color:#556; font-size:12px;">27 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Overseas</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">3</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2016 Hyundai Santa Fe Active</span>
+                <span class="vehicle-vin">KM8SRDHF1GU555666</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">234 BCD</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">18</span></td>
+          <td><span class="count-chip">49</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">4</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2011 Mitsubishi Pajero Exceed</span>
+                <span class="vehicle-vin">JMYLYV97WBJ777888</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">PJR 401</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">24</span></td>
+          <td><span class="count-chip">68</span></td>
+          <td style="color:#556; font-size:12px;">26 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Overseas</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">5</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2013 Nissan Pulsar ST</span>
+                <span class="vehicle-vin">3N1AB7AP7DL999000</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">6PP 77Q</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">14</span></td>
+          <td><span class="count-chip">38</span></td>
+          <td style="color:#556; font-size:12px;">25 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">6</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2017 Kia Sorento Si</span>
+                <span class="vehicle-vin">KNMAT2MV3HP112233</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">SS 28 TT</span><span class="rego-state">NSW</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">20</span></td>
+          <td><span class="count-chip">54</span></td>
+          <td style="color:#556; font-size:12px;">25 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Overseas</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">7</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2015 Subaru Liberty 2.5i</span>
+                <span class="vehicle-vin">4S3BNAA63F3445566</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">7AA 8BB</span><span class="rego-state">VIC</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">16</span></td>
+          <td><span class="count-chip">46</span></td>
+          <td style="color:#556; font-size:12px;">24 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">8</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2018 Honda HR-V VTi-S</span>
+                <span class="vehicle-vin">JHMRU6870JC778899</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">567 EFG</span><span class="rego-state">QLD</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">22</span></td>
+          <td><span class="count-chip">59</span></td>
+          <td style="color:#556; font-size:12px;">24 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Overseas</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">9</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚗</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2010 Toyota Aurion AT-X</span>
+                <span class="vehicle-vin">6T1BD3EK1AU990011</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">AUR 330</span><span class="rego-state">SA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">28</span></td>
+          <td><span class="count-chip">76</span></td>
+          <td style="color:#556; font-size:12px;">23 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+        <tr>
+          <td><span class="row-num">10</span></td>
+          <td>
+            <div class="vehicle-cell">
+              <div class="vehicle-thumb">🚙</div>
+              <div class="vehicle-info">
+                <span class="vehicle-name">2016 Ford Falcon XR6</span>
+                <span class="vehicle-vin">6FPAAAJ6XGG223344</span>
+              </div>
+            </div>
+          </td>
+          <td><div class="rego-cell"><span class="rego-plate">1CC 2DD</span><span class="rego-state">WA</span></div></td>
+          <td><span class="status-badge status-dismantled"><span class="dot"></span>Complete</span></td>
+          <td><span class="count-chip">32</span></td>
+          <td><span class="count-chip">88</span></td>
+          <td style="color:#556; font-size:12px;">22 Feb 2026</td>
+          <td style="color:#556; font-size:12px;">Scrap Metal</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── Tip Banner ─────────────────────────────────── -->
+<div class="tip-banner">
+  <span class="tip-icon">&#128161;</span>
+  <span>Tip: Press Ctrl+A to select all vehicles. Click &lsquo;Print Labels&rsquo; to print directly without downloading.</span>
+</div>
+
+<!-- ── Footer ──────────────────────────────────────── -->
+<div style="max-width:1600px; margin:0 auto; padding:20px 32px 40px; border-top:1px solid #111115; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#334;">
+  <span>Apexpoint Prototype &mdash; Recycling Module</span>
+  <span>27 vehicles in progress &middot; 143 completed this month</span>
+</div>
+
+<!-- ── JavaScript ──────────────────────────────────── -->
+<script>
+// ── Clock ──
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  document.getElementById('clock').textContent = h + ':' + m + ':' + s;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ── Tabs ──
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    // Toggle tab descriptions
+    document.querySelectorAll('[id^="tab-desc-"]').forEach(d => d.style.display = 'none');
+    var descEl = document.getElementById('tab-desc-' + this.dataset.tab);
+    if (descEl) descEl.style.display = 'block';
+    // Clear selection when switching tabs
+    clearSelection();
+  });
+});
+
+// ── Select All ──
+function toggleAll(el) {
+  const checkboxes = document.querySelectorAll('#mainTable .row-cb');
+  checkboxes.forEach(cb => {
+    cb.checked = el.checked;
+    const row = cb.closest('tr');
+    if (el.checked) {
+      row.classList.add('selected');
+    } else {
+      row.classList.remove('selected');
+    }
+  });
+  updateBulkBar();
+}
+
+// ── Row Check ──
+function onRowCheck() {
+  const cb = event.target;
+  const row = cb.closest('tr');
+  if (cb.checked) {
+    row.classList.add('selected');
+  } else {
+    row.classList.remove('selected');
+  }
+  // Update select-all state
+  const allCbs = document.querySelectorAll('#mainTable .row-cb');
+  const allChecked = Array.from(allCbs).every(c => c.checked);
+  const someChecked = Array.from(allCbs).some(c => c.checked);
+  const selectAll = document.getElementById('selectAll');
+  selectAll.checked = allChecked;
+  selectAll.indeterminate = someChecked && !allChecked;
+  updateBulkBar();
+}
+
+// ── Bulk Bar ──
+function updateBulkBar() {
+  const checked = document.querySelectorAll('#mainTable .row-cb:checked');
+  const bar = document.getElementById('bulkBar');
+  const count = document.getElementById('bulkCount');
+  if (checked.length > 0) {
+    bar.classList.add('visible');
+    count.textContent = checked.length + ' selected';
+  } else {
+    bar.classList.remove('visible');
+  }
+}
+
+function clearSelection() {
+  document.querySelectorAll('#mainTable .row-cb').forEach(cb => {
+    cb.checked = false;
+    cb.closest('tr').classList.remove('selected');
+  });
+  document.getElementById('selectAll').checked = false;
+  document.getElementById('selectAll').indeterminate = false;
+  updateBulkBar();
+}
+
+// ── Bulk Actions (demo) ──
+function bulkAction(type) {
+  const checked = document.querySelectorAll('#mainTable .row-cb:checked');
+  const count = checked.length;
+  const labels = {
+    status: 'Change status for',
+    print: 'Print labels for',
+    container: 'Assign container for'
+  };
+  alert(labels[type] + ' ' + count + ' vehicle' + (count > 1 ? 's' : '') + '.\n\n(This is a prototype — action would execute here.)');
+}
+
+// ── Date Filter Toggle ──
+function setDateFilter(el) {
+  el.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── Clear Filters ──
+function clearFilters() {
+  // Reset date filters
+  document.querySelectorAll('.filter-group .filter-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === 0);
+  });
+  // Reset selects
+  document.querySelectorAll('.filter-select').forEach(s => s.selectedIndex = 0);
+  // Reset search
+  document.querySelector('.search-box').value = '';
+}
+
+// ── Keyboard shortcut: Ctrl+A to select all visible ──
+document.addEventListener('keydown', function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'a') {
+    const activeTab = document.querySelector('.tab-content.active');
+    if (activeTab && activeTab.id === 'tab-in-progress') {
+      e.preventDefault();
+      const selectAll = document.getElementById('selectAll');
+      selectAll.checked = !selectAll.checked;
+      toggleAll(selectAll);
+    }
+  }
+});
+
+// ── Row click to toggle (except on buttons/checkboxes) ──
+document.querySelectorAll('#mainTable tbody tr').forEach(row => {
+  row.addEventListener('click', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+    const cb = this.querySelector('.row-cb');
+    cb.checked = !cb.checked;
+    if (cb.checked) {
+      this.classList.add('selected');
+    } else {
+      this.classList.remove('selected');
+    }
+    // Trigger the same logic
+    const allCbs = document.querySelectorAll('#mainTable .row-cb');
+    const allChecked = Array.from(allCbs).every(c => c.checked);
+    const someChecked = Array.from(allCbs).some(c => c.checked);
+    const selectAll = document.getElementById('selectAll');
+    selectAll.checked = allChecked;
+    selectAll.indeterminate = someChecked && !allChecked;
+    updateBulkBar();
+  });
+});
+</script>
+
+</body>
+</html>

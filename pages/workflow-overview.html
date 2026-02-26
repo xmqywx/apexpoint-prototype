@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apexpoint - Full Workflow Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== TOP BAR ========== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1a1a1e;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-left { display: flex; align-items: center; gap: 20px; }
+.back-link {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.back-link:hover { color: #81d4fa; }
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  background: #2a2a2e;
+}
+.topbar-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+}
+.topbar-brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+}
+
+/* ========== HEADER ========== */
+.page-header {
+  padding: 60px 40px 40px;
+  text-align: center;
+  position: relative;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 300px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  z-index: 0;
+  opacity: 0.6;
+}
+.header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.header-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #fff 0%, #a0c4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header-content p {
+  font-size: 16px;
+  color: #8899aa;
+  line-height: 1.6;
+}
+
+/* ========== COLOR DEFINITIONS ========== */
+:root {
+  --blue: #4fc3f7;
+  --blue-bg: rgba(79,195,247,0.10);
+  --blue-border: rgba(79,195,247,0.30);
+  --green: #66bb6a;
+  --green-bg: rgba(102,187,106,0.10);
+  --green-border: rgba(102,187,106,0.30);
+  --orange: #ffa726;
+  --orange-bg: rgba(255,167,38,0.10);
+  --orange-border: rgba(255,167,38,0.30);
+  --purple: #ab47bc;
+  --purple-bg: rgba(171,71,188,0.10);
+  --purple-border: rgba(171,71,188,0.30);
+  --red: #ef5350;
+  --red-bg: rgba(239,83,80,0.10);
+  --red-border: rgba(239,83,80,0.30);
+  --teal: #26a69a;
+  --teal-bg: rgba(38,166,154,0.10);
+  --teal-border: rgba(38,166,154,0.30);
+  --yellow: #ffca28;
+  --yellow-bg: rgba(255,202,40,0.10);
+  --yellow-border: rgba(255,202,40,0.30);
+  --gray: #78909c;
+  --gray-bg: rgba(120,144,156,0.10);
+  --gray-border: rgba(120,144,156,0.30);
+}
+
+/* ========== FLOWCHART CONTAINER ========== */
+.flowchart-wrapper {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px 40px 60px;
+  position: relative;
+}
+
+/* ========== PLATFORM LABELS ========== */
+.platform-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 0 20px;
+}
+.platform-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.platform-label.app {
+  color: #4fc3f7;
+  background: rgba(79,195,247,0.08);
+  border: 1px solid rgba(79,195,247,0.20);
+}
+.platform-label.web {
+  color: #ab47bc;
+  background: rgba(171,71,188,0.08);
+  border: 1px solid rgba(171,71,188,0.20);
+}
+.platform-label .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.platform-label.app .dot { background: #4fc3f7; }
+.platform-label.web .dot { background: #ab47bc; }
+
+/* ========== FLOW NODES ========== */
+.flow-node {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+.flow-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.flow-node .node-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+  display: block;
+}
+.flow-node .node-title {
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  display: block;
+}
+.flow-node .node-desc {
+  font-size: 11px;
+  color: #778;
+  line-height: 1.4;
+  display: block;
+}
+.flow-node .node-role {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: block;
+}
+.flow-node .node-platform {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 9px;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.platform-app {
+  background: rgba(79,195,247,0.15);
+  color: #4fc3f7;
+  border: 1px solid rgba(79,195,247,0.30);
+}
+.platform-web {
+  background: rgba(171,71,188,0.15);
+  color: #ab47bc;
+  border: 1px solid rgba(171,71,188,0.30);
+}
+.platform-both {
+  background: rgba(255,202,40,0.15);
+  color: #ffca28;
+  border: 1px solid rgba(255,202,40,0.30);
+}
+
+/* Node color variants */
+.flow-node.blue   { border-color: var(--blue-border); }
+.flow-node.blue .node-title { color: var(--blue); }
+.flow-node.blue .node-role { color: rgba(79,195,247,0.5); }
+
+.flow-node.green  { border-color: var(--green-border); }
+.flow-node.green .node-title { color: var(--green); }
+.flow-node.green .node-role { color: rgba(102,187,106,0.5); }
+
+.flow-node.orange { border-color: var(--orange-border); }
+.flow-node.orange .node-title { color: var(--orange); }
+.flow-node.orange .node-role { color: rgba(255,167,38,0.5); }
+
+.flow-node.purple { border-color: var(--purple-border); }
+.flow-node.purple .node-title { color: var(--purple); }
+.flow-node.purple .node-role { color: rgba(171,71,188,0.5); }
+
+.flow-node.red    { border-color: var(--red-border); }
+.flow-node.red .node-title { color: var(--red); }
+.flow-node.red .node-role { color: rgba(239,83,80,0.5); }
+
+.flow-node.teal   { border-color: var(--teal-border); }
+.flow-node.teal .node-title { color: var(--teal); }
+.flow-node.teal .node-role { color: rgba(38,166,154,0.5); }
+
+.flow-node.yellow { border-color: var(--yellow-border); }
+.flow-node.yellow .node-title { color: var(--yellow); }
+.flow-node.yellow .node-role { color: rgba(255,202,40,0.5); }
+
+.flow-node.gray   { border-color: var(--gray-border); }
+.flow-node.gray .node-title { color: var(--gray); }
+.flow-node.gray .node-role { color: rgba(120,144,156,0.5); }
+
+/* Decision node (diamond-like) */
+.flow-node.decision {
+  border-color: var(--yellow-border);
+  background: var(--yellow-bg);
+  border-width: 2px;
+  border-style: dashed;
+}
+.flow-node.decision .node-title { color: var(--yellow); }
+
+/* ========== ROWS ========== */
+.flow-section {
+  margin-bottom: 0;
+  position: relative;
+}
+.section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #334;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 8px 0;
+}
+
+/* Horizontal row of nodes */
+.flow-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  margin-bottom: 0;
+}
+
+/* ========== ARROW CONNECTORS ========== */
+
+/* Vertical arrow down from a node */
+.arrow-down {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  height: 48px;
+  position: relative;
+}
+.arrow-down::before {
+  content: '';
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(to bottom, #333, #444);
+}
+.arrow-down::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #444;
+}
+
+/* Horizontal arrow right */
+.arrow-right {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  min-width: 50px;
+  position: relative;
+  align-self: center;
+}
+.arrow-right::before {
+  content: '';
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(to right, #333, #444);
+}
+.arrow-right::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid #444;
+}
+
+/* ========== MAIN LAYOUT (using CSS Grid) ========== */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Intake Row */
+.intake-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Processing column (vertical) */
+.process-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Branch area */
+.branch-area {
+  width: 100%;
+  position: relative;
+}
+
+/* Decision box */
+.decision-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Four columns for branches */
+.branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Branch connector lines from decision to each branch */
+.branch-connectors {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 50px;
+  margin: 0 auto;
+}
+.branch-connectors::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(12.5% + 12px);
+  right: calc(12.5% + 12px);
+  height: 2px;
+  background: #333;
+}
+/* Four vertical drops */
+.branch-connectors .drop {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 40px;
+  background: #333;
+}
+.branch-connectors .drop::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #444;
+}
+.branch-connectors .drop:nth-child(1) { left: calc(12.5% + 12px); }
+.branch-connectors .drop:nth-child(2) { left: calc(37.5% + 6px); }
+.branch-connectors .drop:nth-child(3) { left: calc(62.5%); }
+.branch-connectors .drop:nth-child(4) { left: calc(87.5% - 6px); }
+
+/* Vertical stem from decision to horizontal bar */
+.branch-stem {
+  width: 2px;
+  height: 24px;
+  background: #333;
+  margin: 0 auto;
+}
+
+/* Branch column */
+.branch-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.branch-col .flow-node {
+  width: 100%;
+  min-width: unset;
+}
+
+/* Small arrow between branch nodes */
+.arrow-down-sm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 36px;
+}
+.arrow-down-sm::before {
+  content: '';
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(to bottom, #2a2a2e, #333);
+}
+.arrow-down-sm::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid #333;
+}
+
+/* ========== END NODE ========== */
+.end-zone {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.end-node {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  border: 2px solid #334;
+  border-radius: 50px;
+  padding: 16px 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #78909c;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.end-subtitle {
+  font-size: 12px;
+  color: #445;
+}
+
+/* ========== LEGEND ========== */
+.legend-section {
+  max-width: 1100px;
+  margin: 80px auto 0;
+  padding: 0 40px 80px;
+}
+.legend-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.legend-card {
+  background: #141418;
+  border: 1px solid #1e1e22;
+  border-radius: 12px;
+  padding: 28px;
+}
+.legend-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.legend-item:last-child { border-bottom: none; }
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-swatch {
+  width: 32px;
+  height: 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-label {
+  font-size: 13px;
+  color: #99a;
+}
+.legend-label strong {
+  color: #ccc;
+  font-weight: 600;
+}
+
+/* Role badge in legend */
+.role-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  border-top: 1px solid #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #445;
+  font-size: 13px;
+}
+
+/* ========== ANNOTATIONS ========== */
+.side-annotations {
+  position: relative;
+  width: 100%;
+}
+.annotation {
+  position: absolute;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  padding: 12px 8px;
+  border-radius: 6px;
+}
+.annotation.app-zone {
+  left: -60px;
+  color: #4fc3f7;
+  background: rgba(79,195,247,0.05);
+  border: 1px solid rgba(79,195,247,0.12);
+}
+.annotation.web-zone {
+  right: -60px;
+  color: #ab47bc;
+  background: rgba(171,71,188,0.05);
+  border: 1px solid rgba(171,71,188,0.12);
+}
+
+/* ========== DIVIDER LINE ========== */
+.phase-divider {
+  width: 100%;
+  max-width: 1000px;
+  margin: 32px auto;
+  border: none;
+  border-top: 1px dashed #222;
+  position: relative;
+}
+.phase-divider::after {
+  content: attr(data-label);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0a0a0a;
+  padding: 0 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #334;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .topbar { padding: 12px 20px; }
+  .page-header { padding: 40px 20px 30px; }
+  .page-header h1 { font-size: 28px; }
+  .flowchart-wrapper { padding: 20px 16px 40px; }
+  .branches { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .legend-grid { grid-template-columns: 1fr; }
+  .annotation { display: none; }
+  .flow-node { min-width: 120px; padding: 12px 14px; }
+  .flow-node .node-title { font-size: 11px; }
+  .flow-node .node-desc { font-size: 10px; }
+}
+
+/* ========== PULSE ANIMATION ========== */
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.flow-node.decision {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+/* ========== QR BADGES & ANNOTATIONS ========== */
+.qr-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-weight: 700;
+  background: rgba(255,202,40,0.12);
+  color: #ffca28;
+  border: 1px solid rgba(255,202,40,0.25);
+}
+.qr-badge.green-qr {
+  background: rgba(102,187,106,0.12);
+  color: #66bb6a;
+  border: 1px solid rgba(102,187,106,0.25);
+}
+.qr-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: #667;
+  background: rgba(102,187,106,0.06);
+  border: 1px dashed rgba(102,187,106,0.20);
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin-top: 4px;
+  text-align: center;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="../index.html" class="back-link">
+      <span>&larr;</span> Back
+    </a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-title">Full Workflow Map</span>
+  </div>
+  <span class="topbar-brand">Apexpoint</span>
+</div>
+
+<!-- ===== HEADER ===== -->
+<div class="page-header">
+  <div class="header-content">
+    <h1>Vehicle Workflow Map</h1>
+    <p>Complete end-to-end flow showing how a vehicle moves through the recycling yard system &mdash; from customer call to final destination.</p>
+    <p style="margin-top:12px; font-size:15px; color:#aabbcc; line-height:1.7;">This map shows the complete journey of every vehicle &mdash; from the moment a customer calls, to its final destination. Follow the arrows to understand how vehicles flow through your yard.</p>
+  </div>
+</div>
+
+<!-- How to read this map info box -->
+<div style="max-width:1100px; margin:0 auto 16px; padding:0 40px;">
+  <div style="background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px; line-height:1.8;">
+    <strong style="color:#ccc; display:block; margin-bottom:6px;">How to read this map</strong>
+    &#x1F535; Blue stages = New Arrivals processing (Inspect, Depollute)<br>
+    &#x1F7E1; Yellow = Decision point (Manager chooses where vehicle goes)<br>
+    &#x1F7E2; Green = Parts pipeline<br>
+    &#x1F7E3; Purple = Overseas export<br>
+    &#x1F534; Red = Sold as complete vehicle<br>
+    &#x1F7E6; Teal = Scrap/End of life<br>
+    &#x1F4F1; = Done on mobile app &nbsp;&nbsp; &#x1F4BB; = Done on web dashboard
+  </div>
+</div>
+
+<!-- ===== PLATFORM LABELS ===== -->
+<div class="platform-labels" style="max-width:1100px; margin:0 auto 10px; padding:0 60px;">
+  <div class="platform-label app">
+    <span class="dot"></span>
+    Mobile App
+  </div>
+  <div class="platform-label web">
+    <span class="dot"></span>
+    Web Dashboard
+  </div>
+</div>
+
+<!-- ===== FLOWCHART ===== -->
+<div class="flowchart-wrapper">
+  <div class="diagram" style="position:relative;">
+
+    <!-- Side Annotations for Intake Phase -->
+    <div style="position:absolute; left:-50px; top:0; bottom:50%; z-index:2;">
+      <div style="
+        font-family:'Space Mono',monospace;
+        font-size:10px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        writing-mode:vertical-lr;
+        transform:rotate(180deg);
+        color:#4fc3f7;
+        background:rgba(79,195,247,0.05);
+        border:1px solid rgba(79,195,247,0.12);
+        border-radius:6px;
+        padding:20px 8px;
+        height:260px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">Mobile App</div>
+    </div>
+    <div style="position:absolute; right:-50px; top:300px; z-index:2;">
+      <div style="
+        font-family:'Space Mono',monospace;
+        font-size:10px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        writing-mode:vertical-lr;
+        transform:rotate(180deg);
+        color:#ab47bc;
+        background:rgba(171,71,188,0.05);
+        border:1px solid rgba(171,71,188,0.12);
+        border-radius:6px;
+        padding:20px 8px;
+        height:420px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">Web Dashboard</div>
+    </div>
+
+    <!-- ===== PHASE 1: INTAKE ===== -->
+    <div class="section-title">Phase 1 &mdash; Intake</div>
+
+    <div class="intake-row">
+      <!-- Customer Call -->
+      <div class="flow-node gray">
+        <span class="node-platform platform-web">Web</span>
+        <span class="node-icon">&#128222;</span>
+        <span class="node-title">Customer Call</span>
+        <span class="node-desc">Schedule vehicle pickup</span>
+        <span class="node-role">Manager / Sales</span>
+      </div>
+
+      <div class="arrow-right"></div>
+
+      <!-- Driver Pickup -->
+      <div class="flow-node blue">
+        <span class="node-platform platform-app">App</span>
+        <span class="node-icon">&#128666;</span>
+        <span class="node-title">Driver Pickup</span>
+        <span class="node-desc">Collect vehicle from customer</span>
+        <span class="node-role">Driver</span>
+      </div>
+
+      <div class="arrow-right"></div>
+
+      <!-- Arrived -->
+      <div class="flow-node blue">
+        <span class="node-platform platform-both">Both</span>
+        <span class="node-icon">&#127981;</span>
+        <span class="node-title">Arrived</span>
+        <span class="node-desc">Vehicle enters the yard</span>
+        <span class="node-role">Driver / Manager</span>
+      </div>
+    </div>
+
+    <div class="arrow-down"></div>
+
+    <!-- ===== PHASE 2: PROCESSING ===== -->
+    <hr class="phase-divider" data-label="Processing">
+
+    <div class="process-column">
+      <!-- Inspect -->
+      <div class="flow-node blue">
+        <span class="node-platform platform-app">App</span>
+        <span class="node-icon">&#128269;</span>
+        <span class="node-title">Inspect</span>
+        <span class="node-desc">Photos, component check, condition grading</span>
+        <span class="node-role">Yard Worker</span>
+      </div>
+
+      <div class="arrow-down"></div>
+
+      <!-- Depollute -->
+      <div class="flow-node blue">
+        <span class="node-platform platform-app">App</span>
+        <span class="node-icon">&#9888;&#65039;</span>
+        <span class="node-title">Depollute</span>
+        <span class="node-desc">Drain fluids, remove hazardous components, cat converter</span>
+        <span class="node-role">Yard Worker</span>
+      </div>
+    </div>
+
+    <div class="arrow-down"></div>
+
+    <!-- ===== PHASE 3: DECISION ===== -->
+    <hr class="phase-divider" data-label="Routing Decision">
+
+    <!-- Decision context info box -->
+    <div style="max-width:600px; margin:0 auto 20px; background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px;">
+      This is the key decision point. The Manager looks at the vehicle condition and chooses a destination (Parts, Overseas, Sold, Scrap). A colored QR label is generated and printed for the vehicle.
+    </div>
+
+    <div class="decision-wrapper">
+      <div class="flow-node decision">
+        <span class="node-icon">&#9670;</span>
+        <span class="node-title">Label</span>
+        <span class="node-desc">Manager chooses destination (Parts, Overseas, Sold, Scrap) and prints a colored QR label for the vehicle.</span>
+        <span class="qr-badge">&#127991;&#65039; QR</span>
+        <span class="node-role">Manager</span>
+      </div>
+    </div>
+
+    <!-- Branch stem -->
+    <div class="branch-stem"></div>
+
+    <!-- Branch connectors -->
+    <div class="branch-connectors">
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+    </div>
+
+    <!-- ===== PHASE 4: FOUR DESTINATION BRANCHES ===== -->
+
+    <!-- Parts branch context info box -->
+    <div style="max-width:1000px; margin:0 auto 16px; background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px;">
+      Most vehicles go through the Parts pipeline &mdash; parts are inventoried, priced, listed for sale, removed, shelved, and sold individually.
+    </div>
+
+    <div class="branches">
+
+      <!-- BRANCH 1: PARTS (Green) -->
+      <div class="branch-col">
+        <div class="flow-node green">
+          <span class="node-platform platform-web">Web</span>
+          <span class="node-icon">&#128295;</span>
+          <span class="node-title">Parts</span>
+          <span class="node-desc">Sent for dismantling</span>
+          <span class="node-role">Parts Manager</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green">
+          <span class="node-icon">&#128230;</span>
+          <span class="node-title">Inventory</span>
+          <span class="node-desc">Log reusable components</span>
+          <span class="qr-badge green-qr">QR</span>
+          <span class="node-role">Parts Manager</span>
+        </div>
+        <div class="qr-note">Each part gets individual QR code</div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green">
+          <span class="node-icon">&#128227;</span>
+          <span class="node-title">Marketing</span>
+          <span class="node-desc">List parts for sale</span>
+          <span class="node-role">Sales</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green">
+          <span class="node-platform platform-app">App</span>
+          <span class="node-icon">&#128736;</span>
+          <span class="node-title">Dismantling</span>
+          <span class="node-desc">Remove parts from vehicle</span>
+          <span class="qr-badge green-qr">&#128241; Scan</span>
+          <span class="node-role">Yard Worker</span>
+        </div>
+        <div class="qr-note">Worker scans part QR to confirm removal</div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green">
+          <span class="node-icon">&#128218;</span>
+          <span class="node-title">Shelving</span>
+          <span class="node-desc">Store in warehouse location</span>
+          <span class="qr-badge green-qr">&#128241; Scan</span>
+          <span class="node-role">Yard Worker</span>
+        </div>
+        <div class="qr-note">Scan part QR &rarr; Scan shelf QR</div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green">
+          <span class="node-icon">&#128176;</span>
+          <span class="node-title">Sold</span>
+          <span class="node-desc">Part purchased by customer</span>
+          <span class="node-role">Sales</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node green" style="background:var(--green-bg);">
+          <span class="node-icon">&#9989;</span>
+          <span class="node-title">Closed</span>
+          <span class="node-desc">Part cycle complete</span>
+          <span class="node-role">Auto</span>
+        </div>
+      </div>
+
+      <!-- BRANCH 2: OVERSEAS (Purple) -->
+      <div class="branch-col">
+        <div class="flow-node purple">
+          <span class="node-platform platform-web">Web</span>
+          <span class="node-icon">&#127758;</span>
+          <span class="node-title">Overseas</span>
+          <span class="node-desc">Marked for export</span>
+          <span class="node-role">Manager</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node purple">
+          <span class="node-icon">&#128230;</span>
+          <span class="node-title">Ready for Export</span>
+          <span class="node-desc">Awaiting container assignment</span>
+          <span class="node-role">Manager</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node purple">
+          <span class="node-icon">&#128230;</span>
+          <span class="node-title">Container</span>
+          <span class="node-desc">Assigned to shipping container</span>
+          <span class="node-role">Manager</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node purple">
+          <span class="node-platform platform-app">App</span>
+          <span class="node-icon">&#128690;</span>
+          <span class="node-title">Loaded</span>
+          <span class="node-desc">Physically loaded into container</span>
+          <span class="node-role">Loader</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node purple" style="background:var(--purple-bg);">
+          <span class="node-icon">&#9989;</span>
+          <span class="node-title">Closed</span>
+          <span class="node-desc">Container shipped</span>
+          <span class="node-role">Manager</span>
+        </div>
+      </div>
+
+      <!-- BRANCH 3: SOLD COMPLETE (Red) -->
+      <div class="branch-col">
+        <div class="flow-node red">
+          <span class="node-platform platform-web">Web</span>
+          <span class="node-icon">&#128176;</span>
+          <span class="node-title">Sold Complete</span>
+          <span class="node-desc">Whole vehicle sale</span>
+          <span class="node-role">Sales</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node red">
+          <span class="node-icon">&#128196;</span>
+          <span class="node-title">Invoice</span>
+          <span class="node-desc">Generate sale invoice</span>
+          <span class="node-role">Sales</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node red">
+          <span class="node-icon">&#128231;</span>
+          <span class="node-title">Email</span>
+          <span class="node-desc">Send invoice to buyer</span>
+          <span class="node-role">Auto / Sales</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node red" style="background:var(--red-bg);">
+          <span class="node-icon">&#9989;</span>
+          <span class="node-title">Closed</span>
+          <span class="node-desc">Sale complete</span>
+          <span class="node-role">Auto</span>
+        </div>
+      </div>
+
+      <!-- BRANCH 4: SCRAP (Teal) -->
+      <div class="branch-col">
+        <div class="flow-node teal">
+          <span class="node-platform platform-web">Web</span>
+          <span class="node-icon">&#9851;&#65039;</span>
+          <span class="node-title">Scrap</span>
+          <span class="node-desc">End-of-life disposal</span>
+          <span class="node-role">Manager</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node teal">
+          <span class="node-icon">&#128451;</span>
+          <span class="node-title">Archive</span>
+          <span class="node-desc">Record for compliance</span>
+          <span class="node-role">Auto</span>
+        </div>
+        <div class="arrow-down-sm"></div>
+        <div class="flow-node teal" style="background:var(--teal-bg);">
+          <span class="node-icon">&#9989;</span>
+          <span class="node-title">Closed</span>
+          <span class="node-desc">Vehicle scrapped</span>
+          <span class="node-role">Auto</span>
+        </div>
+      </div>
+
+    </div><!-- /branches -->
+
+    <!-- Scrap/End context info box -->
+    <div style="max-width:600px; margin:32px auto 0; background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px;">
+      After all parts are removed, the vehicle shell is sent to Scrap for metal recycling.
+    </div>
+
+    <!-- ===== END ZONE ===== -->
+    <div class="end-zone">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <div style="height:2px; width:60px; background:linear-gradient(to right, transparent, #334);"></div>
+        <span style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:3px; color:#334; text-transform:uppercase;">All paths lead to</span>
+        <div style="height:2px; width:60px; background:linear-gradient(to left, transparent, #334);"></div>
+      </div>
+      <div class="end-node">&#127937; Vehicle Lifecycle Complete</div>
+      <span class="end-subtitle">Vehicle record archived &mdash; parts tracked independently</span>
+    </div>
+
+  </div><!-- /diagram -->
+</div><!-- /flowchart-wrapper -->
+
+
+<!-- ===== LEGEND ===== -->
+<div class="legend-section">
+  <div class="legend-title">Legend &amp; Reference</div>
+  <div class="legend-grid">
+
+    <!-- Color Legend -->
+    <div class="legend-card">
+      <h3>Module Color Coding</h3>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--blue);"></div>
+        <span class="legend-label"><strong>Blue</strong> &mdash; New Arrivals (Arrived, Inspect, Depollute)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--yellow);"></div>
+        <span class="legend-label"><strong>Yellow</strong> &mdash; Decision / Routing Point</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--green);"></div>
+        <span class="legend-label"><strong>Green</strong> &mdash; Parts Pipeline (Dismantling &rarr; Sale)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--purple);"></div>
+        <span class="legend-label"><strong>Purple</strong> &mdash; Overseas / Export Pipeline</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--red);"></div>
+        <span class="legend-label"><strong>Red</strong> &mdash; Sold Complete (Whole Vehicle Sale)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--teal);"></div>
+        <span class="legend-label"><strong>Teal</strong> &mdash; Scrap / End-of-Life</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:var(--gray);"></div>
+        <span class="legend-label"><strong>Gray</strong> &mdash; External / Pre-Yard</span>
+      </div>
+    </div>
+
+    <!-- Platform Legend -->
+    <div class="legend-card">
+      <h3>Platform &amp; Roles</h3>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:rgba(79,195,247,0.3); border:1px solid var(--blue);"></div>
+        <span class="legend-label"><strong>APP</strong> &mdash; Mobile app stages</span>
+        <span class="role-badge" style="background:rgba(79,195,247,0.1); color:var(--blue); border:1px solid var(--blue-border);">Driver, Yard Worker, Loader</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:rgba(171,71,188,0.3); border:1px solid var(--purple);"></div>
+        <span class="legend-label"><strong>WEB</strong> &mdash; Desktop dashboard stages</span>
+        <span class="role-badge" style="background:rgba(171,71,188,0.1); color:var(--purple); border:1px solid var(--purple-border);">Manager, Sales, Parts Mgr</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:rgba(255,202,40,0.3); border:1px solid var(--yellow);"></div>
+        <span class="legend-label"><strong>BOTH</strong> &mdash; Accessible on app &amp; web</span>
+      </div>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.04);">
+        <h3 style="font-size:13px; margin-bottom:12px; color:#99a;">Role Assignments</h3>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(79,195,247,0.1); color:var(--blue); border:1px solid var(--blue-border);">Driver</span>
+          <span class="legend-label">Pickup, Delivery, Vehicle Arrival</span>
+        </div>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(102,187,106,0.1); color:var(--green); border:1px solid var(--green-border);">Yard Worker</span>
+          <span class="legend-label">Inspect, Depollute, Dismantling, Shelving</span>
+        </div>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(255,167,38,0.1); color:var(--orange); border:1px solid var(--orange-border);">Manager</span>
+          <span class="legend-label">Decision routing, Overseas, Container mgmt</span>
+        </div>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(239,83,80,0.1); color:var(--red); border:1px solid var(--red-border);">Parts Manager</span>
+          <span class="legend-label">Inventory, Parts pricing, Quality grading</span>
+        </div>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(171,71,188,0.1); color:var(--purple); border:1px solid var(--purple-border);">Loader</span>
+          <span class="legend-label">Loading vehicles into containers</span>
+        </div>
+        <div class="legend-item">
+          <span class="role-badge" style="background:rgba(255,202,40,0.1); color:var(--yellow); border:1px solid var(--yellow-border);">Sales</span>
+          <span class="legend-label">Marketing, Whole vehicle sales, Invoicing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <span>Apexpoint Prototype &mdash; Feb 2026</span>
+  <span style="color:#334;">Vehicle Workflow Map</span>
+</div>
+
+</body>
+</html>

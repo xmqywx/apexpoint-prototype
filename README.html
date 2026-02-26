@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apexpoint System Prototype — Demo Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #d4d4d4;
+  min-height: 100vh;
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 60px 40px 48px;
+  position: relative;
+  margin-bottom: 20px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 360px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff 0%, #a0c4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .subtitle {
+  font-size: 17px;
+  color: #8899aa;
+  line-height: 1.6;
+  max-width: 620px;
+}
+.badge-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(79,195,247,0.1);
+  color: #4fc3f7;
+  border: 1px solid rgba(79,195,247,0.2);
+}
+
+/* ── Table of Contents ── */
+.toc {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 48px;
+}
+.toc-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 16px;
+}
+.toc-list {
+  list-style: none;
+  columns: 2;
+  column-gap: 32px;
+}
+.toc-list li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+.toc-list a {
+  color: #8899aa;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toc-list a:hover { color: #4fc3f7; }
+.toc-list .toc-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #445;
+  min-width: 20px;
+}
+
+/* ── Section Headers ── */
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f0f0f0;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-bottom: 10px;
+  margin-top: 4px;
+}
+
+/* ── Content Section Blocks ── */
+.section {
+  margin-bottom: 56px;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid #1c1c22;
+  margin: 56px 0;
+}
+
+/* ── Paragraphs & Lists ── */
+p {
+  margin-bottom: 14px;
+  color: #b0b0b0;
+}
+ul, ol {
+  padding-left: 24px;
+  margin-bottom: 14px;
+}
+li {
+  margin-bottom: 8px;
+  color: #b0b0b0;
+}
+li strong {
+  color: #e0e0e0;
+}
+
+/* ── Demo Order Cards ── */
+.demo-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+.demo-step {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 24px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.demo-step:hover {
+  border-color: #333;
+}
+.demo-step::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+}
+.demo-step[data-accent="blue"]::before { background: linear-gradient(180deg, #4fc3f7, #0288d1); }
+.demo-step[data-accent="green"]::before { background: linear-gradient(180deg, #66bb6a, #2e7d32); }
+.demo-step[data-accent="cyan"]::before { background: linear-gradient(180deg, #00bcd4, #006064); }
+.demo-step[data-accent="orange"]::before { background: linear-gradient(180deg, #ffa726, #e65100); }
+.demo-step[data-accent="purple"]::before { background: linear-gradient(180deg, #ab47bc, #6a1b9a); }
+.demo-step[data-accent="red"]::before { background: linear-gradient(180deg, #ef5350, #b71c1c); }
+.demo-step[data-accent="teal"]::before { background: linear-gradient(180deg, #26a69a, #00695c); }
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.step-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #445;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+.step-desc {
+  font-size: 14px;
+  color: #8899aa;
+  line-height: 1.65;
+  padding-left: 48px;
+  margin: 0;
+}
+
+/* ── Key Points Grid ── */
+.key-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+.key-point {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+.key-point-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.key-point-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.key-point p {
+  font-size: 13px;
+  color: #8899aa;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Info Boxes ── */
+.info-box {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+.info-box.note {
+  border-left: 4px solid #4fc3f7;
+}
+.info-box.warning {
+  border-left: 4px solid #ffa726;
+}
+.info-box p {
+  margin: 0;
+  font-size: 14px;
+}
+.info-box p + p {
+  margin-top: 10px;
+}
+
+/* ── Code / File Tree ── */
+.file-tree-block {
+  background: #111115;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 28px 32px;
+  overflow-x: auto;
+}
+.file-tree-block pre {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8899aa;
+  margin: 0;
+  white-space: pre;
+}
+.file-tree-block .ft-folder { color: #4fc3f7; }
+.file-tree-block .ft-file { color: #b0b0b0; }
+.file-tree-block .ft-desc { color: #556; }
+.file-tree-block .ft-highlight { color: #66bb6a; }
+
+/* ── Inline Code ── */
+code {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  background: rgba(79,195,247,0.08);
+  color: #4fc3f7;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(79,195,247,0.12);
+}
+
+/* ── Technical Notes List ── */
+.tech-list {
+  list-style: none;
+  padding: 0;
+}
+.tech-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #1a1a1e;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.tech-list li:last-child { border-bottom: none; }
+.tech-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #333;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* ── Footer ── */
+.footer {
+  border-top: 1px solid #1a1a1e;
+  padding: 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #445;
+  font-size: 13px;
+}
+.footer a {
+  color: #556;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer a:hover { color: #4fc3f7; }
+
+/* ── Back to Top ── */
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #556;
+  text-decoration: none;
+  font-size: 13px;
+  margin-top: 32px;
+  transition: color 0.2s;
+}
+.back-top:hover { color: #4fc3f7; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px 32px; }
+  .hero h1 { font-size: 30px; }
+  .page-wrapper { padding: 0 20px 60px; }
+  .toc-list { columns: 1; }
+  .key-points { grid-template-columns: 1fr; }
+  .step-desc { padding-left: 0; margin-top: 8px; }
+  .footer { flex-direction: column; gap: 12px; }
+}
+
+/* ── Print Styles ── */
+@media print {
+  body {
+    background: #fff;
+    color: #222;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .hero::before { display: none; }
+  .hero {
+    padding: 20px 0;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    background: none;
+    -webkit-text-fill-color: #111;
+    color: #111;
+    font-size: 28pt;
+  }
+  .hero .subtitle { color: #555; }
+  .logo { color: #333; }
+  .badge { background: #eee; color: #333; border-color: #ccc; }
+  .page-wrapper { max-width: 100%; padding: 0 20px 20px; }
+  .toc, .info-box, .demo-step, .key-point, .file-tree-block {
+    background: #fafafa;
+    border-color: #ddd;
+    break-inside: avoid;
+  }
+  .demo-step::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .section-label { color: #333; }
+  h2 { color: #111; page-break-after: avoid; }
+  h3 { color: #222; }
+  p, li { color: #333; }
+  .step-title { color: #111; }
+  .step-desc { color: #444; }
+  .step-number { color: #555; background: #eee; border-color: #ccc; }
+  .toc-title { color: #555; }
+  .toc-list a { color: #333; }
+  .toc-list .toc-num { color: #888; }
+  .key-point-title { color: #111; }
+  .key-point p { color: #444; }
+  .info-box.note { border-left-color: #0288d1; }
+  .info-box.warning { border-left-color: #e65100; }
+  .info-box p { color: #333; }
+  .tech-list li { color: #333; border-bottom-color: #ddd; }
+  .tech-bullet { background: #888; }
+  .file-tree-block pre { color: #333; }
+  .file-tree-block .ft-folder { color: #0277bd; }
+  .file-tree-block .ft-file { color: #333; }
+  .file-tree-block .ft-desc { color: #777; }
+  .file-tree-block .ft-highlight { color: #2e7d32; }
+  code { background: #f0f0f0; color: #0277bd; border-color: #ddd; }
+  .footer { color: #888; border-top-color: #ddd; }
+  .footer a { color: #555; }
+  .section-divider { border-top-color: #ddd; }
+  .back-top { display: none; }
+  a { text-decoration: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ HERO ════════════════════════════════════════════ -->
+<div class="hero" id="top">
+  <div class="hero-content">
+    <div class="logo">Apexpoint</div>
+    <h1>System Prototype<br>Demo Guide</h1>
+    <p class="subtitle">A step-by-step walkthrough for demonstrating the Apexpoint car recycling system prototype to your client. Covers every module, the recommended presentation order, and key talking points.</p>
+    <div class="badge-row">
+      <span class="badge">Demo Walkthrough</span>
+      <span class="badge">10 Modules</span>
+      <span class="badge">Web + Mobile App</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- ──── Table of Contents ──── -->
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#how-to-use"><span class="toc-num">01</span> How to Use This Prototype</a></li>
+      <li><a href="#demo-order"><span class="toc-num">02</span> Recommended Demo Order</a></li>
+      <li><a href="#key-points"><span class="toc-num">03</span> Key Points to Emphasize</a></li>
+      <li><a href="#prototype-vs-final"><span class="toc-num">04</span> Prototype vs Final System</a></li>
+      <li><a href="#tech-notes"><span class="toc-num">05</span> Technical Notes</a></li>
+      <li><a href="#file-structure"><span class="toc-num">06</span> File Structure</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════════════════════════ 01. HOW TO USE ════════════════════════════════════ -->
+  <section class="section" id="how-to-use">
+    <div class="section-label">Section 01</div>
+    <h2>How to Use This Prototype</h2>
+    <ul>
+      <li>Open <code>index.html</code> in any web browser (Chrome recommended for best results).</li>
+      <li>Use the card-based navigation on the home page to jump between modules.</li>
+      <li>Click any module card to see its interactive prototype page.</li>
+      <li>Pages are interactive: click cards, check boxes, toggle between views, and try the action buttons.</li>
+      <li>Use the back button in your browser or the navigation links to return to the home page.</li>
+    </ul>
+    <div class="info-box note">
+      <p><strong>Tip:</strong> Before the demo, open all module pages in separate browser tabs so you can switch between them quickly without loading delays.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ════════════════════════════════════ 02. DEMO ORDER ════════════════════════════════════ -->
+  <section class="section" id="demo-order">
+    <div class="section-label">Section 02</div>
+    <h2>Recommended Demo Order</h2>
+    <p>Walk the client through the system in this order. Each step builds on the previous one to tell a coherent story of how vehicles move through the recycling yard.</p>
+
+    <div class="demo-steps">
+
+      <div class="demo-step" data-accent="orange">
+        <div class="step-header">
+          <div class="step-number">01</div>
+          <div class="step-title">Workflow Map</div>
+        </div>
+        <p class="step-desc">Start here. Shows the complete vehicle journey from pickup to final destination. This establishes the big picture before diving into individual modules. Walk the client through each stage so they understand the overall flow.</p>
+      </div>
+
+      <div class="demo-step" data-accent="blue">
+        <div class="step-header">
+          <div class="step-number">02</div>
+          <div class="step-title">New Arrivals</div>
+        </div>
+        <p class="step-desc">The kanban board with 4 stages: Arrived, Inspect, Depollute, and Label. Click cards to see stage details. Pay special attention to the Label stage where colored QR codes are generated for each vehicle based on its assigned destination.</p>
+      </div>
+
+      <div class="demo-step" data-accent="cyan">
+        <div class="step-header">
+          <div class="step-number">03</div>
+          <div class="step-title">Yard Operations App</div>
+        </div>
+        <p class="step-desc">Show the mobile screens designed for yard workers. There are 7 screens covering inspection photos, condition assessment, the depollute checklist, dismantling with QR scanning, and shelving. Emphasize that workers follow a guided step-by-step process on their phone or tablet.</p>
+      </div>
+
+      <div class="demo-step" data-accent="blue">
+        <div class="step-header">
+          <div class="step-number">04</div>
+          <div class="step-title">App Roles Compare</div>
+        </div>
+        <p class="step-desc">Show how different roles see different things after scanning the same QR code. Highlight the universal scan entry point: every role starts with a scan, but each sees a tailored interface based on their responsibilities.</p>
+      </div>
+
+      <div class="demo-step" data-accent="green">
+        <div class="step-header">
+          <div class="step-number">05</div>
+          <div class="step-title">Parts</div>
+        </div>
+        <p class="step-desc">The parts pipeline with 6 stages: Inventory, Marketing, Dismantling, Shelving, Sold, and Closed. Switch to the Inventory view to show the parts entry table with condition grading (A/B/C/D) and individual QR codes for every part.</p>
+      </div>
+
+      <div class="demo-step" data-accent="orange">
+        <div class="step-header">
+          <div class="step-number">06</div>
+          <div class="step-title">Recycling</div>
+        </div>
+        <p class="step-desc">Bulk operations demo. Select multiple vehicles using the checkboxes, then show the bulk action toolbar that appears. Demonstrate toggling between the In Progress and Completed tabs. Highlight how completed vehicles auto-archive.</p>
+      </div>
+
+      <div class="demo-step" data-accent="purple">
+        <div class="step-header">
+          <div class="step-number">07</div>
+          <div class="step-title">Overseas</div>
+        </div>
+        <p class="step-desc">Container management kanban. Click on containers to see their contents and loading percentage. Show how vehicles are assigned to containers and tracked through the export pipeline from Ready, to Assigned, to Loaded, to Closed.</p>
+      </div>
+
+      <div class="demo-step" data-accent="red">
+        <div class="step-header">
+          <div class="step-number">08</div>
+          <div class="step-title">Sold Complete</div>
+        </div>
+        <p class="step-desc">Walk through the 3-step sale wizard: first confirm the vehicle details, then enter buyer information, and finally preview and send the invoice. Show how quick and streamlined the whole-vehicle sale process is.</p>
+      </div>
+
+      <div class="demo-step" data-accent="purple">
+        <div class="step-header">
+          <div class="step-number">09</div>
+          <div class="step-title">Roles &amp; Permissions</div>
+        </div>
+        <p class="step-desc">Show all 10 roles and the permission matrix. Highlight that roles are flexible: a small team can use the General Worker role to cover everything, while larger operations can assign specialists for each function.</p>
+      </div>
+
+      <div class="demo-step" data-accent="teal">
+        <div class="step-header">
+          <div class="step-number">10</div>
+          <div class="step-title">Scrap</div>
+        </div>
+        <p class="step-desc">Simple end-of-life list. Quick view of vehicles that have been fully processed and are ready for final scrap disposal. Good place to wrap up the demo by showing the final stage of the vehicle lifecycle.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ════════════════════════════════════ 03. KEY POINTS ════════════════════════════════════ -->
+  <section class="section" id="key-points">
+    <div class="section-label">Section 03</div>
+    <h2>Key Points to Emphasize to the Client</h2>
+    <p>These are the features and benefits most relevant to a yard processing 20-40 vehicles per day. Return to these talking points throughout the demo.</p>
+
+    <div class="key-points">
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9889;</span>
+          Speed &amp; Efficiency
+        </div>
+        <p>Kanban boards give instant visual status. One-click status updates keep things moving. Bulk operations let you process multiple vehicles at once instead of one by one.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9638;</span>
+          QR Code System
+        </div>
+        <p>Colored QR labels on vehicles: green for Parts, purple for Overseas, red for Sold, teal for Scrap. Each individual part also gets its own QR code. Scan to instantly pull up all information.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9743;</span>
+          Mobile-First for the Yard
+        </div>
+        <p>Workers use phones or tablets for inspection, depollution, dismantling, and shelving. Every task is guided step-by-step so even new workers can follow the process correctly.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9881;</span>
+          Role Flexibility
+        </div>
+        <p>7 app roles ranging from specialist to generalist. A small team can use one General Worker role for everything. Large teams can assign dedicated roles for inspection, depollution, dismantling, etc.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#10003;</span>
+          Auto-Progress
+        </div>
+        <p>Completing all checklist items automatically advances the vehicle to the next stage. No manual stage changes needed. Reduces mistakes and keeps the pipeline flowing.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9776;</span>
+          Batch Operations
+        </div>
+        <p>Select multiple vehicles, change their status in one action, print labels for all of them. No downloading files or navigating away from the page. Everything happens in-place.</p>
+      </div>
+
+      <div class="key-point">
+        <div class="key-point-title">
+          <span class="key-point-icon">&#9878;</span>
+          Compliance &amp; Audit Trail
+        </div>
+        <p>Every action is logged with WHO did it and WHEN. Full audit trail for regulatory compliance. Nothing happens in the system without a record.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ════════════════════════════════════ 04. PROTOTYPE VS FINAL ════════════════════════════ -->
+  <section class="section" id="prototype-vs-final">
+    <div class="section-label">Section 04</div>
+    <h2>What This Prototype Shows vs What Will Be Built</h2>
+
+    <div class="info-box warning">
+      <p><strong>Important:</strong> Set this expectation with the client at the start of the demo to avoid confusion.</p>
+    </div>
+
+    <ul>
+      <li>This is a <strong>visual prototype</strong> — it shows the look, feel, and flow of the system, not a working application.</li>
+      <li>Clicking buttons shows demo alerts and placeholder interactions, not real data.</li>
+      <li>The final system will connect to the real backend with live vehicle data, user accounts, and persistent storage.</li>
+      <li>Some interactions are simplified for demonstration purposes. The production system will have full validation, error handling, and edge-case coverage.</li>
+      <li>The purpose is to confirm the design direction and workflow before development begins.</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ════════════════════════════════════ 05. TECHNICAL NOTES ════════════════════════════════ -->
+  <section class="section" id="tech-notes">
+    <div class="section-label">Section 05</div>
+    <h2>Technical Notes</h2>
+
+    <ul class="tech-list">
+      <li>
+        <span class="tech-bullet"></span>
+        All files are standalone HTML with inline CSS and JavaScript. No server, build tools, or installation required.
+      </li>
+      <li>
+        <span class="tech-bullet"></span>
+        Works in any modern browser: Chrome, Safari, Firefox, or Edge. Chrome is recommended for the best experience.
+      </li>
+      <li>
+        <span class="tech-bullet"></span>
+        Best viewed on a laptop or desktop screen at 1280px width or wider. The layouts are optimized for large screens.
+      </li>
+      <li>
+        <span class="tech-bullet"></span>
+        Mobile app screens shown in the prototype are design mockups illustrating the intended layout and interaction patterns.
+      </li>
+      <li>
+        <span class="tech-bullet"></span>
+        Google Fonts (DM Sans and Space Mono) are loaded from the web. An internet connection is needed for correct typography on first load; fonts may be cached afterward.
+      </li>
+    </ul>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ════════════════════════════════════ 06. FILE STRUCTURE ════════════════════════════════ -->
+  <section class="section" id="file-structure">
+    <div class="section-label">Section 06</div>
+    <h2>File Structure</h2>
+
+    <div class="file-tree-block">
+<pre><span class="ft-folder">prototype/</span>
+<span class="ft-file">  ├── </span><span class="ft-highlight">index.html</span>              <span class="ft-desc">  ← Open this file (home page with sidebar navigation)</span>
+<span class="ft-file">  ├── </span><span class="ft-highlight">README.html</span>             <span class="ft-desc">  ← This guide</span>
+<span class="ft-file">  └── </span><span class="ft-folder">pages/</span>
+<span class="ft-file">        ├── </span><span class="ft-file">workflow-overview.html</span> <span class="ft-desc"> — Full system workflow map</span>
+<span class="ft-file">        ├── </span><span class="ft-file">new-arrivals.html</span>     <span class="ft-desc"> — New Arrivals kanban (4 stages)</span>
+<span class="ft-file">        ├── </span><span class="ft-file">app-yard-worker.html</span>  <span class="ft-desc"> — Mobile app: 7 operation screens</span>
+<span class="ft-file">        ├── </span><span class="ft-file">app-overview.html</span>     <span class="ft-desc"> — Mobile app: role comparison</span>
+<span class="ft-file">        ├── </span><span class="ft-file">parts.html</span>            <span class="ft-desc"> — Parts pipeline (6 stages)</span>
+<span class="ft-file">        ├── </span><span class="ft-file">recycling.html</span>        <span class="ft-desc"> — Recycling with bulk operations</span>
+<span class="ft-file">        ├── </span><span class="ft-file">overseas.html</span>         <span class="ft-desc"> — Container management</span>
+<span class="ft-file">        ├── </span><span class="ft-file">sold-complete.html</span>    <span class="ft-desc"> — Whole vehicle sale wizard</span>
+<span class="ft-file">        ├── </span><span class="ft-file">roles.html</span>            <span class="ft-desc"> — 10 roles + permission matrix</span>
+<span class="ft-file">        └── </span><span class="ft-file">scrap.html</span>            <span class="ft-desc"> — End-of-life list</span></pre>
+    </div>
+  </section>
+
+  <!-- ──── Back to Top ──── -->
+  <a href="#top" class="back-top">&#8593; Back to top</a>
+
+  <!-- ──── Footer ──── -->
+  <div class="footer">
+    <span>Apexpoint Prototype Demo Guide — Feb 2026</span>
+    <a href="index.html">Open Prototype &rarr;</a>
+  </div>
+
+</div>
+
+</body>
+</html>

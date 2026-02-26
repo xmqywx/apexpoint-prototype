@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles &amp; Permissions - Car Recycling Yard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f1117;
+            --bg-secondary: #1a1d27;
+            --bg-card: #22252f;
+            --bg-elevated: #2a2e3a;
+            --border-color: #2f3340;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0b0;
+            --text-muted: #5f6577;
+
+            --blue: #4a90d9;
+            --blue-dim: rgba(74, 144, 217, 0.15);
+            --amber: #d9a84a;
+            --amber-dim: rgba(217, 168, 74, 0.15);
+            --teal: #4abfbf;
+            --teal-dim: rgba(74, 191, 191, 0.15);
+            --green: #4ad97a;
+            --green-dim: rgba(74, 217, 122, 0.15);
+            --purple: #9a6dd7;
+            --purple-dim: rgba(154, 109, 215, 0.15);
+            --red: #d94a5c;
+            --red-dim: rgba(217, 74, 92, 0.15);
+            --orange: #e67e22;
+            --orange-dim: rgba(230, 126, 34, 0.15);
+            --silver: #9e9e9e;
+            --silver-dim: rgba(158, 158, 158, 0.15);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 17, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .top-bar a:hover {
+            color: var(--text-primary);
+        }
+
+        .top-bar .page-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .top-bar .separator {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 32px 80px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 600px;
+        }
+
+        /* Section Labels */
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Role Cards Grid */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 0.3s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .role-card.blue { border-color: rgba(74, 144, 217, 0.3); }
+        .role-card.blue::before { background: var(--blue); }
+        .role-card.blue:hover { border-color: rgba(74, 144, 217, 0.5); }
+
+        .role-card.amber { border-color: rgba(217, 168, 74, 0.3); }
+        .role-card.amber::before { background: var(--amber); }
+        .role-card.amber:hover { border-color: rgba(217, 168, 74, 0.5); }
+
+        .role-card.teal { border-color: rgba(74, 191, 191, 0.3); }
+        .role-card.teal::before { background: var(--teal); }
+        .role-card.teal:hover { border-color: rgba(74, 191, 191, 0.5); }
+
+        .role-card.green { border-color: rgba(74, 217, 122, 0.3); }
+        .role-card.green::before { background: var(--green); }
+        .role-card.green:hover { border-color: rgba(74, 217, 122, 0.5); }
+
+        .role-card.purple { border-color: rgba(154, 109, 215, 0.3); }
+        .role-card.purple::before { background: var(--purple); }
+        .role-card.purple:hover { border-color: rgba(154, 109, 215, 0.5); }
+
+        .role-card.red { border-color: rgba(217, 74, 92, 0.3); }
+        .role-card.red::before { background: var(--red); }
+        .role-card.red:hover { border-color: rgba(217, 74, 92, 0.5); }
+
+        .role-card.orange { border-color: rgba(230, 126, 34, 0.3); }
+        .role-card.orange::before { background: var(--orange); }
+        .role-card.orange:hover { border-color: rgba(230, 126, 34, 0.5); }
+
+        .role-card.silver { border-color: rgba(158, 158, 158, 0.3); }
+        .role-card.silver::before { background: var(--silver); }
+        .role-card.silver:hover { border-color: rgba(158, 158, 158, 0.5); }
+
+        .role-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .role-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .blue .role-icon { background: var(--blue-dim); }
+        .amber .role-icon { background: var(--amber-dim); }
+        .teal .role-icon { background: var(--teal-dim); }
+        .green .role-icon { background: var(--green-dim); }
+        .purple .role-icon { background: var(--purple-dim); }
+        .red .role-icon { background: var(--red-dim); }
+        .orange .role-icon { background: var(--orange-dim); }
+        .silver .role-icon { background: var(--silver-dim); }
+
+        .role-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .role-platform {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 700;
+        }
+
+        .blue .role-platform { background: var(--blue-dim); color: var(--blue); }
+        .amber .role-platform { background: var(--amber-dim); color: var(--amber); }
+        .teal .role-platform { background: var(--teal-dim); color: var(--teal); }
+        .green .role-platform { background: var(--green-dim); color: var(--green); }
+        .purple .role-platform { background: var(--purple-dim); color: var(--purple); }
+        .red .role-platform { background: var(--red-dim); color: var(--red); }
+        .orange .role-platform { background: var(--orange-dim); color: var(--orange); }
+        .silver .role-platform { background: var(--silver-dim); color: var(--silver); }
+
+        .role-description {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .permissions-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .permissions-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .permissions-list li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .permissions-list li .check {
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .blue .permissions-list li .check { color: var(--blue); }
+        .amber .permissions-list li .check { color: var(--amber); }
+        .teal .permissions-list li .check { color: var(--teal); }
+        .green .permissions-list li .check { color: var(--green); }
+        .purple .permissions-list li .check { color: var(--purple); }
+        .red .permissions-list li .check { color: var(--red); }
+        .orange .permissions-list li .check { color: var(--orange); }
+        .silver .permissions-list li .check { color: var(--silver); }
+
+        /* Permission Matrix */
+        .matrix-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-card);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1200px;
+        }
+
+        .matrix-table thead th {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+
+        .matrix-table thead th:first-child {
+            text-align: left;
+            padding-left: 20px;
+            border-top-left-radius: 12px;
+            min-width: 180px;
+        }
+
+        .matrix-table thead th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        .matrix-table thead th .th-icon {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .matrix-table thead th.col-blue { color: var(--blue); }
+        .matrix-table thead th.col-amber { color: var(--amber); }
+        .matrix-table thead th.col-teal { color: var(--teal); }
+        .matrix-table thead th.col-green { color: var(--green); }
+        .matrix-table thead th.col-purple { color: var(--purple); }
+        .matrix-table thead th.col-red { color: var(--red); }
+        .matrix-table thead th.col-orange { color: var(--orange); }
+        .matrix-table thead th.col-silver { color: var(--silver); }
+
+        .matrix-table tbody tr {
+            transition: background 0.15s;
+        }
+
+        .matrix-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .matrix-table tbody tr:not(:last-child) td {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .matrix-table tbody td {
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .matrix-table tbody td:first-child {
+            text-align: left;
+            padding-left: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .cell-yes {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .cell-no {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .cell-read {
+            font-size: 14px;
+            color: var(--blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .roles-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 700px) {
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 24px 16px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="../index.html">&larr; Back</a>
+        <span class="separator">/</span>
+        <span class="page-title">Roles &amp; Permissions</span>
+    </div>
+
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Roles &amp; Permissions</h1>
+            <p>Ten operational roles across mobile app and web platform, each with scoped access to system modules.</p>
+            <p style="margin-top:10px; color:var(--text-secondary); font-size:14px;">The system has 10 roles across mobile app and web. Each person only sees the screens and actions relevant to their job.</p>
+        </div>
+
+        <!-- Section: Role Cards -->
+        <div class="section-label">Role Definitions</div>
+
+        <!-- Platform info box -->
+        <div style="background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px;">
+          &#x1F4F1; App Roles work in the yard with phones/tablets. &#x1F4BB; Web Roles work in the office on computers.
+        </div>
+
+        <div class="roles-grid">
+
+            <!-- 1. Driver -->
+            <div class="role-card blue">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F6DB;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Driver</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Picks up vehicles from customers, transports to yard. Usually the first person in the vehicle lifecycle. Brings cars in from customers.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Accept pickup jobs</li>
+                    <li><span class="check">&#10003;</span> Fill vehicle info</li>
+                    <li><span class="check">&#10003;</span> Take photos</li>
+                    <li><span class="check">&#10003;</span> Customer signature</li>
+                    <li><span class="check">&#10003;</span> Confirm arrival at yard</li>
+                </ul>
+            </div>
+
+            <!-- 2. Inspector -->
+            <div class="role-card amber">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F50D;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Inspector</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Inspects newly arrived vehicles: takes photos, checks components, assesses condition and damage.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Take 6-position photos</li>
+                    <li><span class="check">&#10003;</span> Component verification checklist</li>
+                    <li><span class="check">&#10003;</span> Condition assessment</li>
+                    <li><span class="check">&#10003;</span> Damage area marking</li>
+                    <li><span class="check">&#10003;</span> Scan vehicle QR</li>
+                </ul>
+            </div>
+
+            <!-- 3. Depolluter -->
+            <div class="role-card green">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F4A7;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Depolluter</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Drains all fluids and removes hazardous components. Records catalytic converter details.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Fluid drain confirmation</li>
+                    <li><span class="check">&#10003;</span> Component removal checklist</li>
+                    <li><span class="check">&#10003;</span> Catalytic converter recording</li>
+                    <li><span class="check">&#10003;</span> Scan vehicle QR</li>
+                </ul>
+            </div>
+
+            <!-- 4. Dismantler -->
+            <div class="role-card blue">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F527;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Dismantler</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Removes parts from vehicles. Scans part QR codes to confirm removal.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> View parts removal list</li>
+                    <li><span class="check">&#10003;</span> Scan part QR to confirm removal</li>
+                    <li><span class="check">&#10003;</span> Take part photos</li>
+                    <li><span class="check">&#10003;</span> Mark parts as removed</li>
+                </ul>
+            </div>
+
+            <!-- 5. Shelver -->
+            <div class="role-card orange">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F4E6;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Shelver</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Stores removed parts on shelves. Scans part QR then shelf QR to record location.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Scan part QR</li>
+                    <li><span class="check">&#10003;</span> Scan shelf QR</li>
+                    <li><span class="check">&#10003;</span> Assign storage location</li>
+                    <li><span class="check">&#10003;</span> View shelf inventory</li>
+                </ul>
+            </div>
+
+            <!-- 6. General Worker -->
+            <div class="role-card silver">
+                <div class="role-header">
+                    <div class="role-icon">&#x2B50;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">General Worker</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Can perform all yard operations. For small teams where workers handle multiple roles.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> All inspection tasks</li>
+                    <li><span class="check">&#10003;</span> All depollution tasks</li>
+                    <li><span class="check">&#10003;</span> All dismantling tasks</li>
+                    <li><span class="check">&#10003;</span> All shelving tasks</li>
+                    <li><span class="check">&#10003;</span> Scan any QR</li>
+                </ul>
+            </div>
+
+            <!-- 7. Loader -->
+            <div class="role-card teal">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F4E6;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Loader</span>
+                            <span class="role-platform">App</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Loads parts into containers for overseas export. Works with containers. Handles the export side of the business.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Scan parts into containers</li>
+                    <li><span class="check">&#10003;</span> View container contents</li>
+                    <li><span class="check">&#10003;</span> Confirm loading complete</li>
+                    <li><span class="check">&#10003;</span> Update container status</li>
+                </ul>
+            </div>
+
+            <!-- 8. Parts Manager -->
+            <div class="role-card green">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F527;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Parts Manager</span>
+                            <span class="role-platform">Web</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Manages parts inventory, pricing, and marketing. Desk-based role. Manages pricing, marketing, and parts sales.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Parts inventory entry</li>
+                    <li><span class="check">&#10003;</span> Set condition grades</li>
+                    <li><span class="check">&#10003;</span> Set pricing</li>
+                    <li><span class="check">&#10003;</span> Push to marketplace</li>
+                    <li><span class="check">&#10003;</span> View stock reports</li>
+                    <li><span class="check">&#10003;</span> Process parts sales</li>
+                </ul>
+            </div>
+
+            <!-- 9. Manager / Admin -->
+            <div class="role-card purple">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F454;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Manager / Admin</span>
+                            <span class="role-platform">Web</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Makes decisions, oversees operations, handles admin. Oversees everything. Makes decisions on vehicle routing and views reports.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Vehicle decision routing</li>
+                    <li><span class="check">&#10003;</span> Bulk operations</li>
+                    <li><span class="check">&#10003;</span> Dashboard &amp; reports</li>
+                    <li><span class="check">&#10003;</span> User management</li>
+                    <li><span class="check">&#10003;</span> Sold Complete processing</li>
+                    <li><span class="check">&#10003;</span> Scrap management</li>
+                </ul>
+            </div>
+
+            <!-- 10. Sales -->
+            <div class="role-card red">
+                <div class="role-header">
+                    <div class="role-icon">&#x1F4BC;</div>
+                    <div>
+                        <div style="display:flex;align-items:center;">
+                            <span class="role-name">Sales</span>
+                            <span class="role-platform">Web, Optional</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-description">Handles vehicle and parts sales, invoicing. Optional role &mdash; can be combined with Manager for smaller teams.</div>
+                <div class="permissions-label">Permissions</div>
+                <ul class="permissions-list">
+                    <li><span class="check">&#10003;</span> Whole vehicle sales</li>
+                    <li><span class="check">&#10003;</span> Invoice generation</li>
+                    <li><span class="check">&#10003;</span> Email to customers</li>
+                    <li><span class="check">&#10003;</span> Customer database</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Section: Permission Matrix -->
+        <div class="section-label">Permission Matrix</div>
+
+        <!-- Permission matrix info box -->
+        <div style="background:rgba(79,195,247,0.06); border-left:3px solid rgba(79,195,247,0.3); padding:12px 16px; border-radius:8px; font-size:13px; color:#8899aa; margin-bottom:16px;">
+          This table shows exactly what each role can access. &#10003; = Full access, &#x1F441; = View only, &mdash; = No access. Use this to set up user accounts for your team.
+        </div>
+
+        <div class="matrix-wrapper">
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>Module / Feature</th>
+                        <th class="col-blue">
+                            <span class="th-icon">&#x1F6DB;</span>
+                            Driver
+                        </th>
+                        <th class="col-amber">
+                            <span class="th-icon">&#x1F50D;</span>
+                            Inspector
+                        </th>
+                        <th class="col-green">
+                            <span class="th-icon">&#x1F4A7;</span>
+                            Depolluter
+                        </th>
+                        <th class="col-blue">
+                            <span class="th-icon">&#x1F527;</span>
+                            Dismantler
+                        </th>
+                        <th class="col-orange">
+                            <span class="th-icon">&#x1F4E6;</span>
+                            Shelver
+                        </th>
+                        <th class="col-silver">
+                            <span class="th-icon">&#x2B50;</span>
+                            Gen. Worker
+                        </th>
+                        <th class="col-teal">
+                            <span class="th-icon">&#x1F4E6;</span>
+                            Loader
+                        </th>
+                        <th class="col-green">
+                            <span class="th-icon">&#x1F527;</span>
+                            Parts Mgr
+                        </th>
+                        <th class="col-purple">
+                            <span class="th-icon">&#x1F454;</span>
+                            Manager
+                        </th>
+                        <th class="col-red">
+                            <span class="th-icon">&#x1F4BC;</span>
+                            Sales
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Columns: Driver | Inspector | Depolluter | Dismantler | Shelver | Gen. Worker | Loader | Parts Mgr | Manager | Sales -->
+                    <tr>
+                        <td>New Arrivals</td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Inspect</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Depollute</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Decision</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Parts Inventory</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Marketing</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dismantling</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Shelving</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Parts Sales</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Recycling Bulk</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Overseas</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sold Complete</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Scrap</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dashboard</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-read">&#x1F441;</span></td>
+                    </tr>
+                    <tr>
+                        <td>User Management</td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                        <td><span class="cell-yes">&#10003;</span></td>
+                        <td><span class="cell-no">&mdash;</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Legend -->
+        <div style="margin-top: 16px; display: flex; gap: 28px; font-size: 13px; color: var(--text-secondary);">
+            <div style="display:flex;align-items:center;gap:6px;">
+                <span class="cell-yes" style="font-size:14px;">&#10003;</span>
+                <span>Full Access</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <span class="cell-read" style="font-size:13px;">&#x1F441;</span>
+                <span>Read Only</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+                <span class="cell-no" style="font-size:14px;">&mdash;</span>
+                <span>No Access</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

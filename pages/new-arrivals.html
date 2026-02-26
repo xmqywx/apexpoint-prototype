@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Arrivals — Apexpoint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* ========== TOP BAR ========== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #1a1a1a;
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #667;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.back-link:hover { color: #4fc3f7; }
+.back-link svg { width: 16px; height: 16px; }
+.top-bar-divider {
+  width: 1px;
+  height: 24px;
+  background: #222;
+}
+.module-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+}
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: #4fc3f7;
+  color: #0a0a0a;
+}
+.btn-primary:hover {
+  background: #81d4fa;
+  box-shadow: 0 4px 20px rgba(79, 195, 247, 0.3);
+}
+.btn-secondary {
+  background: #1a1a1e;
+  color: #ccc;
+  border: 1px solid #2a2a2e;
+}
+.btn-secondary:hover {
+  background: #222;
+  border-color: #3a3a3e;
+}
+.btn-icon {
+  padding: 8px;
+  border-radius: 8px;
+  background: #1a1a1e;
+  border: 1px solid #2a2a2e;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icon:hover { background: #222; color: #fff; }
+.btn-icon.active {
+  background: rgba(79, 195, 247, 0.12);
+  border-color: rgba(79, 195, 247, 0.3);
+  color: #4fc3f7;
+}
+.btn-icon svg { width: 18px; height: 18px; }
+
+/* ========== TOOLBAR ========== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 7px 14px;
+  min-width: 220px;
+  transition: border-color 0.2s;
+}
+.search-box:focus-within { border-color: #4fc3f7; }
+.search-box svg { color: #555; width: 16px; height: 16px; flex-shrink: 0; }
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #e0e0e0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  width: 100%;
+}
+.search-box input::placeholder { color: #555; }
+
+.pipeline-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8px;
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #888;
+}
+.stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.stat-count {
+  font-weight: 700;
+  color: #ccc;
+}
+
+/* ========== KANBAN BOARD ========== */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 0 28px 40px;
+  min-height: calc(100vh - 140px);
+}
+.kanban-column {
+  background: #111114;
+  border-radius: 12px;
+  border: 1px solid #1a1a1e;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #1a1a1e;
+  flex-shrink: 0;
+}
+.column-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.column-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.column-indicator.arrived { background: #4fc3f7; }
+.column-indicator.inspect { background: #ffb74d; }
+.column-indicator.depollute { background: #66bb6a; }
+.column-indicator.decision { background: #ab47bc; }
+
+.column-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+.column-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  color: #888;
+}
+.column-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ========== VEHICLE CARD ========== */
+.vehicle-card {
+  background: #1a1a1e;
+  border: 1px solid #252528;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.vehicle-card:hover {
+  border-color: #3a3a3e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.vehicle-card.arrived:hover { border-color: rgba(79, 195, 247, 0.35); }
+.vehicle-card.inspect:hover { border-color: rgba(255, 183, 77, 0.35); }
+.vehicle-card.depollute:hover { border-color: rgba(102, 187, 106, 0.35); }
+.vehicle-card.decision:hover { border-color: rgba(171, 71, 188, 0.35); }
+
+.vehicle-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 10px 10px 0 0;
+}
+.vehicle-card.arrived::before { background: #4fc3f7; }
+.vehicle-card.inspect::before { background: #ffb74d; }
+.vehicle-card.depollute::before { background: #66bb6a; }
+.vehicle-card.decision::before { background: #ab47bc; }
+
+.card-top {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.car-image-placeholder {
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  background: #252528;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  overflow: hidden;
+}
+.car-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-info { flex: 1; min-width: 0; }
+.car-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8e8e8;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-rego {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 1px;
+  background: #111114;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.card-meta-item {
+  font-size: 11px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-meta-item svg { width: 12px; height: 12px; }
+
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: #252528;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.progress-fill.arrived { background: #4fc3f7; }
+.progress-fill.inspect { background: #ffb74d; }
+.progress-fill.depollute { background: #66bb6a; }
+.progress-fill.decision { background: #ab47bc; }
+
+.progress-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #666;
+  min-width: 28px;
+  text-align: right;
+}
+
+.card-tags-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.card-tag-sm {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  color: #666;
+}
+
+/* ========== LIST VIEW ========== */
+.list-view {
+  display: none;
+  padding: 0 28px 40px;
+}
+.list-view.active { display: block; }
+.kanban-board.hidden { display: none; }
+
+.list-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #111114;
+  border-radius: 12px;
+  border: 1px solid #1a1a1e;
+  overflow: hidden;
+}
+.list-table thead th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #666;
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #1a1a1e;
+  background: #0f0f12;
+  position: sticky;
+  top: 56px;
+}
+.list-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.list-table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+.list-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #141418;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.list-vehicle-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.list-car-thumb {
+  width: 44px;
+  height: 32px;
+  border-radius: 4px;
+  background: #1a1a1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.list-car-name { font-weight: 600; color: #e0e0e0; }
+.list-rego {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #888;
+}
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.stage-badge.arrived {
+  background: rgba(79, 195, 247, 0.12);
+  color: #4fc3f7;
+}
+.stage-badge.inspect {
+  background: rgba(255, 183, 77, 0.12);
+  color: #ffb74d;
+}
+.stage-badge.depollute {
+  background: rgba(102, 187, 106, 0.12);
+  color: #66bb6a;
+}
+.stage-badge.decision {
+  background: rgba(171, 71, 188, 0.12);
+  color: #ab47bc;
+}
+.stage-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.stage-badge.arrived .stage-badge-dot { background: #4fc3f7; }
+.stage-badge.inspect .stage-badge-dot { background: #ffb74d; }
+.stage-badge.depollute .stage-badge-dot { background: #66bb6a; }
+.stage-badge.decision .stage-badge-dot { background: #ab47bc; }
+
+.list-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+.list-progress .progress-bar { flex: 1; }
+.list-date {
+  font-size: 12px;
+  color: #666;
+}
+
+/* ========== DRAWER OVERLAY ========== */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+.drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 480px;
+  max-width: 100vw;
+  height: 100vh;
+  background: #111114;
+  border-left: 1px solid #1a1a1e;
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.drawer.active {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #1a1a1e;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.drawer-header-info { flex: 1; }
+.drawer-vehicle-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.drawer-vehicle-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.drawer-rego {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #888;
+  background: #1a1a1e;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.drawer-stage {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.drawer-stage.arrived { background: rgba(79,195,247,0.12); color: #4fc3f7; }
+.drawer-stage.inspect { background: rgba(255,183,77,0.12); color: #ffb74d; }
+.drawer-stage.depollute { background: rgba(102,187,106,0.12); color: #66bb6a; }
+.drawer-stage.decision { background: rgba(171,71,188,0.12); color: #ab47bc; }
+
+.drawer-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #252528;
+  background: #1a1a1e;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.drawer-close:hover { background: #252528; color: #fff; }
+.drawer-close svg { width: 16px; height: 16px; }
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* ========== DRAWER: ARRIVED ========== */
+.arrived-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.detail-item {
+  background: #1a1a1e;
+  border-radius: 8px;
+  padding: 12px;
+}
+.detail-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 4px;
+}
+.detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1a1a1e;
+}
+.section-title:not(:first-child) {
+  margin-top: 24px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  position: relative;
+}
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 34px;
+  bottom: -2px;
+  width: 1px;
+  background: #252528;
+}
+.timeline-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+.timeline-dot.done { background: rgba(102,187,106,0.15); color: #66bb6a; }
+.timeline-dot.current { background: rgba(79,195,247,0.15); color: #4fc3f7; }
+.timeline-dot.pending { background: #1a1a1e; color: #444; }
+.timeline-info {
+  flex: 1;
+}
+.timeline-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ccc;
+  margin-bottom: 2px;
+}
+.timeline-subtitle {
+  font-size: 11px;
+  color: #555;
+}
+
+/* ========== DRAWER: INSPECT ========== */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.photo-slot {
+  aspect-ratio: 4/3;
+  background: #1a1a1e;
+  border: 1px dashed #333;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.photo-slot:hover {
+  border-color: #555;
+  background: #222;
+}
+.photo-slot.has-photo {
+  border-style: solid;
+  border-color: #333;
+  background: #222;
+}
+.photo-slot svg { color: #444; width: 20px; height: 20px; }
+.photo-slot-label { font-size: 9px; color: #555; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.photo-slot.has-photo .photo-slot-label { color: #66bb6a; }
+
+.checklist-group {
+  margin-bottom: 20px;
+}
+.checklist-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.checklist-group-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #666;
+  background: #1a1a1e;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.checklist-item:hover { background: rgba(255,255,255,0.03); }
+.checklist-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.checklist-item.checked .checklist-check {
+  background: #66bb6a;
+  border-color: #66bb6a;
+}
+.checklist-item.checked .checklist-check::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid #111;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.checklist-item-text {
+  font-size: 13px;
+  color: #bbb;
+  flex: 1;
+}
+.checklist-item.checked .checklist-item-text {
+  color: #666;
+  text-decoration: line-through;
+}
+
+/* ========== DRAWER: DEPOLLUTE ========== */
+.depollute-section {
+  margin-bottom: 24px;
+}
+.depollute-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a1e;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.depollute-item:hover { background: #222; }
+.depollute-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.depollute-icon.fluid { background: rgba(79,195,247,0.12); }
+.depollute-icon.component { background: rgba(255,183,77,0.12); }
+.depollute-icon.cat { background: rgba(171,71,188,0.12); }
+.depollute-info { flex: 1; }
+.depollute-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ccc;
+}
+.depollute-desc {
+  font-size: 11px;
+  color: #555;
+}
+.depollute-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.depollute-status.done { background: rgba(102,187,106,0.12); color: #66bb6a; }
+.depollute-status.pending { background: rgba(255,255,255,0.04); color: #555; }
+.depollute-status.in-progress { background: rgba(255,183,77,0.12); color: #ffb74d; }
+
+.cat-alert {
+  background: rgba(171,71,188,0.08);
+  border: 1px solid rgba(171,71,188,0.2);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 6px;
+}
+.cat-alert-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ce93d8;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-alert-text {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+.cat-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cat-field {
+  background: rgba(0,0,0,0.3);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.cat-field-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.cat-field-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ce93d8;
+}
+
+/* ========== DRAWER: DECISION ========== */
+.decision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.decision-btn {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 2px solid;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.decision-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.decision-btn:hover::before { opacity: 1; }
+.decision-btn:hover { transform: scale(1.03); }
+
+.decision-btn.parts {
+  border-color: rgba(102,187,106,0.3);
+}
+.decision-btn.parts::before { background: rgba(102,187,106,0.06); }
+.decision-btn.parts:hover { border-color: #66bb6a; box-shadow: 0 0 30px rgba(102,187,106,0.15); }
+
+.decision-btn.overseas {
+  border-color: rgba(171,71,188,0.3);
+}
+.decision-btn.overseas::before { background: rgba(171,71,188,0.06); }
+.decision-btn.overseas:hover { border-color: #ab47bc; box-shadow: 0 0 30px rgba(171,71,188,0.15); }
+
+.decision-btn.sold-complete {
+  border-color: rgba(239,83,80,0.3);
+}
+.decision-btn.sold-complete::before { background: rgba(239,83,80,0.06); }
+.decision-btn.sold-complete:hover { border-color: #ef5350; box-shadow: 0 0 30px rgba(239,83,80,0.15); }
+
+.decision-btn.scrap {
+  border-color: rgba(38,166,154,0.3);
+}
+.decision-btn.scrap::before { background: rgba(38,166,154,0.06); }
+.decision-btn.scrap:hover { border-color: #26a69a; box-shadow: 0 0 30px rgba(38,166,154,0.15); }
+
+.decision-icon {
+  font-size: 36px;
+  position: relative;
+  z-index: 1;
+}
+.decision-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+.decision-btn.parts .decision-label { color: #66bb6a; }
+.decision-btn.overseas .decision-label { color: #ab47bc; }
+.decision-btn.sold-complete .decision-label { color: #ef5350; }
+.decision-btn.scrap .decision-label { color: #26a69a; }
+
+.decision-desc {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 10px;
+}
+
+.decision-summary {
+  background: #1a1a1e;
+  border-radius: 10px;
+  padding: 16px;
+}
+.decision-summary-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 12px;
+}
+.decision-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.decision-summary-row:not(:last-child) {
+  border-bottom: 1px solid #222;
+}
+.decision-summary-label { color: #888; }
+.decision-summary-value { font-weight: 600; color: #ddd; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.decision-back-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid #333;
+  color: #aaa;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.decision-back-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-color: #555;
+}
+
+/* QR Preview */
+.qr-preview-section {
+  background: #1a1a1e;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  animation: fadeSlideUp 0.3s ease;
+}
+.qr-preview-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 14px;
+}
+.qr-label-preview {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+}
+.qr-code-mock {
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.qr-code-mock::after {
+  content: 'QR';
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  z-index: 1;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+.qr-label-details {
+  flex: 1;
+}
+.qr-label-details-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 11px;
+  border-bottom: 1px solid #eee;
+}
+.qr-label-details-row:last-child { border-bottom: none; }
+.qr-label-details-key {
+  color: #888;
+  font-weight: 500;
+}
+.qr-label-details-val {
+  color: #222;
+  font-weight: 700;
+  text-align: right;
+}
+.qr-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.qr-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+.qr-info-text {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.5;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  border: 1px solid #252528;
+}
+
+/* ========== DRAWER FOOTER ========== */
+.drawer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #1a1a1e;
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.drawer-footer .btn { flex: 1; justify-content: center; }
+
+/* ========== SCAN MODAL ========== */
+.scan-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+.scan-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+.scan-modal {
+  background: #141418;
+  border: 1px solid #252528;
+  border-radius: 16px;
+  width: 400px;
+  max-width: 90vw;
+  padding: 32px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scan-modal-overlay.active .scan-modal {
+  transform: scale(1);
+}
+.scan-icon-lg {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: rgba(79, 195, 247, 0.08);
+  border: 2px dashed rgba(79, 195, 247, 0.3);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  animation: pulse-border 2s infinite;
+}
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(79, 195, 247, 0.3); }
+  50% { border-color: rgba(79, 195, 247, 0.6); }
+}
+.scan-modal h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.scan-modal p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.scan-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.scan-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: #1a1a1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  outline: none;
+  text-align: center;
+}
+.scan-input:focus { border-color: #4fc3f7; }
+.scan-input::placeholder { color: #444; text-transform: none; letter-spacing: 0; }
+
+/* ========== HELPER TEXT & INFO STYLES ========== */
+.page-intro-banner {
+  margin: 0 28px 8px;
+  padding: 14px 18px;
+  background: rgba(79, 195, 247, 0.06);
+  border-left: 3px solid rgba(79, 195, 247, 0.4);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: #999;
+  line-height: 1.6;
+}
+.column-desc {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid #1a1a1e;
+}
+.column-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #777;
+  background: rgba(255,255,255,0.04);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+  margin-right: 4px;
+}
+.drawer-helper-text {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: rgba(79, 195, 247, 0.06);
+  border-left: 3px solid rgba(79, 195, 247, 0.3);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+.drawer-helper-text.warn {
+  background: rgba(239, 83, 80, 0.06);
+  border-left-color: rgba(239, 83, 80, 0.4);
+}
+.progress-hint {
+  font-size: 9px;
+  color: #555;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+.vehicle-card .progress-bar-container::after {
+  content: 'Checklist completion';
+  display: block;
+  font-size: 9px;
+  color: #555;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+  width: 100%;
+}
+.vehicle-card .progress-bar-container {
+  flex-wrap: wrap;
+}
+@media (max-width: 768px) {
+  .page-intro-banner {
+    margin: 0 16px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+    padding: 0 16px 40px;
+  }
+  .toolbar { padding: 12px 16px; }
+  .top-bar { padding: 0 16px; }
+  .search-box { min-width: 160px; }
+  .pipeline-stats { display: none; }
+  .drawer { width: 100%; }
+  .list-view { padding: 0 16px 40px; }
+  .list-table { font-size: 12px; }
+  .decision-grid { gap: 8px; }
+}
+@media (max-width: 480px) {
+  .toolbar-left { flex-wrap: wrap; }
+  .top-bar-right .btn span.btn-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Back to Prototype
+    </a>
+    <div class="top-bar-divider"></div>
+    <span class="module-title">New Arrivals</span>
+  </div>
+  <div class="top-bar-right">
+    <div class="pipeline-stats">
+      <div class="stat-item">
+        <span class="stat-dot" style="background:#4fc3f7"></span>
+        <span class="stat-count">4</span> Arrived
+      </div>
+      <div class="stat-item">
+        <span class="stat-dot" style="background:#ffb74d"></span>
+        <span class="stat-count">3</span> Inspect
+      </div>
+      <div class="stat-item">
+        <span class="stat-dot" style="background:#66bb6a"></span>
+        <span class="stat-count">3</span> Depollute
+      </div>
+      <div class="stat-item">
+        <span class="stat-dot" style="background:#ab47bc"></span>
+        <span class="stat-count">3</span> Label
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOOLBAR ==================== -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <button class="btn btn-primary" onclick="openScanModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 012-2h2"/><path d="M17 3h2a2 2 0 012 2v2"/><path d="M21 17v2a2 2 0 01-2 2h-2"/><path d="M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+      <span class="btn-label">Scan to Add</span>
+    </button>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search REGO, make, model..." id="searchInput" oninput="filterCards()">
+    </div>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn-icon active" id="kanbanViewBtn" onclick="switchView('kanban')" title="Kanban View">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+    </button>
+    <button class="btn-icon" id="listViewBtn" onclick="switchView('list')" title="List View">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== INTRO BANNER ==================== -->
+<div class="page-intro-banner">
+  Every vehicle that arrives at the yard goes through <strong style="color:#ccc">4 stages</strong> before being processed. This board shows all vehicles and their current stage. Drag cards or click to advance vehicles through the pipeline.
+</div>
+
+<!-- ==================== KANBAN BOARD ==================== -->
+<div class="kanban-board" id="kanbanBoard">
+
+  <!-- ===== ARRIVED COLUMN ===== -->
+  <div class="kanban-column">
+    <div class="column-header">
+      <div class="column-header-left">
+        <div class="column-indicator arrived"></div>
+        <span class="column-name">Arrived</span>
+      </div>
+      <span class="column-count">4</span>
+    </div>
+    <div class="column-desc">
+      Vehicle just arrived at the yard. Basic info recorded.
+      <div><span class="column-role-badge">Driver</span><span class="column-role-badge">Admin</span></div>
+    </div>
+    <div class="column-body">
+
+      <div class="vehicle-card arrived" onclick="openDrawer('arrived', this)" data-name="2021 Mazda CX-5 Touring" data-rego="1MW 2AB" data-vin="JM3KFBCM5M0123456" data-color-ext="Soul Red Crystal" data-odometer="87,432 km" data-arrived="27 Feb 2026" data-source="Insurance — AAMI" data-progress="25">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1e2a3a"/><path d="M6 16h20M8 12l3-5h10l3 5" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#4fc3f7" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#4fc3f7" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2021 Mazda CX-5 Touring</div>
+            <span class="car-rego">1MW 2AB</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Today
+          </span>
+          <span class="card-meta-item">Insurance</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill arrived" style="width:25%"></div></div>
+          <span class="progress-text">25%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card arrived" onclick="openDrawer('arrived', this)" data-name="2018 Ford Ranger XLT" data-rego="BN 54 TF" data-vin="MNAUMFF50JW654321" data-color-ext="Aluminium Silver" data-odometer="143,210 km" data-arrived="26 Feb 2026" data-source="Private Seller" data-progress="50">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1e2a3a"/><path d="M4 15h24M7 11l2-4h12l4 4" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="15" r="2.5" fill="#4fc3f7" opacity="0.4"/><circle cx="23" cy="15" r="2.5" fill="#4fc3f7" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2018 Ford Ranger XLT</div>
+            <span class="car-rego">BN 54 TF</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Yesterday
+          </span>
+          <span class="card-meta-item">Private</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill arrived" style="width:50%"></div></div>
+          <span class="progress-text">50%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card arrived" onclick="openDrawer('arrived', this)" data-name="2016 Holden Commodore VF" data-rego="YDH 007" data-vin="6G1FC5DS0GL789012" data-color-ext="Phantom Black" data-odometer="198,500 km" data-arrived="25 Feb 2026" data-source="Auction — Pickles" data-progress="10">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1e2a3a"/><path d="M5 15h22M8 11l2-4h12l3 4" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="15" r="2" fill="#4fc3f7" opacity="0.4"/><circle cx="22" cy="15" r="2" fill="#4fc3f7" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2016 Holden Commodore VF</div>
+            <span class="car-rego">YDH 007</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            2 days ago
+          </span>
+          <span class="card-meta-item">Auction</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill arrived" style="width:10%"></div></div>
+          <span class="progress-text">10%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card arrived" onclick="openDrawer('arrived', this)" data-name="2020 Kia Cerato Sport" data-rego="DLR 314" data-vin="KNAFX4A67L5345678" data-color-ext="Gravity Grey" data-odometer="54,100 km" data-arrived="25 Feb 2026" data-source="Insurance — Suncorp" data-progress="0">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1e2a3a"/><path d="M5 16h22M9 12l2-4h10l3 4" stroke="#4fc3f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#4fc3f7" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#4fc3f7" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2020 Kia Cerato Sport</div>
+            <span class="car-rego">DLR 314</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            2 days ago
+          </span>
+          <span class="card-meta-item">Insurance</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill arrived" style="width:0%"></div></div>
+          <span class="progress-text">0%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#ef5350">New</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== INSPECT COLUMN ===== -->
+  <div class="kanban-column">
+    <div class="column-header">
+      <div class="column-header-left">
+        <div class="column-indicator inspect"></div>
+        <span class="column-name">Inspect</span>
+      </div>
+      <span class="column-count">3</span>
+    </div>
+    <div class="column-desc">
+      Worker checks the vehicle: takes photos, verifies components, assesses condition and damage.
+      <div><span class="column-role-badge">Yard Worker</span></div>
+    </div>
+    <div class="column-body">
+
+      <div class="vehicle-card inspect" onclick="openDrawer('inspect', this)" data-name="2019 Toyota Camry Ascent" data-rego="ABC 123" data-vin="6T1BF3FK8KU901234" data-color-ext="Glacier White" data-odometer="62,300 km" data-arrived="22 Feb 2026" data-source="Insurance — NRMA" data-progress="65"
+        data-photos="front,rear,left,right"
+        data-component="Engine Bay,Transmission,Suspension,Wheels & Tyres,Exhaust System,Electrical System,Air Conditioning"
+        data-component-done="Engine Bay,Transmission,Suspension,Wheels & Tyres"
+        data-condition="Exterior Body,Interior Cabin,Underbody,Glass & Mirrors"
+        data-condition-done="Exterior Body,Interior Cabin"
+        data-damage="Front left quarter panel — heavy impact,Radiator support — buckled,Left headlight assembly — shattered">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#2a2210"/><path d="M5 16h22M9 12l2-4h10l3 4" stroke="#ffb74d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#ffb74d" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#ffb74d" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2019 Toyota Camry Ascent</div>
+            <span class="car-rego">ABC 123</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Jake M.
+          </span>
+          <span class="card-meta-item">Day 5</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill inspect" style="width:65%"></div></div>
+          <span class="progress-text">65%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card inspect" onclick="openDrawer('inspect', this)" data-name="2017 Hyundai i30 Active" data-rego="XYZ 789" data-vin="KMHD35LH5HU567890" data-color-ext="Fiery Red" data-odometer="112,800 km" data-arrived="20 Feb 2026" data-source="Insurance — Allianz" data-progress="40"
+        data-photos="front,rear"
+        data-component="Engine Bay,Transmission,Suspension,Wheels & Tyres,Exhaust System,Electrical System,Air Conditioning"
+        data-component-done="Engine Bay,Transmission"
+        data-condition="Exterior Body,Interior Cabin,Underbody,Glass & Mirrors"
+        data-condition-done="Exterior Body"
+        data-damage="Rear end — moderate collision,Boot floor — deformed,Rear bumper bar — cracked">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#2a2210"/><path d="M6 16h20M9 12l2-4h10l2 4" stroke="#ffb74d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#ffb74d" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#ffb74d" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2017 Hyundai i30 Active</div>
+            <span class="car-rego">XYZ 789</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Steve R.
+          </span>
+          <span class="card-meta-item">Day 7</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill inspect" style="width:40%"></div></div>
+          <span class="progress-text">40%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card inspect" onclick="openDrawer('inspect', this)" data-name="2015 Nissan Navara ST" data-rego="NVR 456" data-vin="JN1TBNT30Z0234567" data-color-ext="Brilliant Silver" data-odometer="201,400 km" data-arrived="19 Feb 2026" data-source="Private Seller" data-progress="85"
+        data-photos="front,rear,left,right,engine,interior"
+        data-component="Engine Bay,Transmission,Suspension,Wheels & Tyres,Exhaust System,Electrical System,Air Conditioning"
+        data-component-done="Engine Bay,Transmission,Suspension,Wheels & Tyres,Exhaust System,Electrical System"
+        data-condition="Exterior Body,Interior Cabin,Underbody,Glass & Mirrors"
+        data-condition-done="Exterior Body,Interior Cabin,Underbody,Glass & Mirrors"
+        data-damage="Minor hail damage — roof and bonnet,Rust — left sill panel">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#2a2210"/><path d="M4 15h24M7 11l2-4h14l3 4" stroke="#ffb74d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="15" r="2.5" fill="#ffb74d" opacity="0.4"/><circle cx="23" cy="15" r="2.5" fill="#ffb74d" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2015 Nissan Navara ST</div>
+            <span class="car-rego">NVR 456</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Jake M.
+          </span>
+          <span class="card-meta-item">Day 8</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill inspect" style="width:85%"></div></div>
+          <span class="progress-text">85%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#66bb6a">Almost Done</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== DEPOLLUTE COLUMN ===== -->
+  <div class="kanban-column">
+    <div class="column-header">
+      <div class="column-header-left">
+        <div class="column-indicator depollute"></div>
+        <span class="column-name">Depollute</span>
+      </div>
+      <span class="column-count">3</span>
+    </div>
+    <div class="column-desc">
+      Worker drains all fluids and removes hazardous components before the vehicle can be processed.
+      <div><span class="column-role-badge">Yard Worker</span></div>
+    </div>
+    <div class="column-body">
+
+      <div class="vehicle-card depollute" onclick="openDrawer('depollute', this)" data-name="2014 Subaru Forester XT" data-rego="SBR 991" data-vin="JF2SJGDC5EH456789" data-color-ext="Ice Silver Metallic" data-odometer="156,700 km" data-arrived="15 Feb 2026" data-source="Insurance — QBE" data-progress="70"
+        data-fluids="Engine Oil,Coolant,Brake Fluid,Power Steering Fluid,Transmission Fluid,Windscreen Washer,Fuel (Petrol)"
+        data-fluids-done="Engine Oil,Coolant,Brake Fluid,Power Steering Fluid"
+        data-components="Battery,Air Conditioning Gas,Airbags (x6),Tyres,Wheels"
+        data-components-done="Battery,Air Conditioning Gas,Airbags (x6)"
+        data-cat-present="Yes" data-cat-type="Three-Way Catalytic" data-cat-count="1" data-cat-serial="CAT-2014-SBR-0041">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1a2a1a"/><path d="M5 16h22M9 12l2-4h10l3 4" stroke="#66bb6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#66bb6a" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#66bb6a" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2014 Subaru Forester XT</div>
+            <span class="car-rego">SBR 991</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Mick T.
+          </span>
+          <span class="card-meta-item">Day 12</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill depollute" style="width:70%"></div></div>
+          <span class="progress-text">70%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card depollute" onclick="openDrawer('depollute', this)" data-name="2013 Toyota HiLux SR5" data-rego="THL 247" data-vin="MROFB3CD70D890123" data-color-ext="Eclipse Black" data-odometer="234,100 km" data-arrived="12 Feb 2026" data-source="Auction — Manheim" data-progress="45"
+        data-fluids="Engine Oil,Coolant,Brake Fluid,Power Steering Fluid,Transmission Fluid,Diff Oil,Windscreen Washer,Fuel (Diesel)"
+        data-fluids-done="Engine Oil,Coolant,Brake Fluid"
+        data-components="Battery,Air Conditioning Gas,Airbags (x4),Tyres,Wheels,Spare Wheel"
+        data-components-done="Battery"
+        data-cat-present="Yes" data-cat-type="Diesel Oxidation Catalyst" data-cat-count="1" data-cat-serial="CAT-2013-THL-0088">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1a2a1a"/><path d="M4 15h24M7 11l2-4h14l3 4" stroke="#66bb6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="15" r="2.5" fill="#66bb6a" opacity="0.4"/><circle cx="23" cy="15" r="2.5" fill="#66bb6a" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2013 Toyota HiLux SR5</div>
+            <span class="car-rego">THL 247</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Mick T.
+          </span>
+          <span class="card-meta-item">Day 15</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill depollute" style="width:45%"></div></div>
+          <span class="progress-text">45%</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card depollute" onclick="openDrawer('depollute', this)" data-name="2016 Mitsubishi Triton GLX" data-rego="MTN 808" data-vin="MMBNG46GLGH012345" data-color-ext="Sterling Silver" data-odometer="178,900 km" data-arrived="10 Feb 2026" data-source="Insurance — GIO" data-progress="90"
+        data-fluids="Engine Oil,Coolant,Brake Fluid,Power Steering Fluid,Transmission Fluid,Diff Oil,Windscreen Washer,Fuel (Diesel)"
+        data-fluids-done="Engine Oil,Coolant,Brake Fluid,Power Steering Fluid,Transmission Fluid,Diff Oil,Windscreen Washer,Fuel (Diesel)"
+        data-components="Battery,Air Conditioning Gas,Airbags (x6),Tyres,Wheels"
+        data-components-done="Battery,Air Conditioning Gas,Airbags (x6),Tyres"
+        data-cat-present="Yes" data-cat-type="Diesel Particulate Filter" data-cat-count="1" data-cat-serial="CAT-2016-MTN-0156">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#1a2a1a"/><path d="M4 15h24M7 11l2-4h14l3 4" stroke="#66bb6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="15" r="2.5" fill="#66bb6a" opacity="0.4"/><circle cx="23" cy="15" r="2.5" fill="#66bb6a" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2016 Mitsubishi Triton GLX</div>
+            <span class="car-rego">MTN 808</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Dave L.
+          </span>
+          <span class="card-meta-item">Day 17</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill depollute" style="width:90%"></div></div>
+          <span class="progress-text">90%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#66bb6a">Almost Done</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== LABEL COLUMN ===== -->
+  <div class="kanban-column">
+    <div class="column-header">
+      <div class="column-header-left">
+        <div class="column-indicator decision"></div>
+        <span class="column-name">Label</span>
+      </div>
+      <span class="column-count">3</span>
+    </div>
+    <div class="column-desc">
+      Choose destination and print a colored QR label for the vehicle.
+      <div><span class="column-role-badge">&#128187; Manager</span></div>
+    </div>
+    <div class="column-body">
+
+      <div class="vehicle-card decision" onclick="openDrawer('decision', this)" data-name="2012 Holden Colorado LTZ" data-rego="COL 332" data-vin="MMU136MD6CH567890" data-color-ext="Royal Grey" data-odometer="267,000 km" data-arrived="5 Feb 2026" data-source="Insurance — RACV" data-progress="100"
+        data-est-parts="$4,200" data-est-overseas="$2,800" data-est-complete="$3,500" data-est-scrap="$450" data-weight="1,940 kg" data-cat-value="$180">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#221a2a"/><path d="M4 15h24M7 11l2-4h14l3 4" stroke="#ab47bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="15" r="2.5" fill="#ab47bc" opacity="0.4"/><circle cx="23" cy="15" r="2.5" fill="#ab47bc" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2012 Holden Colorado LTZ</div>
+            <span class="car-rego">COL 332</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Day 22
+          </span>
+          <span class="card-meta-item">Awaiting</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill decision" style="width:100%"></div></div>
+          <span class="progress-text">100%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#ab47bc">Ready</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card decision" onclick="openDrawer('decision', this)" data-name="2011 Toyota Corolla Ascent" data-rego="TCR 519" data-vin="JTNBU4EE7BJ234567" data-color-ext="Glacier White" data-odometer="189,200 km" data-arrived="3 Feb 2026" data-source="Private Seller" data-progress="100"
+        data-est-parts="$2,800" data-est-overseas="$1,900" data-est-complete="$2,200" data-est-scrap="$320" data-weight="1,270 kg" data-cat-value="$120">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#221a2a"/><path d="M6 16h20M9 12l2-4h10l2 4" stroke="#ab47bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="10" cy="16" r="2" fill="#ab47bc" opacity="0.4"/><circle cx="22" cy="16" r="2" fill="#ab47bc" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2011 Toyota Corolla Ascent</div>
+            <span class="car-rego">TCR 519</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Day 24
+          </span>
+          <span class="card-meta-item">Awaiting</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill decision" style="width:100%"></div></div>
+          <span class="progress-text">100%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#ab47bc">Ready</span>
+        </div>
+      </div>
+
+      <div class="vehicle-card decision" onclick="openDrawer('decision', this)" data-name="2009 Nissan Patrol GU" data-rego="PTR 074" data-vin="JN1TBSY61Z0678901" data-color-ext="Titanium Grey" data-odometer="312,500 km" data-arrived="1 Feb 2026" data-source="Auction — Grays" data-progress="100"
+        data-est-parts="$6,500" data-est-overseas="$4,200" data-est-complete="$5,800" data-est-scrap="$620" data-weight="2,540 kg" data-cat-value="$240">
+        <div class="card-top">
+          <div class="car-image-placeholder">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none"><rect width="32" height="24" rx="4" fill="#221a2a"/><path d="M3 14h26M7 10l2-4h14l4 4" stroke="#ab47bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/><circle cx="9" cy="14" r="2.5" fill="#ab47bc" opacity="0.4"/><circle cx="23" cy="14" r="2.5" fill="#ab47bc" opacity="0.4"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="car-name">2009 Nissan Patrol GU</div>
+            <span class="car-rego">PTR 074</span>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="card-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Day 26
+          </span>
+          <span class="card-meta-item">Awaiting</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar"><div class="progress-fill decision" style="width:100%"></div></div>
+          <span class="progress-text">100%</span>
+        </div>
+        <div class="card-tags-row">
+          <span class="card-tag-sm" style="color:#ab47bc">Ready</span>
+          <span class="card-tag-sm" style="color:#ffb74d">High Value</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== LIST VIEW ==================== -->
+<div class="list-view" id="listView">
+  <table class="list-table" id="listTable">
+    <thead>
+      <tr>
+        <th>Vehicle</th>
+        <th>REGO</th>
+        <th>Stage</th>
+        <th>Progress</th>
+        <th>Source</th>
+        <th>Arrived</th>
+        <th>Assigned</th>
+      </tr>
+    </thead>
+    <tbody id="listTableBody">
+      <!-- Populated by JS -->
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== DRAWER OVERLAY ==================== -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- ==================== DRAWER ==================== -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-header-info">
+      <div class="drawer-vehicle-name" id="drawerName"></div>
+      <div class="drawer-vehicle-meta">
+        <span class="drawer-rego" id="drawerRego"></span>
+        <span class="drawer-stage" id="drawerStage"></span>
+      </div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <!-- Dynamic content -->
+  </div>
+  <div class="drawer-footer" id="drawerFooter">
+    <!-- Dynamic buttons -->
+  </div>
+</div>
+
+<!-- ==================== SCAN MODAL ==================== -->
+<div class="scan-modal-overlay" id="scanModal" onclick="if(event.target===this)closeScanModal()">
+  <div class="scan-modal">
+    <div class="scan-icon-lg">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 012-2h2"/><path d="M17 3h2a2 2 0 012 2v2"/><path d="M21 17v2a2 2 0 01-2 2h-2"/><path d="M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+    </div>
+    <h3>Scan Vehicle REGO</h3>
+    <p>Point your device camera at the number plate, or type the REGO manually below.</p>
+    <div class="scan-input-row">
+      <input type="text" class="scan-input" placeholder="e.g. ABC 123" maxlength="8" id="scanInput">
+      <button class="btn btn-primary" onclick="addVehicle()">Add</button>
+    </div>
+    <button class="btn btn-secondary" style="width:100%" onclick="closeScanModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===== VIEW SWITCHING =====
+function switchView(view) {
+  const kanbanBoard = document.getElementById('kanbanBoard');
+  const listView = document.getElementById('listView');
+  const kanbanBtn = document.getElementById('kanbanViewBtn');
+  const listBtn = document.getElementById('listViewBtn');
+
+  if (view === 'kanban') {
+    kanbanBoard.classList.remove('hidden');
+    listView.classList.remove('active');
+    kanbanBtn.classList.add('active');
+    listBtn.classList.remove('active');
+  } else {
+    kanbanBoard.classList.add('hidden');
+    listView.classList.add('active');
+    kanbanBtn.classList.remove('active');
+    listBtn.classList.add('active');
+    populateListView();
+  }
+}
+
+function populateListView() {
+  const tbody = document.getElementById('listTableBody');
+  tbody.innerHTML = '';
+
+  const allCards = document.querySelectorAll('.vehicle-card');
+  allCards.forEach(card => {
+    const stage = card.classList.contains('arrived') ? 'arrived' :
+                  card.classList.contains('inspect') ? 'inspect' :
+                  card.classList.contains('depollute') ? 'depollute' : 'decision';
+    const stageLabelMap = { arrived: 'Arrived', inspect: 'Inspect', depollute: 'Depollute', decision: 'Label' };
+    const stageLabel = stageLabelMap[stage] || stage;
+    const name = card.dataset.name;
+    const rego = card.dataset.rego;
+    const progress = parseInt(card.dataset.progress);
+    const source = card.dataset.source;
+    const arrived = card.dataset.arrived;
+    const assignee = card.querySelector('.card-meta-item:first-child') ?
+      card.querySelector('.card-meta-item:first-child').textContent.trim() : '-';
+
+    const row = document.createElement('tr');
+    row.onclick = function() { openDrawer(stage, card); };
+    row.innerHTML = `
+      <td>
+        <div class="list-vehicle-info">
+          <div class="list-car-thumb">
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none"><path d="M3 12h18M5 9l2-3h10l2 3" stroke="#555" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="12" r="1.5" fill="#555"/><circle cx="17" cy="12" r="1.5" fill="#555"/></svg>
+          </div>
+          <span class="list-car-name">${name}</span>
+        </div>
+      </td>
+      <td><span class="list-rego">${rego}</span></td>
+      <td><span class="stage-badge ${stage}"><span class="stage-badge-dot"></span>${stageLabel}</span></td>
+      <td>
+        <div class="list-progress">
+          <div class="progress-bar"><div class="progress-fill ${stage}" style="width:${progress}%"></div></div>
+          <span class="progress-text">${progress}%</span>
+        </div>
+      </td>
+      <td style="color:#888;font-size:12px">${source}</td>
+      <td><span class="list-date">${arrived}</span></td>
+      <td style="color:#888;font-size:12px">${assignee}</td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+// ===== SEARCH / FILTER =====
+function filterCards() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.vehicle-card');
+  cards.forEach(card => {
+    const name = (card.dataset.name || '').toLowerCase();
+    const rego = (card.dataset.rego || '').toLowerCase();
+    const match = name.includes(query) || rego.includes(query);
+    card.style.display = match ? '' : 'none';
+  });
+  // Update column counts
+  document.querySelectorAll('.kanban-column').forEach(col => {
+    const visible = col.querySelectorAll('.vehicle-card:not([style*="display: none"])').length;
+    col.querySelector('.column-count').textContent = visible;
+  });
+}
+
+// ===== SCAN MODAL =====
+function openScanModal() {
+  document.getElementById('scanModal').classList.add('active');
+  setTimeout(() => document.getElementById('scanInput').focus(), 300);
+}
+function closeScanModal() {
+  document.getElementById('scanModal').classList.remove('active');
+  document.getElementById('scanInput').value = '';
+}
+function addVehicle() {
+  const rego = document.getElementById('scanInput').value.trim().toUpperCase();
+  if (!rego) return;
+  alert('Vehicle ' + rego + ' would be added to the Arrived column.\n\nThis is a prototype — in the real system, this would create a new vehicle record and open the intake form.');
+  closeScanModal();
+}
+
+// ===== DRAWER =====
+function openDrawer(stage, cardEl) {
+  const overlay = document.getElementById('drawerOverlay');
+  const drawer = document.getElementById('drawer');
+  const body = document.getElementById('drawerBody');
+  const footer = document.getElementById('drawerFooter');
+  const nameEl = document.getElementById('drawerName');
+  const regoEl = document.getElementById('drawerRego');
+  const stageEl = document.getElementById('drawerStage');
+
+  nameEl.textContent = cardEl.dataset.name;
+  regoEl.textContent = cardEl.dataset.rego;
+
+  const stageLabels = { arrived: 'Arrived', inspect: 'Inspect', depollute: 'Depollute', decision: 'Label' };
+  stageEl.textContent = stageLabels[stage];
+  stageEl.className = 'drawer-stage ' + stage;
+
+  // Build drawer content
+  if (stage === 'arrived') {
+    body.innerHTML = buildArrivedContent(cardEl);
+    footer.innerHTML = `
+      <button class="btn btn-secondary" onclick="closeDrawer()">Close</button>
+      <button class="btn btn-primary" onclick="alert('Vehicle moved to Inspect column.')">Move to Inspect &rarr;</button>
+    `;
+  } else if (stage === 'inspect') {
+    body.innerHTML = buildInspectContent(cardEl);
+    footer.innerHTML = `
+      <button class="btn btn-secondary" onclick="closeDrawer()">Close</button>
+      <button class="btn btn-primary" onclick="alert('Vehicle moved to Depollute column.')">Move to Depollute &rarr;</button>
+    `;
+  } else if (stage === 'depollute') {
+    body.innerHTML = buildDepoluteContent(cardEl);
+    footer.innerHTML = `
+      <button class="btn btn-secondary" onclick="closeDrawer()">Close</button>
+      <button class="btn btn-primary" onclick="alert('Vehicle moved to Label column.')">Move to Label &rarr;</button>
+    `;
+  } else if (stage === 'decision') {
+    body.innerHTML = buildDecisionContent(cardEl);
+    footer.innerHTML = `
+      <button class="btn btn-secondary" style="flex:none;width:auto" onclick="closeDrawer()">Close</button>
+    `;
+  }
+
+  // Wire up interactive checklists
+  body.querySelectorAll('.checklist-item').forEach(item => {
+    item.addEventListener('click', function() {
+      this.classList.toggle('checked');
+    });
+  });
+
+  overlay.classList.add('active');
+  drawer.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('drawerOverlay').classList.remove('active');
+  document.getElementById('drawer').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ===== ARRIVED CONTENT =====
+function buildArrivedContent(card) {
+  return `
+    <div class="section-title">Vehicle Details</div>
+    <div class="arrived-detail-grid">
+      <div class="detail-item">
+        <div class="detail-label">VIN</div>
+        <div class="detail-value" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.5px">${card.dataset.vin}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Colour</div>
+        <div class="detail-value">${card.dataset.colorExt}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Odometer</div>
+        <div class="detail-value">${card.dataset.odometer}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Source</div>
+        <div class="detail-value">${card.dataset.source}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Date Arrived</div>
+        <div class="detail-value">${card.dataset.arrived}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">REGO</div>
+        <div class="detail-value" style="font-family:'Space Mono',monospace;letter-spacing:2px">${card.dataset.rego}</div>
+      </div>
+    </div>
+
+    <div class="section-title">Processing Timeline</div>
+    <div class="timeline-item">
+      <div class="timeline-dot done">&#10003;</div>
+      <div class="timeline-info">
+        <div class="timeline-title">Vehicle Received</div>
+        <div class="timeline-subtitle">Checked in at gate, photos taken</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot ${parseInt(card.dataset.progress) >= 25 ? 'done' : 'current'}">
+        ${parseInt(card.dataset.progress) >= 25 ? '&#10003;' : '&#8226;'}
+      </div>
+      <div class="timeline-info">
+        <div class="timeline-title">Documents Verified</div>
+        <div class="timeline-subtitle">Title, insurance claim, ID check</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot ${parseInt(card.dataset.progress) >= 50 ? 'done' : parseInt(card.dataset.progress) >= 25 ? 'current' : 'pending'}">
+        ${parseInt(card.dataset.progress) >= 50 ? '&#10003;' : '&#8226;'}
+      </div>
+      <div class="timeline-info">
+        <div class="timeline-title">Yard Location Assigned</div>
+        <div class="timeline-subtitle">Row C, Bay 14</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot ${parseInt(card.dataset.progress) >= 75 ? 'done' : parseInt(card.dataset.progress) >= 50 ? 'current' : 'pending'}">
+        ${parseInt(card.dataset.progress) >= 75 ? '&#10003;' : '&#8226;'}
+      </div>
+      <div class="timeline-info">
+        <div class="timeline-title">Initial Assessment</div>
+        <div class="timeline-subtitle">Quick visual check, key test</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot ${parseInt(card.dataset.progress) >= 100 ? 'done' : 'pending'}">&#8226;</div>
+      <div class="timeline-info">
+        <div class="timeline-title">Ready for Inspection</div>
+        <div class="timeline-subtitle">Queue for detailed inspection</div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== INSPECT CONTENT =====
+function buildInspectContent(card) {
+  const photoSlots = ['Front', 'Rear', 'Left Side', 'Right Side', 'Engine Bay', 'Interior'];
+  const photosHave = (card.dataset.photos || '').split(',').filter(Boolean);
+  const photoLabels = { front: 'Front', rear: 'Rear', left: 'Left Side', right: 'Right Side', engine: 'Engine Bay', interior: 'Interior' };
+
+  const components = (card.dataset.component || '').split(',').filter(Boolean);
+  const componentsDone = (card.dataset.componentDone || '').split(',').filter(Boolean);
+  const conditions = (card.dataset.condition || '').split(',').filter(Boolean);
+  const conditionsDone = (card.dataset.conditionDone || '').split(',').filter(Boolean);
+  const damages = (card.dataset.damage || '').split(',').filter(Boolean);
+
+  let photoGridHTML = photoSlots.map((label, i) => {
+    const key = ['front','rear','left','right','engine','interior'][i];
+    const has = photosHave.includes(key);
+    return `
+      <div class="photo-slot ${has ? 'has-photo' : ''}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="photo-slot-label">${has ? '&#10003; ' : ''}${label}</span>
+      </div>
+    `;
+  }).join('');
+
+  let componentHTML = components.map(c => {
+    const done = componentsDone.includes(c);
+    return `<div class="checklist-item ${done ? 'checked' : ''}"><div class="checklist-check"></div><span class="checklist-item-text">${c}</span></div>`;
+  }).join('');
+
+  let conditionHTML = conditions.map(c => {
+    const done = conditionsDone.includes(c);
+    return `<div class="checklist-item ${done ? 'checked' : ''}"><div class="checklist-check"></div><span class="checklist-item-text">${c}</span></div>`;
+  }).join('');
+
+  let damageHTML = damages.length > 0 ? damages.map(d =>
+    `<div style="display:flex;align-items:flex-start;gap:8px;padding:8px 12px;background:#1a1a1e;border-radius:6px;margin-bottom:4px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef5350" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span style="font-size:12px;color:#ccc">${d.trim()}</span>
+    </div>`
+  ).join('') : '<div style="font-size:12px;color:#555;padding:8px 12px">No damage areas recorded yet</div>';
+
+  return `
+    <div class="drawer-helper-text">Complete all items below. Once all checks are done, the vehicle automatically moves to Depollute.</div>
+
+    <div class="section-title">Photos <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${photosHave.length}/6)</span></div>
+    <div class="photo-grid">${photoGridHTML}</div>
+
+    <div class="section-title">Component Verification <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${componentsDone.length}/${components.length})</span></div>
+    <div class="checklist-group">${componentHTML}</div>
+
+    <div class="section-title">Condition Assessment <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${conditionsDone.length}/${conditions.length})</span></div>
+    <div class="checklist-group">${conditionHTML}</div>
+
+    <div class="section-title">Damage Areas <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${damages.length})</span></div>
+    ${damageHTML}
+  `;
+}
+
+// ===== DEPOLLUTE CONTENT =====
+function buildDepoluteContent(card) {
+  const fluids = (card.dataset.fluids || '').split(',').filter(Boolean);
+  const fluidsDone = (card.dataset.fluidsDone || '').split(',').filter(Boolean);
+  const components = (card.dataset.components || '').split(',').filter(Boolean);
+  const componentsDone = (card.dataset.componentsDone || '').split(',').filter(Boolean);
+  const catPresent = card.dataset.catPresent === 'Yes';
+
+  const fluidIcons = {
+    'Engine Oil': '\u{1F6E2}', 'Coolant': '\u{2744}', 'Brake Fluid': '\u{1F6D1}',
+    'Power Steering Fluid': '\u{1F504}', 'Transmission Fluid': '\u{2699}',
+    'Diff Oil': '\u{2699}', 'Windscreen Washer': '\u{1F4A7}',
+    'Fuel (Petrol)': '\u{26FD}', 'Fuel (Diesel)': '\u{26FD}'
+  };
+
+  let fluidsHTML = fluids.map(f => {
+    const done = fluidsDone.includes(f);
+    const status = done ? 'done' : 'pending';
+    const statusLabel = done ? 'Drained' : 'Pending';
+    return `
+      <div class="depollute-item">
+        <div class="depollute-icon fluid">${fluidIcons[f] || '\u{1F4A7}'}</div>
+        <div class="depollute-info">
+          <div class="depollute-name">${f}</div>
+          <div class="depollute-desc">${done ? 'Collected and stored' : 'Awaiting removal'}</div>
+        </div>
+        <span class="depollute-status ${status}">${statusLabel}</span>
+      </div>
+    `;
+  }).join('');
+
+  let componentsHTML = components.map(c => {
+    const done = componentsDone.includes(c);
+    const status = done ? 'done' : 'pending';
+    const statusLabel = done ? 'Removed' : 'Pending';
+    return `
+      <div class="depollute-item">
+        <div class="depollute-icon component">\u{1F527}</div>
+        <div class="depollute-info">
+          <div class="depollute-name">${c}</div>
+          <div class="depollute-desc">${done ? 'Safely removed and stored' : 'Scheduled for removal'}</div>
+        </div>
+        <span class="depollute-status ${status}">${statusLabel}</span>
+      </div>
+    `;
+  }).join('');
+
+  let catHTML = '';
+  if (catPresent) {
+    catHTML = `
+      <div class="section-title">Catalytic Converter</div>
+      <div class="cat-alert">
+        <div class="cat-alert-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ce93d8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Tracked Component
+        </div>
+        <div class="cat-alert-text">This component requires serial number tracking for compliance. Must be photographed before and after removal.</div>
+        <div class="cat-fields">
+          <div class="cat-field">
+            <div class="cat-field-label">Type</div>
+            <div class="cat-field-value">${card.dataset.catType}</div>
+          </div>
+          <div class="cat-field">
+            <div class="cat-field-label">Count</div>
+            <div class="cat-field-value">${card.dataset.catCount}</div>
+          </div>
+          <div class="cat-field">
+            <div class="cat-field-label">Serial No.</div>
+            <div class="cat-field-value">${card.dataset.catSerial}</div>
+          </div>
+          <div class="cat-field">
+            <div class="cat-field-label">Status</div>
+            <div class="cat-field-value" style="color:#ffb74d">In Situ</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const totalItems = fluids.length + components.length;
+  const doneItems = fluidsDone.length + componentsDone.length;
+
+  return `
+    <div class="drawer-helper-text">Confirm each fluid drain and component removal. Record catalytic converter details. Once complete, vehicle moves to Label.</div>
+
+    <div style="background:#1a1a1e;border-radius:10px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1">
+        <div style="font-size:12px;color:#666;margin-bottom:4px">Overall Depollution Progress</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" style="height:6px"><div class="progress-fill depollute" style="width:${Math.round(doneItems/totalItems*100)}%"></div></div>
+          <span class="progress-text" style="font-size:12px">${doneItems}/${totalItems}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Fluid Removal <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${fluidsDone.length}/${fluids.length})</span></div>
+    <div class="depollute-section">${fluidsHTML}</div>
+
+    <div class="section-title">Component Removal <span style="color:#888;font-weight:400;font-family:'DM Sans'">(${componentsDone.length}/${components.length})</span></div>
+    <div class="depollute-section">${componentsHTML}</div>
+
+    ${catHTML}
+  `;
+}
+
+// ===== LABEL CONTENT =====
+let _decisionCard = null;
+
+function buildDecisionContent(card) {
+  _decisionCard = card;
+  return `
+    <div style="text-align:center;padding:8px 0 20px">
+      <div style="font-size:14px;color:#888;margin-bottom:4px">Where should this vehicle go?</div>
+      <div style="font-size:12px;color:#555">Select a destination. A colored QR label will be generated for print.</div>
+    </div>
+
+    <div id="labelOptions">
+      <div class="decision-grid">
+        <button class="decision-btn parts" onclick="selectDestination('Parts','#66bb6a','Strip vehicle for parts. Parts will be catalogued and sold individually.')">
+          <span class="decision-icon">\u{1F527}</span>
+          <span class="decision-label">Parts</span>
+          <span class="decision-desc">Strip vehicle for parts</span>
+        </button>
+        <button class="decision-btn overseas" onclick="selectDestination('Overseas','#ab47bc','Export vehicle or parts overseas via container.')">
+          <span class="decision-icon">\u{1F6A2}</span>
+          <span class="decision-label">Overseas</span>
+          <span class="decision-desc">Export via container</span>
+        </button>
+        <button class="decision-btn sold-complete" onclick="selectDestination('Sold Complete','#ef5350','Sell as whole vehicle to a buyer.')">
+          <span class="decision-icon">\u{1F4B0}</span>
+          <span class="decision-label">Sold</span>
+          <span class="decision-desc">Sell as complete vehicle</span>
+        </button>
+        <button class="decision-btn scrap" onclick="selectDestination('Scrap','#26a69a','Send directly to scrap metal recycling.')">
+          <span class="decision-icon">\u{2697}</span>
+          <span class="decision-label">Scrap</span>
+          <span class="decision-desc">Scrap metal recycling</span>
+        </button>
+      </div>
+
+      <div class="decision-summary">
+        <div class="decision-summary-title">Value Estimates</div>
+        <div class="decision-summary-row">
+          <span class="decision-summary-label">Parts (estimated)</span>
+          <span class="decision-summary-value" style="color:#66bb6a">${card.dataset.estParts || '$0'}</span>
+        </div>
+        <div class="decision-summary-row">
+          <span class="decision-summary-label">Overseas (estimated)</span>
+          <span class="decision-summary-value" style="color:#ab47bc">${card.dataset.estOverseas || '$0'}</span>
+        </div>
+        <div class="decision-summary-row">
+          <span class="decision-summary-label">Sold Complete (estimated)</span>
+          <span class="decision-summary-value" style="color:#ef5350">${card.dataset.estComplete || '$0'}</span>
+        </div>
+        <div class="decision-summary-row">
+          <span class="decision-summary-label">Scrap (metal weight)</span>
+          <span class="decision-summary-value" style="color:#26a69a">${card.dataset.estScrap || '$0'}</span>
+        </div>
+        <div class="decision-summary-row" style="margin-top:8px;padding-top:10px;border-top:1px solid #252528">
+          <span class="decision-summary-label">Vehicle Weight</span>
+          <span class="decision-summary-value">${card.dataset.weight || '-'}</span>
+        </div>
+        <div class="decision-summary-row">
+          <span class="decision-summary-label">Cat Converter Value</span>
+          <span class="decision-summary-value" style="color:#ce93d8">${card.dataset.catValue || '-'}</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="labelQrPreview" style="display:none"></div>
+  `;
+}
+
+function selectDestination(destination, color, description) {
+  const card = _decisionCard;
+  const today = new Date().toLocaleDateString('en-AU', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  document.getElementById('labelOptions').style.display = 'none';
+  const preview = document.getElementById('labelQrPreview');
+  preview.style.display = 'block';
+  preview.innerHTML = `
+    <div style="animation:fadeSlideUp 0.3s ease">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <button class="decision-back-btn" onclick="labelBackToOptions()">&larr; Back</button>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:${color}">${destination}</span>
+      </div>
+
+      <div style="background:rgba(0,0,0,0.2);border:1px solid ${color}33;border-radius:10px;padding:12px 14px;font-size:12px;color:#999;line-height:1.5;margin-bottom:18px">
+        ${description}
+      </div>
+
+      <div class="qr-preview-section">
+        <div class="qr-preview-title">Label Preview</div>
+        <div class="qr-label-preview">
+          <div class="qr-code-mock" style="background:${color}">
+          </div>
+          <div class="qr-label-details">
+            <div class="qr-label-details-row">
+              <span class="qr-label-details-key">Vehicle</span>
+              <span class="qr-label-details-val">${card.dataset.name}</span>
+            </div>
+            <div class="qr-label-details-row">
+              <span class="qr-label-details-key">REGO</span>
+              <span class="qr-label-details-val">${card.dataset.rego}</span>
+            </div>
+            <div class="qr-label-details-row">
+              <span class="qr-label-details-key">VIN</span>
+              <span class="qr-label-details-val" style="font-size:9px;letter-spacing:0.3px">${card.dataset.vin}</span>
+            </div>
+            <div class="qr-label-details-row">
+              <span class="qr-label-details-key">Destination</span>
+              <span class="qr-label-details-val" style="color:${color};font-size:12px">${destination}</span>
+            </div>
+            <div class="qr-label-details-row">
+              <span class="qr-label-details-key">Date</span>
+              <span class="qr-label-details-val">${today}</span>
+            </div>
+          </div>
+        </div>
+        <div class="qr-actions">
+          <button class="btn btn-secondary" onclick="alert('Printing ${destination} label...\\n\\n(Prototype only — no label printed.)')">
+            \u{1F5A8}\u{FE0F} Print Label
+          </button>
+          <button class="btn btn-primary" onclick="confirmLabel('${destination.replace(/'/g, "\\'")}')">
+            Confirm &rarr;
+          </button>
+        </div>
+      </div>
+      <div class="qr-info-text">
+        This colored QR label will be printed and attached to the vehicle. The color tells workers at a glance where this vehicle is headed.
+      </div>
+    </div>
+  `;
+}
+
+function labelBackToOptions() {
+  document.getElementById('labelQrPreview').style.display = 'none';
+  document.getElementById('labelQrPreview').innerHTML = '';
+  document.getElementById('labelOptions').style.display = 'block';
+}
+
+function confirmLabel(destination) {
+  const card = _decisionCard;
+  alert(`"${card.dataset.name}" labelled for ${destination}.\n\n(Prototype only — no data was changed.)`);
+  closeDrawer();
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeDrawer();
+    closeScanModal();
+  }
+});
+</script>
+
+</body>
+</html>

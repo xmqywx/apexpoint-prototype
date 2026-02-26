@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overseas / Container Management — Apexpoint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #111114;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-bar a.back {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.top-bar a.back:hover { color: #81d4fa; }
+.top-bar .title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+}
+.top-bar .actions { display: flex; gap: 12px; }
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: #4fc3f7;
+  color: #0a0a0a;
+}
+.btn-primary:hover { background: #81d4fa; }
+.btn-ghost {
+  background: transparent;
+  color: #889;
+  border: 1px solid #333;
+}
+.btn-ghost:hover { border-color: #555; color: #ccc; }
+
+/* Header */
+.page-header {
+  padding: 32px 40px 24px;
+  max-width: 100%;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #c3a0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-header p { font-size: 14px; color: #667; }
+
+/* Stats Bar */
+.stats-bar {
+  display: flex;
+  gap: 24px;
+  padding: 0 40px 24px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 16px 24px;
+  min-width: 180px;
+}
+.stat-card .label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 6px;
+}
+.stat-card .value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+.stat-card .value .unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: #667;
+  margin-left: 4px;
+}
+
+/* Kanban Board */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 0 40px 40px;
+  min-height: calc(100vh - 280px);
+}
+.kanban-column {
+  background: #111114;
+  border: 1px solid #1c1c20;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 280px);
+}
+.column-header {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid #1c1c20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.column-header .col-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #889;
+}
+.column-header .col-count {
+  background: rgba(255,255,255,0.06);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #889;
+}
+.column-body {
+  padding: 12px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.column-body::-webkit-scrollbar { width: 4px; }
+.column-body::-webkit-scrollbar-track { background: transparent; }
+.column-body::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+/* Color accents per column */
+.kanban-column[data-status="ready"] .column-header { border-bottom-color: rgba(255,167,38,0.3); }
+.kanban-column[data-status="assigned"] .column-header { border-bottom-color: rgba(79,195,247,0.3); }
+.kanban-column[data-status="loaded"] .column-header { border-bottom-color: rgba(171,71,188,0.3); }
+.kanban-column[data-status="closed"] .column-header { border-bottom-color: rgba(102,187,106,0.3); }
+
+/* Cards */
+.k-card {
+  background: #18181c;
+  border: 1px solid #252528;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.k-card:hover {
+  border-color: #3a3a40;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.k-card .card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.k-card .vehicle-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+.k-card .flag {
+  font-size: 18px;
+}
+.k-card .card-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.k-card .meta-item {
+  font-size: 12px;
+  color: #667;
+}
+.k-card .meta-item span {
+  color: #aab;
+}
+.k-card .destination-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.04);
+  color: #889;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Container cards */
+.container-group {
+  margin-bottom: 4px;
+}
+.container-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #4fc3f7;
+  padding: 6px 14px 4px;
+  text-transform: uppercase;
+}
+.container-card {
+  background: #18181c;
+  border: 1px solid #252528;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.container-card:hover {
+  border-color: #3a3a40;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.container-card .ctn-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+}
+.container-card .ctn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.container-card .ctn-dest {
+  font-size: 13px;
+  color: #aab;
+}
+.container-card .ctn-items {
+  font-size: 12px;
+  color: #667;
+}
+
+/* Loading bar */
+.loading-bar {
+  width: 100%;
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.loading-bar .fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.loading-bar .fill.low { background: linear-gradient(90deg, #66bb6a, #43a047); }
+.loading-bar .fill.mid { background: linear-gradient(90deg, #ffa726, #f57c00); }
+.loading-bar .fill.high { background: linear-gradient(90deg, #ef5350, #c62828); }
+.loading-pct {
+  font-size: 11px;
+  color: #889;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Closed card */
+.closed-card {
+  background: #18181c;
+  border: 1px solid #252528;
+  border-radius: 10px;
+  padding: 14px;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.closed-card:hover {
+  opacity: 1;
+  border-color: #3a3a40;
+}
+.closed-card .ctn-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #aab;
+  margin-bottom: 4px;
+}
+.closed-card .closed-date {
+  font-size: 11px;
+  color: #556;
+  margin-bottom: 6px;
+}
+.closed-card .closed-dest {
+  font-size: 13px;
+  color: #889;
+}
+.closed-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(102,187,106,0.12);
+  color: #66bb6a;
+  margin-top: 6px;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: #141418;
+  border: 1px solid #2a2a30;
+  border-radius: 16px;
+  width: 560px;
+  max-width: 95vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid #222;
+}
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: #667;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.modal-close:hover { color: #e8e8e8; }
+.modal-body {
+  padding: 20px 28px 28px;
+}
+.modal-field {
+  margin-bottom: 16px;
+}
+.modal-field .field-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 6px;
+}
+.modal-field .field-value {
+  font-size: 15px;
+  color: #ddd;
+}
+.modal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.modal-divider {
+  border: none;
+  border-top: 1px solid #222;
+  margin: 16px 0;
+}
+.parts-list {
+  list-style: none;
+}
+.parts-list li {
+  padding: 8px 12px;
+  border-bottom: 1px solid #1a1a1e;
+  font-size: 13px;
+  color: #bbc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.parts-list li:last-child { border-bottom: none; }
+.parts-list li .part-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4fc3f7;
+  flex-shrink: 0;
+}
+.modal-loading-bar {
+  width: 100%;
+  height: 10px;
+  background: #222;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.modal-loading-bar .fill {
+  height: 100%;
+  border-radius: 5px;
+}
+
+@media (max-width: 1200px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .top-bar { padding: 12px 20px; }
+  .page-header { padding: 24px 20px 16px; }
+  .stats-bar { padding: 0 20px 16px; }
+  .kanban-board {
+    grid-template-columns: 1fr;
+    padding: 0 20px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="../index.html" class="back">← Back</a>
+  <span class="title">Overseas / Containers</span>
+  <div class="actions">
+    <button class="btn btn-ghost">Filter</button>
+    <button class="btn btn-primary" onclick="alert('New container form would open here')">+ New Container</button>
+  </div>
+</div>
+
+<div class="page-header">
+  <h1>Overseas / Container Management</h1>
+  <p>Track vehicles and parts from export-ready through container loading and shipment closure.</p>
+  <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;margin-top:12px;">
+    Track vehicles and parts being exported overseas. Move items through the export pipeline from yard to sealed container to shipped.
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="label">Ready to Ship</div>
+    <div class="value">14<span class="unit">items</span></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Active Containers</div>
+    <div class="value">3</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Shipped This Month</div>
+    <div class="value">5</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Avg Load Rate</div>
+    <div class="value">78<span class="unit">%</span></div>
+  </div>
+</div>
+
+<div class="kanban-board">
+
+  <!-- Column 1: Ready for Export -->
+  <div class="kanban-column" data-status="ready">
+    <div class="column-header">
+      <span class="col-title">Ready for Export</span>
+      <span class="col-count">6</span>
+    </div>
+    <div class="column-body">
+      <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+        Parts/vehicles in the yard waiting to be assigned to a container.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4BB; Manager</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2019 Toyota Hilux</span>
+          <span class="flag">🇦🇪</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>12</span></span>
+          <span class="meta-item">Weight: <span>340 kg</span></span>
+        </div>
+        <span class="destination-tag">Dubai</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2020 Nissan Patrol</span>
+          <span class="flag">🇦🇪</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>8</span></span>
+          <span class="meta-item">Weight: <span>220 kg</span></span>
+        </div>
+        <span class="destination-tag">Dubai</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2018 Mazda CX-5</span>
+          <span class="flag">🇯🇵</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>6</span></span>
+          <span class="meta-item">Weight: <span>180 kg</span></span>
+        </div>
+        <span class="destination-tag">Japan</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2021 Isuzu D-Max</span>
+          <span class="flag">🇹🇭</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>15</span></span>
+          <span class="meta-item">Weight: <span>410 kg</span></span>
+        </div>
+        <span class="destination-tag">Thailand</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2017 Honda CR-V</span>
+          <span class="flag">🇯🇵</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>4</span></span>
+          <span class="meta-item">Weight: <span>95 kg</span></span>
+        </div>
+        <span class="destination-tag">Japan</span>
+      </div>
+      <div class="k-card">
+        <div class="card-top">
+          <span class="vehicle-name">2020 Ford Ranger</span>
+          <span class="flag">🇹🇭</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">Parts: <span>9</span></span>
+          <span class="meta-item">Weight: <span>280 kg</span></span>
+        </div>
+        <span class="destination-tag">Thailand</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 2: Assigned to Container -->
+  <div class="kanban-column" data-status="assigned">
+    <div class="column-header">
+      <span class="col-title">Assigned to Container</span>
+      <span class="col-count">3</span>
+    </div>
+    <div class="column-body">
+      <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+        Items assigned to a specific container but not yet physically loaded.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4F1; Loader</span>
+      </div>
+      <div class="container-group">
+        <div class="container-label">CTN-2026-001</div>
+        <div class="container-card" onclick="openModal('ctn001')">
+          <div class="ctn-number">CTN-2026-001</div>
+          <div class="ctn-row">
+            <span class="ctn-dest">🇦🇪 Dubai, UAE</span>
+            <span class="ctn-items">18 items</span>
+          </div>
+          <div class="loading-bar"><div class="fill mid" style="width: 45%"></div></div>
+          <div class="loading-pct">45% assigned</div>
+        </div>
+      </div>
+      <div class="container-group">
+        <div class="container-label">CTN-2026-002</div>
+        <div class="container-card" onclick="openModal('ctn002')">
+          <div class="ctn-number">CTN-2026-002</div>
+          <div class="ctn-row">
+            <span class="ctn-dest">🇯🇵 Osaka, Japan</span>
+            <span class="ctn-items">10 items</span>
+          </div>
+          <div class="loading-bar"><div class="fill low" style="width: 30%"></div></div>
+          <div class="loading-pct">30% assigned</div>
+        </div>
+      </div>
+      <div class="container-group">
+        <div class="container-label">CTN-2026-003</div>
+        <div class="container-card" onclick="openModal('ctn003')">
+          <div class="ctn-number">CTN-2026-003</div>
+          <div class="ctn-row">
+            <span class="ctn-dest">🇹🇭 Bangkok, Thailand</span>
+            <span class="ctn-items">22 items</span>
+          </div>
+          <div class="loading-bar"><div class="fill mid" style="width: 55%"></div></div>
+          <div class="loading-pct">55% assigned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 3: Loaded -->
+  <div class="kanban-column" data-status="loaded">
+    <div class="column-header">
+      <span class="col-title">Loaded</span>
+      <span class="col-count">2</span>
+    </div>
+    <div class="column-body">
+      <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+        Container is being loaded or is sealed and ready for shipping.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4F1; Loader</span>
+      </div>
+      <div class="container-card" onclick="openModal('ctn004')">
+        <div class="ctn-number">CTN-2026-004</div>
+        <div class="ctn-row">
+          <span class="ctn-dest">🇦🇪 Dubai, UAE</span>
+          <span class="ctn-items">28 items</span>
+        </div>
+        <div class="loading-bar"><div class="fill mid" style="width: 72%"></div></div>
+        <div class="loading-pct">72% full — 28 items loaded</div>
+      </div>
+      <div class="container-card" onclick="openModal('ctn005')">
+        <div class="ctn-number">CTN-2026-005</div>
+        <div class="ctn-row">
+          <span class="ctn-dest">🇯🇵 Tokyo, Japan</span>
+          <span class="ctn-items">35 items</span>
+        </div>
+        <div class="loading-bar"><div class="fill high" style="width: 92%"></div></div>
+        <div class="loading-pct">92% full — 35 items loaded</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 4: Closed -->
+  <div class="kanban-column" data-status="closed">
+    <div class="column-header">
+      <span class="col-title">Closed</span>
+      <span class="col-count">3</span>
+    </div>
+    <div class="column-body">
+      <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+        Container has been shipped and delivered.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4BB; Manager</span>
+      </div>
+      <div class="closed-card" onclick="openModal('ctn006')">
+        <div class="ctn-number">CTN-2025-048</div>
+        <div class="closed-date">Shipped 18 Feb 2026</div>
+        <div class="closed-dest">🇦🇪 Dubai, UAE — 32 items</div>
+        <span class="closed-badge">Delivered</span>
+      </div>
+      <div class="closed-card" onclick="openModal('ctn007')">
+        <div class="ctn-number">CTN-2025-047</div>
+        <div class="closed-date">Shipped 12 Feb 2026</div>
+        <div class="closed-dest">🇹🇭 Bangkok, Thailand — 26 items</div>
+        <span class="closed-badge">In Transit</span>
+      </div>
+      <div class="closed-card" onclick="openModal('ctn008')">
+        <div class="ctn-number">CTN-2025-046</div>
+        <div class="closed-date">Shipped 5 Feb 2026</div>
+        <div class="closed-dest">🇯🇵 Osaka, Japan — 30 items</div>
+        <span class="closed-badge">Delivered</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Container Detail Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="modalTitle">Container Detail</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+        Click any container to see its full contents and loading status.
+      </div>
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+const containerData = {
+  ctn001: {
+    number: 'CTN-2026-001',
+    destination: 'Dubai, UAE',
+    flag: '🇦🇪',
+    seal: 'SEAL-AE-88712',
+    status: 'Assigning',
+    loadPct: 45,
+    items: 18,
+    parts: [
+      'Toyota Hilux — Engine Block',
+      'Toyota Hilux — Front Bumper Assembly',
+      'Toyota Hilux — Radiator',
+      'Toyota Hilux — Left Headlight',
+      'Nissan Patrol — Transmission',
+      'Nissan Patrol — Rear Axle',
+      'Nissan Patrol — Alternator',
+      'Toyota Hilux — Door Panel (L)',
+      'Toyota Hilux — Door Panel (R)',
+      'Nissan Patrol — ECU Module',
+      'Toyota Hilux — Tail Light Set',
+      'Nissan Patrol — Steering Rack',
+      'Toyota Hilux — Fuel Pump',
+      'Nissan Patrol — A/C Compressor',
+      'Toyota Hilux — Starter Motor',
+      'Nissan Patrol — Brake Calipers (x4)',
+      'Toyota Hilux — Wiring Harness',
+      'Toyota Hilux — Catalytic Converter'
+    ]
+  },
+  ctn002: {
+    number: 'CTN-2026-002',
+    destination: 'Osaka, Japan',
+    flag: '🇯🇵',
+    seal: 'SEAL-JP-44321',
+    status: 'Assigning',
+    loadPct: 30,
+    items: 10,
+    parts: [
+      'Mazda CX-5 — Turbo Assembly',
+      'Mazda CX-5 — Front Struts (pair)',
+      'Honda CR-V — Transmission',
+      'Mazda CX-5 — Dashboard Module',
+      'Honda CR-V — Rear Bumper',
+      'Mazda CX-5 — Intercooler',
+      'Honda CR-V — Alternator',
+      'Mazda CX-5 — Exhaust Manifold',
+      'Honda CR-V — Radiator',
+      'Mazda CX-5 — Side Mirror (R)'
+    ]
+  },
+  ctn003: {
+    number: 'CTN-2026-003',
+    destination: 'Bangkok, Thailand',
+    flag: '🇹🇭',
+    seal: 'SEAL-TH-77204',
+    status: 'Assigning',
+    loadPct: 55,
+    items: 22,
+    parts: [
+      'Isuzu D-Max — Engine Block',
+      'Isuzu D-Max — Gearbox',
+      'Ford Ranger — Transfer Case',
+      'Isuzu D-Max — Turbo Charger',
+      'Ford Ranger — Diff Assembly (Rear)',
+      'Isuzu D-Max — Injector Set (x4)',
+      'Ford Ranger — ECU Module',
+      'Isuzu D-Max — Radiator',
+      'Ford Ranger — A/C Compressor',
+      'Isuzu D-Max — Front Axle',
+      'Isuzu D-Max — Power Steering Pump',
+      'Ford Ranger — Wiring Harness',
+      'Isuzu D-Max — Fuel Pump',
+      'Ford Ranger — Headlight Assembly (L)',
+      'Ford Ranger — Headlight Assembly (R)',
+      'Isuzu D-Max — Exhaust System',
+      'Ford Ranger — Brake Discs (x4)',
+      'Isuzu D-Max — Clutch Kit',
+      'Ford Ranger — Door Panel (L)',
+      'Isuzu D-Max — Starter Motor',
+      'Ford Ranger — Tail Light Set',
+      'Isuzu D-Max — Alternator'
+    ]
+  },
+  ctn004: {
+    number: 'CTN-2026-004',
+    destination: 'Dubai, UAE',
+    flag: '🇦🇪',
+    seal: 'SEAL-AE-90155',
+    status: 'Loaded',
+    loadPct: 72,
+    items: 28,
+    parts: [
+      'Toyota Prado — Engine Assembly',
+      'Toyota Prado — Transmission',
+      'Mitsubishi Pajero — Transfer Case',
+      'Toyota Prado — Front Diff',
+      'Toyota Prado — Rear Diff',
+      'Mitsubishi Pajero — Turbo',
+      'Toyota Prado — Radiator',
+      'Mitsubishi Pajero — A/C System',
+      'Toyota Prado — ECU',
+      'Toyota Prado — Alternator',
+      'Mitsubishi Pajero — Starter Motor',
+      'Toyota Prado — Power Steering',
+      'Mitsubishi Pajero — Brake System',
+      'Toyota Prado — Fuel System',
+      'Toyota Prado — Exhaust',
+      'Mitsubishi Pajero — Suspension Kit',
+      'Toyota Prado — Door (FL)',
+      'Toyota Prado — Door (FR)',
+      'Toyota Prado — Door (RL)',
+      'Toyota Prado — Door (RR)',
+      'Mitsubishi Pajero — Bonnet',
+      'Mitsubishi Pajero — Tailgate',
+      'Toyota Prado — Wiring Harness',
+      'Toyota Prado — Instrument Cluster',
+      'Mitsubishi Pajero — Seats (Front)',
+      'Toyota Prado — Headlights (pair)',
+      'Mitsubishi Pajero — Tail Lights (pair)',
+      'Toyota Prado — Roof Rack'
+    ]
+  },
+  ctn005: {
+    number: 'CTN-2026-005',
+    destination: 'Tokyo, Japan',
+    flag: '🇯🇵',
+    seal: 'SEAL-JP-51087',
+    status: 'Loaded',
+    loadPct: 92,
+    items: 35,
+    parts: [
+      'Subaru Forester — Engine (EJ25)',
+      'Subaru Forester — Transmission (CVT)',
+      'Honda Accord — Engine (K24)',
+      'Honda Accord — Transmission',
+      'Toyota Camry — Engine (2AR)',
+      'Toyota Camry — Transmission',
+      'Subaru Forester — Turbo Kit',
+      'Honda Accord — ECU',
+      'Toyota Camry — ECU',
+      'Subaru Forester — AWD System',
+      'Honda Accord — Suspension (Full)',
+      'Toyota Camry — Steering Rack',
+      'Subaru Forester — Intercooler',
+      'Honda Accord — A/C Compressor',
+      'Toyota Camry — A/C Compressor',
+      'Subaru Forester — Radiator',
+      'Honda Accord — Radiator',
+      'Toyota Camry — Radiator',
+      'Subaru Forester — Exhaust (Cat-back)',
+      'Honda Accord — Alternator',
+      'Toyota Camry — Alternator',
+      'Subaru Forester — Starter Motor',
+      'Honda Accord — Starter Motor',
+      'Toyota Camry — Starter Motor',
+      'Subaru Forester — Doors (x4)',
+      'Honda Accord — Doors (x4)',
+      'Toyota Camry — Bonnet',
+      'Toyota Camry — Boot Lid',
+      'Honda Accord — Headlights (pair)',
+      'Subaru Forester — Headlights (pair)',
+      'Toyota Camry — Headlights (pair)',
+      'Honda Accord — Tail Lights (pair)',
+      'Subaru Forester — Tail Lights (pair)',
+      'Toyota Camry — Instrument Cluster',
+      'Honda Accord — Seats (Full Set)'
+    ]
+  },
+  ctn006: {
+    number: 'CTN-2025-048',
+    destination: 'Dubai, UAE',
+    flag: '🇦🇪',
+    seal: 'SEAL-AE-85441',
+    status: 'Delivered',
+    loadPct: 88,
+    items: 32,
+    shippedDate: '18 Feb 2026',
+    parts: [
+      'Land Cruiser — Engine Assembly',
+      'Land Cruiser — Gearbox',
+      'Nissan Patrol — Engine',
+      'Nissan Patrol — Gearbox',
+      '+ 28 more items'
+    ]
+  },
+  ctn007: {
+    number: 'CTN-2025-047',
+    destination: 'Bangkok, Thailand',
+    flag: '🇹🇭',
+    seal: 'SEAL-TH-71098',
+    status: 'In Transit',
+    loadPct: 82,
+    items: 26,
+    shippedDate: '12 Feb 2026',
+    parts: [
+      'Isuzu MU-X — Engine Assembly',
+      'Ford Ranger — Complete Front End',
+      'Mitsubishi Triton — Drivetrain',
+      '+ 23 more items'
+    ]
+  },
+  ctn008: {
+    number: 'CTN-2025-046',
+    destination: 'Osaka, Japan',
+    flag: '🇯🇵',
+    seal: 'SEAL-JP-40276',
+    status: 'Delivered',
+    loadPct: 95,
+    items: 30,
+    shippedDate: '5 Feb 2026',
+    parts: [
+      'Toyota Corolla — Engine (1ZR)',
+      'Honda Jazz — Engine (L15)',
+      'Mazda 3 — Engine (PE-VPS)',
+      'Suzuki Swift — Engine (K12C)',
+      '+ 26 more items'
+    ]
+  }
+};
+
+function openModal(id) {
+  const data = containerData[id];
+  if (!data) return;
+
+  document.getElementById('modalTitle').textContent = data.number;
+
+  const fillClass = data.loadPct < 50 ? 'low' : data.loadPct < 80 ? 'mid' : 'high';
+  const statusColor = data.status === 'Delivered' ? '#66bb6a' :
+                      data.status === 'In Transit' ? '#ffa726' :
+                      data.status === 'Loaded' ? '#ab47bc' : '#4fc3f7';
+
+  let html = `
+    <div class="modal-row">
+      <div class="modal-field">
+        <div class="field-label">Container Number</div>
+        <div class="field-value" style="font-family:'Space Mono',monospace;">${data.number}</div>
+      </div>
+      <div class="modal-field">
+        <div class="field-label">Status</div>
+        <div class="field-value" style="color:${statusColor}">${data.status}</div>
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <div class="field-label">Destination</div>
+        <div class="field-value">${data.flag} ${data.destination}</div>
+      </div>
+      <div class="modal-field">
+        <div class="field-label">Seal Number</div>
+        <div class="field-value" style="font-family:'Space Mono',monospace;font-size:13px;">${data.seal}</div>
+      </div>
+    </div>
+    ${data.shippedDate ? `
+    <div class="modal-field">
+      <div class="field-label">Shipped Date</div>
+      <div class="field-value">${data.shippedDate}</div>
+    </div>` : ''}
+    <div class="modal-field">
+      <div class="field-label">Loading Capacity</div>
+      <div class="field-value">${data.items} items — ${data.loadPct}% full</div>
+      <div class="modal-loading-bar">
+        <div class="fill ${fillClass}" style="width:${data.loadPct}%"></div>
+      </div>
+    </div>
+    <hr class="modal-divider">
+    <div class="modal-field">
+      <div class="field-label">Parts / Items Inside (${data.parts.length})</div>
+      <ul class="parts-list">
+        ${data.parts.map(p => `<li><span class="part-dot"></span>${p}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>

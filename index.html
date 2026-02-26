@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apexpoint - System Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ========== LAYOUT ========== */
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  height: 100vh;
+  background: #0e0e12;
+  border-right: 1px solid #1a1a1e;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 50;
+}
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid #1a1a1e;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #4fc3f7;
+  margin-bottom: 6px;
+}
+
+.sidebar-subtitle {
+  font-size: 13px;
+  color: #556;
+  font-weight: 400;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #222 transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+
+.nav-section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #445;
+  padding: 20px 24px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-section-label::before,
+.nav-section-label::after {
+  content: '';
+  flex: 0 0 8px;
+  height: 1px;
+  background: #222;
+}
+.nav-section-label::after {
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  margin: 1px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8899aa;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: #c8d8e8;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-item.active {
+  color: #e8eef4;
+  background: rgba(79, 195, 247, 0.12);
+  border-left-color: #4fc3f7;
+}
+
+.nav-item.active .nav-icon {
+  filter: none;
+}
+
+.nav-icon {
+  font-size: 16px;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #1a1a1e;
+  flex-shrink: 0;
+}
+
+.sidebar-footer-text {
+  font-size: 11px;
+  color: #334;
+  font-weight: 400;
+}
+
+/* ========== MAIN CONTENT AREA ========== */
+.main-content {
+  flex: 1;
+  height: 100vh;
+  min-width: 0;
+  background: #0a0a0a;
+  position: relative;
+}
+
+.content-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #0a0a0a;
+}
+
+/* ========== HAMBURGER MENU (MOBILE) ========== */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #222;
+  background: rgba(14, 14, 18, 0.95);
+  backdrop-filter: blur(12px);
+  color: #e8e8e8;
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.hamburger-btn:hover {
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+}
+
+.hamburger-btn .icon-open,
+.hamburger-btn .icon-close {
+  display: none;
+}
+.hamburger-btn .icon-open { display: block; }
+.hamburger-btn.is-open .icon-open { display: none; }
+.hamburger-btn.is-open .icon-close { display: block; }
+
+/* ========== OVERLAY (MOBILE) ========== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -290px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+  }
+
+  .sidebar.is-open {
+    left: 0;
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .sidebar-overlay.is-visible {
+    display: block;
+  }
+
+  .main-content {
+    width: 100vw;
+  }
+
+  .sidebar-header {
+    padding-top: 20px;
+  }
+}
+
+/* ========== LOADING STATE ========== */
+.loading-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 10;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.loading-indicator.is-loading {
+  opacity: 1;
+}
+
+.loading-indicator::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #4fc3f7, transparent);
+  animation: loadingSlide 1s ease-in-out infinite;
+}
+
+@keyframes loadingSlide {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- Hamburger button (mobile only) -->
+  <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation">
+    <span class="icon-open">&#9776;</span>
+    <span class="icon-close">&#10005;</span>
+  </button>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Apexpoint</div>
+      <div class="sidebar-subtitle">System Prototype</div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+
+      <!-- Web Modules -->
+      <div class="nav-section-label">Web Modules</div>
+
+      <a class="nav-item" data-page="pages/new-arrivals.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F697;</span>
+        <span class="nav-label">New Arrivals</span>
+      </a>
+      <a class="nav-item" data-page="pages/parts.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F527;</span>
+        <span class="nav-label">Parts</span>
+      </a>
+      <a class="nav-item" data-page="pages/recycling.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x267B;&#xFE0F;</span>
+        <span class="nav-label">Recycling</span>
+      </a>
+      <a class="nav-item" data-page="pages/overseas.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F6A2;</span>
+        <span class="nav-label">Overseas</span>
+      </a>
+      <a class="nav-item" data-page="pages/sold-complete.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F4B0;</span>
+        <span class="nav-label">Sold Complete</span>
+      </a>
+      <a class="nav-item" data-page="pages/scrap.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F5D1;&#xFE0F;</span>
+        <span class="nav-label">Scrap</span>
+      </a>
+
+      <!-- Mobile App -->
+      <div class="nav-section-label">Mobile App</div>
+
+      <a class="nav-item" data-page="pages/app-yard-worker.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F4F1;</span>
+        <span class="nav-label">Yard Operations</span>
+      </a>
+      <a class="nav-item" data-page="pages/app-overview.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F4F1;</span>
+        <span class="nav-label">App Roles Compare</span>
+      </a>
+
+      <!-- System Overview -->
+      <div class="nav-section-label">System Overview</div>
+
+      <a class="nav-item" data-page="pages/workflow-overview.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F5FA;&#xFE0F;</span>
+        <span class="nav-label">Workflow Map</span>
+      </a>
+      <a class="nav-item" data-page="pages/roles.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F465;</span>
+        <span class="nav-label">Roles &amp; Permissions</span>
+      </a>
+
+      <!-- Guide -->
+      <div class="nav-section-label">Guide</div>
+
+      <a class="nav-item" data-page="README.html" href="javascript:void(0)">
+        <span class="nav-icon">&#x1F4D6;</span>
+        <span class="nav-label">Demo Guide</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">Feb 2026 &mdash; Prototype Demo</div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="loading-indicator" id="loadingIndicator"></div>
+    <iframe
+      class="content-iframe"
+      id="contentFrame"
+      src="pages/workflow-overview.html"
+      title="Page content"
+    ></iframe>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // DOM refs
+  const sidebar = document.getElementById('sidebar');
+  const sidebarNav = document.getElementById('sidebarNav');
+  const contentFrame = document.getElementById('contentFrame');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const loadingIndicator = document.getElementById('loadingIndicator');
+  const navItems = document.querySelectorAll('.nav-item[data-page]');
+
+  // Current active page
+  let currentPage = 'pages/workflow-overview.html';
+
+  // ---- Initialize active state ----
+  function setActiveItem(pagePath) {
+    navItems.forEach(function (item) {
+      if (item.getAttribute('data-page') === pagePath) {
+        item.classList.add('active');
+      } else {
+        item.classList.remove('active');
+      }
+    });
+    currentPage = pagePath;
+  }
+
+  // ---- Navigate to page ----
+  function navigateTo(pagePath) {
+    if (pagePath === currentPage) {
+      closeMobileSidebar();
+      return;
+    }
+
+    // Show loading
+    loadingIndicator.classList.add('is-loading');
+
+    // Update iframe
+    contentFrame.src = pagePath;
+
+    // Update active state
+    setActiveItem(pagePath);
+
+    // Update URL hash for bookmarking
+    var pageKey = pagePath.replace('pages/', '').replace('.html', '');
+    history.replaceState(null, '', '#' + pageKey);
+
+    // Close mobile sidebar
+    closeMobileSidebar();
+  }
+
+  // ---- Nav item click handler ----
+  navItems.forEach(function (item) {
+    item.addEventListener('click', function (e) {
+      e.preventDefault();
+      var page = this.getAttribute('data-page');
+      if (page) {
+        navigateTo(page);
+      }
+    });
+  });
+
+  // ---- Iframe load event ----
+  contentFrame.addEventListener('load', function () {
+    loadingIndicator.classList.remove('is-loading');
+  });
+
+  // ---- Mobile sidebar toggle ----
+  function openMobileSidebar() {
+    sidebar.classList.add('is-open');
+    sidebarOverlay.classList.add('is-visible');
+    hamburgerBtn.classList.add('is-open');
+  }
+
+  function closeMobileSidebar() {
+    sidebar.classList.remove('is-open');
+    sidebarOverlay.classList.remove('is-visible');
+    hamburgerBtn.classList.remove('is-open');
+  }
+
+  hamburgerBtn.addEventListener('click', function () {
+    if (sidebar.classList.contains('is-open')) {
+      closeMobileSidebar();
+    } else {
+      openMobileSidebar();
+    }
+  });
+
+  sidebarOverlay.addEventListener('click', function () {
+    closeMobileSidebar();
+  });
+
+  // ---- Handle URL hash on load ----
+  function loadFromHash() {
+    var hash = window.location.hash.replace('#', '');
+    if (hash) {
+      var pagePath = 'pages/' + hash + '.html';
+      // Check if this page exists in our nav
+      var found = false;
+      navItems.forEach(function (item) {
+        if (item.getAttribute('data-page') === pagePath) {
+          found = true;
+        }
+      });
+      if (found) {
+        contentFrame.src = pagePath;
+        setActiveItem(pagePath);
+        return;
+      }
+    }
+    // Default
+    setActiveItem(currentPage);
+  }
+
+  // ---- Keyboard shortcut: Escape closes mobile sidebar ----
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeMobileSidebar();
+    }
+  });
+
+  // Initialize
+  loadFromHash();
+
+})();
+</script>
+
+</body>
+</html>

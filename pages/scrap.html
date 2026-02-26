@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrap — Apexpoint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #111114;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-bar a.back {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.top-bar a.back:hover { color: #81d4fa; }
+.top-bar .title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+}
+.top-bar .actions { display: flex; gap: 12px; }
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: #4fc3f7;
+  color: #0a0a0a;
+}
+.btn-primary:hover { background: #81d4fa; }
+.btn-ghost {
+  background: transparent;
+  color: #889;
+  border: 1px solid #333;
+}
+.btn-ghost:hover { border-color: #555; color: #ccc; }
+
+/* Page Layout */
+.page-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 40px 60px;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 28px;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #a0ffa0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-header p { font-size: 14px; color: #667; }
+
+/* Summary Stats */
+.stats-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 20px 28px;
+  flex: 1;
+  min-width: 200px;
+}
+.stat-card .label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 8px;
+}
+.stat-card .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+.stat-card .value .unit {
+  font-size: 14px;
+  font-weight: 400;
+  color: #667;
+  margin-left: 4px;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-bar input,
+.filter-bar select {
+  background: #141418;
+  border: 1px solid #2a2a30;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: #e8e8e8;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.filter-bar input:focus,
+.filter-bar select:focus {
+  border-color: #4fc3f7;
+}
+.filter-bar input::placeholder { color: #445; }
+.filter-bar select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+.filter-bar select option {
+  background: #141418;
+  color: #e8e8e8;
+}
+.filter-bar .search-input {
+  flex: 1;
+  min-width: 200px;
+}
+.filter-bar .date-input {
+  width: 160px;
+}
+.filter-spacer { flex: 1; }
+
+/* Table */
+.table-wrapper {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.scrap-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.scrap-table th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #222;
+  background: #18181e;
+  white-space: nowrap;
+}
+.scrap-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #bbc;
+  border-bottom: 1px solid #1a1a1e;
+}
+.scrap-table tr:last-child td { border-bottom: none; }
+.scrap-table tr:hover td { background: rgba(255,255,255,0.02); }
+.scrap-table .vehicle-cell {
+  font-weight: 500;
+  color: #dde;
+}
+.scrap-table .rego-cell {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #aab;
+}
+.scrap-table .date-cell {
+  font-size: 13px;
+  color: #889;
+}
+.scrap-table .weight-cell {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: #ccd;
+}
+.scrap-table .notes-cell {
+  font-size: 13px;
+  color: #667;
+  max-width: 200px;
+}
+.source-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.source-badge.decision {
+  background: rgba(79,195,247,0.12);
+  color: #4fc3f7;
+}
+.source-badge.parts {
+  background: rgba(255,167,38,0.12);
+  color: #ffa726;
+}
+.source-badge.recycling {
+  background: rgba(171,71,188,0.12);
+  color: #ab47bc;
+}
+
+/* Export section */
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-top: 1px solid #222;
+  background: #18181e;
+}
+.table-footer .count {
+  font-size: 13px;
+  color: #556;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #2a2a32;
+  border: 1px solid #3a3a42;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e8e8e8;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  display: none;
+  z-index: 200;
+  animation: slideUp 0.3s ease;
+}
+.toast.show { display: block; }
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .top-bar { padding: 12px 20px; }
+  .page-content { padding: 24px 20px 40px; }
+  .stats-row { flex-direction: column; }
+  .stat-card { min-width: unset; }
+  .filter-bar { flex-direction: column; }
+  .filter-bar .search-input { min-width: unset; width: 100%; }
+  .filter-bar .date-input { width: 100%; }
+  .table-wrapper { overflow-x: auto; }
+  .scrap-table { min-width: 800px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="../index.html" class="back">← Back</a>
+  <span class="title">Scrap</span>
+  <div class="actions">
+    <button class="btn btn-primary" onclick="exportReport()">Export Report</button>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="page-header">
+    <h1>Scrap</h1>
+    <p>End-of-life vehicles that have been fully scrapped. Records kept for compliance and reporting.</p>
+    <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;margin-top:12px;">
+      End-of-life vehicles that have been sent for scrapping. This is the final destination — vehicles come here from Decision (direct scrap), Parts (after all parts removed), or Recycling.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4BB; Manager</span>
+    </div>
+  </div>
+
+  <!-- Summary Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="label">Total This Month</div>
+      <div class="value">45</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Weight</div>
+      <div class="value">52,340<span class="unit">kg</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Average per Day</div>
+      <div class="value">2.3</div>
+    </div>
+  </div>
+
+  <!-- Source Column Explanation -->
+  <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+    <strong style="color:#99aabb;">Source column:</strong> Where the vehicle came from: Decision = sent directly to scrap, Parts = all useful parts removed, Recycling = processed through recycling.
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <input type="text" class="search-input" placeholder="Search vehicle, REGO, notes..." id="searchInput" oninput="filterTable()">
+    <input type="date" class="date-input" id="dateFrom" onchange="filterTable()">
+    <span style="color:#445;font-size:13px;">to</span>
+    <input type="date" class="date-input" id="dateTo" onchange="filterTable()">
+    <select id="sourceFilter" onchange="filterTable()">
+      <option value="">All Sources</option>
+      <option value="Decision">Decision</option>
+      <option value="Parts">Parts</option>
+      <option value="Recycling">Recycling</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table class="scrap-table" id="scrapTable">
+      <thead>
+        <tr>
+          <th>Vehicle</th>
+          <th>REGO</th>
+          <th>Scrap Date</th>
+          <th>Source</th>
+          <th>Weight (kg)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr data-source="Decision" data-date="2026-02-25">
+          <td class="vehicle-cell">2014 Holden Commodore VF</td>
+          <td class="rego-cell">XYZ 789</td>
+          <td class="date-cell">25 Feb 2026</td>
+          <td><span class="source-badge decision">Decision</span></td>
+          <td class="weight-cell">1,420</td>
+          <td class="notes-cell">Severe structural damage, not economical to part out</td>
+        </tr>
+        <tr data-source="Parts" data-date="2026-02-24">
+          <td class="vehicle-cell">2012 Ford Falcon FG II</td>
+          <td class="rego-cell">DEF 456</td>
+          <td class="date-cell">24 Feb 2026</td>
+          <td><span class="source-badge parts">Parts</span></td>
+          <td class="weight-cell">1,380</td>
+          <td class="notes-cell">All usable parts removed, shell scrapped</td>
+        </tr>
+        <tr data-source="Recycling" data-date="2026-02-23">
+          <td class="vehicle-cell">2010 Toyota Aurion</td>
+          <td class="rego-cell">GHI 321</td>
+          <td class="date-cell">23 Feb 2026</td>
+          <td><span class="source-badge recycling">Recycling</span></td>
+          <td class="weight-cell">1,290</td>
+          <td class="notes-cell">Completed full recycling process</td>
+        </tr>
+        <tr data-source="Decision" data-date="2026-02-21">
+          <td class="vehicle-cell">2008 Nissan Tiida</td>
+          <td class="rego-cell">JKL 654</td>
+          <td class="date-cell">21 Feb 2026</td>
+          <td><span class="source-badge decision">Decision</span></td>
+          <td class="weight-cell">1,050</td>
+          <td class="notes-cell">Flood damage, direct to scrap</td>
+        </tr>
+        <tr data-source="Parts" data-date="2026-02-20">
+          <td class="vehicle-cell">2016 Mazda 3 BN</td>
+          <td class="rego-cell">MNO 987</td>
+          <td class="date-cell">20 Feb 2026</td>
+          <td><span class="source-badge parts">Parts</span></td>
+          <td class="weight-cell">1,180</td>
+          <td class="notes-cell">Engine and transmission removed, remainder scrapped</td>
+        </tr>
+        <tr data-source="Recycling" data-date="2026-02-18">
+          <td class="vehicle-cell">2011 Hyundai i30 GD</td>
+          <td class="rego-cell">PQR 111</td>
+          <td class="date-cell">18 Feb 2026</td>
+          <td><span class="source-badge recycling">Recycling</span></td>
+          <td class="weight-cell">1,150</td>
+          <td class="notes-cell">Recycling complete, metals sorted</td>
+        </tr>
+        <tr data-source="Decision" data-date="2026-02-16">
+          <td class="vehicle-cell">2009 Mitsubishi Lancer CJ</td>
+          <td class="rego-cell">STU 222</td>
+          <td class="date-cell">16 Feb 2026</td>
+          <td><span class="source-badge decision">Decision</span></td>
+          <td class="weight-cell">1,090</td>
+          <td class="notes-cell">Fire damage, insurance write-off, no salvageable parts</td>
+        </tr>
+        <tr data-source="Parts" data-date="2026-02-14">
+          <td class="vehicle-cell">2015 Kia Cerato YD</td>
+          <td class="rego-cell">VWX 333</td>
+          <td class="date-cell">14 Feb 2026</td>
+          <td><span class="source-badge parts">Parts</span></td>
+          <td class="weight-cell">1,200</td>
+          <td class="notes-cell">Doors, lights, and interior stripped, body scrapped</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      <span class="count" id="rowCount">Showing 8 of 8 records</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;">
+          Use 'Export Report' to generate compliance documentation for regulatory reporting.
+        </span>
+        <button class="btn btn-ghost" onclick="exportReport()">Export CSV</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+function filterTable() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const source = document.getElementById('sourceFilter').value;
+  const dateFrom = document.getElementById('dateFrom').value;
+  const dateTo = document.getElementById('dateTo').value;
+
+  const rows = document.querySelectorAll('#tableBody tr');
+  let visible = 0;
+
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const rowSource = row.dataset.source;
+    const rowDate = row.dataset.date;
+
+    let show = true;
+
+    // Text search
+    if (search && !text.includes(search)) show = false;
+
+    // Source filter
+    if (source && rowSource !== source) show = false;
+
+    // Date range
+    if (dateFrom && rowDate < dateFrom) show = false;
+    if (dateTo && rowDate > dateTo) show = false;
+
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  document.getElementById('rowCount').textContent = `Showing ${visible} of ${rows.length} records`;
+}
+
+function exportReport() {
+  showToast('Scrap report exported as CSV');
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => { toast.classList.remove('show'); }, 3000);
+}
+</script>
+
+</body>
+</html>

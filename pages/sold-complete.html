@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sold Complete — Apexpoint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a0a;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #111114;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.top-bar a.back {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.top-bar a.back:hover { color: #81d4fa; }
+.top-bar .title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #556;
+}
+.top-bar .actions { display: flex; gap: 12px; }
+
+/* Buttons */
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: #4fc3f7;
+  color: #0a0a0a;
+}
+.btn-primary:hover { background: #81d4fa; }
+.btn-ghost {
+  background: transparent;
+  color: #889;
+  border: 1px solid #333;
+}
+.btn-ghost:hover { border-color: #555; color: #ccc; }
+.btn-success {
+  background: #66bb6a;
+  color: #0a0a0a;
+}
+.btn-success:hover { background: #81c784; }
+.btn-lg {
+  padding: 12px 28px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+/* Page Header */
+.page-header {
+  padding: 32px 40px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 0%, #ffa0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-header p { font-size: 14px; color: #667; }
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px 32px;
+  max-width: 700px;
+  margin: 0 auto;
+  gap: 0;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+.step:hover { background: rgba(255,255,255,0.03); }
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid #333;
+  color: #556;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.step-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #556;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.step.active .step-num {
+  border-color: #4fc3f7;
+  background: #4fc3f7;
+  color: #0a0a0a;
+}
+.step.active .step-text { color: #e8e8e8; }
+.step.completed .step-num {
+  border-color: #66bb6a;
+  background: #66bb6a;
+  color: #0a0a0a;
+}
+.step.completed .step-text { color: #aab; }
+.step-line {
+  width: 40px;
+  height: 2px;
+  background: #222;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.step-line.done { background: #66bb6a; }
+
+/* Wizard Container */
+.wizard-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+}
+.wizard-step {
+  display: none;
+}
+.wizard-step.active {
+  display: block;
+}
+
+/* Step 1: Vehicle Confirmation */
+.vehicle-confirm {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 32px;
+}
+.vehicle-top {
+  display: flex;
+  gap: 28px;
+}
+.vehicle-image {
+  width: 260px;
+  height: 180px;
+  background: #1c1c22;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #445;
+  font-size: 14px;
+  flex-shrink: 0;
+  border: 1px dashed #333;
+}
+.vehicle-details { flex: 1; }
+.vehicle-details h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8e8e8;
+  margin-bottom: 16px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.detail-item .detail-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 4px;
+}
+.detail-item .detail-value {
+  font-size: 15px;
+  color: #ddd;
+}
+.detail-item .detail-value.mono {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+}
+.confirm-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Step 2: Buyer Details */
+.buyer-form {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 32px;
+}
+.buyer-form h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-row.full {
+  grid-template-columns: 1fr;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #667;
+  margin-bottom: 6px;
+}
+.form-group label .required { color: #ef5350; margin-left: 2px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: #1c1c22;
+  border: 1px solid #2a2a30;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: #e8e8e8;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #4fc3f7;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #445;
+}
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+.form-group select option {
+  background: #1c1c22;
+  color: #e8e8e8;
+}
+.existing-customer {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #222;
+}
+.form-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Step 3: Invoice Preview */
+.invoice-preview {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.invoice-top-bar {
+  background: #18181e;
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+.invoice-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #4fc3f7;
+}
+.invoice-date {
+  font-size: 13px;
+  color: #667;
+}
+.invoice-body { padding: 28px; }
+.invoice-section {
+  margin-bottom: 24px;
+}
+.invoice-section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e1e24;
+}
+.invoice-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.invoice-row .label { color: #889; }
+.invoice-row .value { color: #ddd; font-weight: 500; }
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.invoice-table th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #556;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #222;
+}
+.invoice-table th:last-child { text-align: right; }
+.invoice-table td {
+  padding: 12px;
+  font-size: 14px;
+  color: #ccd;
+  border-bottom: 1px solid #1a1a1e;
+}
+.invoice-table td:last-child { text-align: right; font-family: 'Space Mono', monospace; font-size: 13px; }
+.invoice-totals {
+  margin-top: 16px;
+  border-top: 2px solid #222;
+  padding-top: 16px;
+}
+.invoice-totals .total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.invoice-totals .total-row .label { color: #889; }
+.invoice-totals .total-row .value {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: #ddd;
+}
+.invoice-totals .total-row.grand {
+  background: rgba(79,195,247,0.06);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+}
+.invoice-totals .total-row.grand .label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+.invoice-totals .total-row.grand .value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4fc3f7;
+}
+.invoice-actions {
+  padding: 20px 28px;
+  border-top: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Recent Sales Table */
+.recent-sales {
+  max-width: 900px;
+  margin: 40px auto 40px;
+  padding: 0 40px;
+}
+.recent-sales h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #ccd;
+}
+.sales-table-wrapper {
+  background: #141418;
+  border: 1px solid #222;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sales-table th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #556;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #222;
+  background: #18181e;
+}
+.sales-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #bbc;
+  border-bottom: 1px solid #1a1a1e;
+}
+.sales-table tr:last-child td { border-bottom: none; }
+.sales-table tr:hover td { background: rgba(255,255,255,0.02); }
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.status-badge.paid {
+  background: rgba(102,187,106,0.12);
+  color: #66bb6a;
+}
+.status-badge.sent {
+  background: rgba(255,167,38,0.12);
+  color: #ffa726;
+}
+.status-badge.draft {
+  background: rgba(255,255,255,0.06);
+  color: #889;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #2a2a32;
+  border: 1px solid #3a3a42;
+  border-radius: 10px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e8e8e8;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  display: none;
+  z-index: 200;
+  animation: slideUp 0.3s ease;
+}
+.toast.show { display: block; }
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .top-bar { padding: 12px 20px; }
+  .page-header { padding: 24px 20px 16px; }
+  .wizard-container { padding: 0 20px 20px; }
+  .vehicle-top { flex-direction: column; }
+  .vehicle-image { width: 100%; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .step-indicator { flex-wrap: wrap; padding: 0 20px 24px; }
+  .step-text { display: none; }
+  .recent-sales { padding: 0 20px; }
+  .sales-table-wrapper { overflow-x: auto; }
+  .invoice-actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="../index.html" class="back">← Back</a>
+  <span class="title">Sold Complete</span>
+  <div class="actions"></div>
+</div>
+
+<div class="page-header">
+  <h1>Sold Complete</h1>
+  <p>Complete a whole-vehicle sale in 3 steps: confirm vehicle, enter buyer details, then generate invoice.</p>
+  <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;margin-top:12px;">
+    When selling a whole vehicle (not parts), use this 3-step process to record the sale, capture buyer details, and send an invoice by email.<br><span style="margin-top:4px;display:inline-block;">Role: &#x1F4BB; Manager / Sales</span>
+  </div>
+</div>
+
+<!-- Step Indicator -->
+<div class="step-indicator">
+  <div class="step active" data-step="1" onclick="goToStep(1)">
+    <div class="step-num">1</div>
+    <span class="step-text">Vehicle</span>
+  </div>
+  <div class="step-line" id="line1"></div>
+  <div class="step" data-step="2" onclick="goToStep(2)">
+    <div class="step-num">2</div>
+    <span class="step-text">Buyer</span>
+  </div>
+  <div class="step-line" id="line2"></div>
+  <div class="step" data-step="3" onclick="goToStep(3)">
+    <div class="step-num">3</div>
+    <span class="step-text">Invoice</span>
+  </div>
+</div>
+
+<div class="wizard-container">
+
+  <!-- Step 1: Vehicle Confirmation -->
+  <div class="wizard-step active" id="step1">
+    <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+      Step 1: Confirm the vehicle details are correct before proceeding.
+    </div>
+    <div class="vehicle-confirm">
+      <div class="vehicle-top">
+        <div class="vehicle-image">
+          <span>No photo available</span>
+        </div>
+        <div class="vehicle-details">
+          <h2>2021 Toyota Hilux SR5</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Make / Model</div>
+              <div class="detail-value">Toyota Hilux SR5</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Year</div>
+              <div class="detail-value">2021</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">REGO</div>
+              <div class="detail-value mono">ABC 123</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">VIN</div>
+              <div class="detail-value mono">MROFR22G5M1234567</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Colour</div>
+              <div class="detail-value">White</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Odometer</div>
+              <div class="detail-value">142,350 km</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Engine</div>
+              <div class="detail-value">2.8L Turbo Diesel</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Status</div>
+              <div class="detail-value" style="color:#ffa726;">Ready for Sale</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" onclick="alert('Vehicle selection modal would open')">Change Vehicle</button>
+        <button class="btn btn-success btn-lg" onclick="confirmVehicle()">Confirm Vehicle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Buyer Details -->
+  <div class="wizard-step" id="step2">
+    <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+      Step 2: Enter the buyer's contact details. Select an existing customer to auto-fill, or enter new details.
+    </div>
+    <div class="buyer-form">
+      <div class="existing-customer">
+        <div class="form-group">
+          <label>Select Existing Customer</label>
+          <select id="existingCustomer" onchange="fillCustomer(this.value)">
+            <option value="">— New Customer —</option>
+            <option value="ahmed">Ahmed Al-Rashid (Al-Rashid Auto Trading)</option>
+            <option value="takeshi">Takeshi Yamamoto (Yamamoto Motors Co.)</option>
+            <option value="somchai">Somchai Prasert (Bangkok Parts Direct)</option>
+            <option value="michael">Michael Chen (Dragon Auto Imports)</option>
+            <option value="sarah">Sarah Williams (Outback Autos Pty Ltd)</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Buyer Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" id="buyerName" placeholder="Enter buyer's full name">
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" id="buyerCompany" placeholder="Company name (optional)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone <span class="required">*</span></label>
+          <input type="tel" id="buyerPhone" placeholder="+61 400 000 000">
+        </div>
+        <div class="form-group">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" id="buyerEmail" placeholder="buyer@example.com">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="buyerAddress" placeholder="Street address, City, State, Postcode">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>ABN</label>
+          <input type="text" id="buyerABN" placeholder="00 000 000 000">
+        </div>
+        <div class="form-group">
+          <label>Sale Price (AUD) <span class="required">*</span></label>
+          <input type="text" id="salePrice" placeholder="$0.00" value="$8,500.00">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="goToStep(1)">← Back to Vehicle</button>
+        <button class="btn btn-primary btn-lg" onclick="goToStep(3)">Preview Invoice →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Invoice Preview -->
+  <div class="wizard-step" id="step3">
+    <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+      Step 3: Review the invoice. Click 'Generate &amp; Send Email' to email the PDF invoice to the buyer automatically.
+    </div>
+    <div class="invoice-preview">
+      <div class="invoice-top-bar">
+        <div>
+          <div class="invoice-number">INV-2026-0247</div>
+          <div style="font-size:11px;color:#445;margin-top:2px;">Tax Invoice</div>
+        </div>
+        <div class="invoice-date">27 February 2026</div>
+      </div>
+      <div class="invoice-body">
+        <div class="invoice-section">
+          <div class="invoice-section-title">Seller</div>
+          <div class="invoice-row">
+            <span class="label">Business Name</span>
+            <span class="value">Apexpoint Auto Recyclers Pty Ltd</span>
+          </div>
+          <div class="invoice-row">
+            <span class="label">ABN</span>
+            <span class="value" style="font-family:'Space Mono',monospace;font-size:13px;">12 345 678 901</span>
+          </div>
+          <div class="invoice-row">
+            <span class="label">Address</span>
+            <span class="value">42 Industrial Ave, Smithfield NSW 2164</span>
+          </div>
+        </div>
+
+        <div class="invoice-section">
+          <div class="invoice-section-title">Buyer</div>
+          <div class="invoice-row">
+            <span class="label">Name</span>
+            <span class="value" id="invBuyerName">Ahmed Al-Rashid</span>
+          </div>
+          <div class="invoice-row">
+            <span class="label">Company</span>
+            <span class="value" id="invBuyerCompany">Al-Rashid Auto Trading</span>
+          </div>
+          <div class="invoice-row">
+            <span class="label">Email</span>
+            <span class="value" id="invBuyerEmail">ahmed@alrashidauto.ae</span>
+          </div>
+        </div>
+
+        <div class="invoice-section">
+          <div class="invoice-section-title">Vehicle Details</div>
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:600;color:#e0e0e0;">2021 Toyota Hilux SR5</div>
+                  <div style="font-size:12px;color:#556;margin-top:2px;">VIN: MROFR22G5M1234567 | REGO: ABC 123 | White | 142,350 km</div>
+                </td>
+                <td>$8,500.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-totals">
+          <div class="total-row">
+            <span class="label">Subtotal</span>
+            <span class="value">$7,727.27</span>
+          </div>
+          <div class="total-row">
+            <span class="label">GST (10%)</span>
+            <span class="value">$772.73</span>
+          </div>
+          <div class="total-row grand">
+            <span class="label">Total (AUD)</span>
+            <span class="value">$8,500.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="invoice-actions">
+        <button class="btn btn-ghost" onclick="goToStep(2)">← Edit Details</button>
+        <div style="display:flex;gap:12px;">
+          <button class="btn btn-ghost" onclick="showToast('PDF preview generated')">Preview PDF</button>
+          <button class="btn btn-primary btn-lg" onclick="showToast('Invoice generated and sent to ahmed@alrashidauto.ae')">Generate & Send Email →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Recent Sales -->
+<div class="recent-sales">
+  <h3>Recent Sales</h3>
+  <div style="background:rgba(79,195,247,0.06);border-left:3px solid rgba(79,195,247,0.3);padding:12px 16px;border-radius:8px;font-size:13px;color:#8899aa;margin-bottom:16px;">
+    Recent whole vehicle sales. Click any row for full details.
+  </div>
+  <div class="sales-table-wrapper">
+    <table class="sales-table">
+      <thead>
+        <tr>
+          <th>Vehicle</th>
+          <th>Buyer</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:500;color:#dde;">2020 Ford Ranger XLT</td>
+          <td>Somchai Prasert</td>
+          <td style="font-size:13px;">24 Feb 2026</td>
+          <td style="font-family:'Space Mono',monospace;font-size:13px;">$7,200.00</td>
+          <td><span class="status-badge paid">Paid</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500;color:#dde;">2019 Nissan Navara ST</td>
+          <td>Michael Chen</td>
+          <td style="font-size:13px;">21 Feb 2026</td>
+          <td style="font-family:'Space Mono',monospace;font-size:13px;">$5,800.00</td>
+          <td><span class="status-badge paid">Paid</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500;color:#dde;">2018 Toyota Prado GXL</td>
+          <td>Ahmed Al-Rashid</td>
+          <td style="font-size:13px;">18 Feb 2026</td>
+          <td style="font-family:'Space Mono',monospace;font-size:13px;">$12,500.00</td>
+          <td><span class="status-badge sent">Sent</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500;color:#dde;">2021 Mitsubishi Triton GLX</td>
+          <td>Sarah Williams</td>
+          <td style="font-size:13px;">15 Feb 2026</td>
+          <td style="font-family:'Space Mono',monospace;font-size:13px;">$6,900.00</td>
+          <td><span class="status-badge paid">Paid</span></td>
+        </tr>
+        <tr>
+          <td style="font-weight:500;color:#dde;">2017 Mazda BT-50 XTR</td>
+          <td>Takeshi Yamamoto</td>
+          <td style="font-size:13px;">10 Feb 2026</td>
+          <td style="font-family:'Space Mono',monospace;font-size:13px;">$4,300.00</td>
+          <td><span class="status-badge paid">Paid</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+let currentStep = 1;
+
+function goToStep(step) {
+  currentStep = step;
+
+  // Update step indicators
+  document.querySelectorAll('.step').forEach(s => {
+    const sNum = parseInt(s.dataset.step);
+    s.classList.remove('active', 'completed');
+    if (sNum === step) s.classList.add('active');
+    else if (sNum < step) s.classList.add('completed');
+  });
+
+  // Update step lines
+  document.getElementById('line1').classList.toggle('done', step > 1);
+  document.getElementById('line2').classList.toggle('done', step > 2);
+
+  // Show/hide wizard steps
+  document.querySelectorAll('.wizard-step').forEach(ws => ws.classList.remove('active'));
+  document.getElementById('step' + step).classList.add('active');
+
+  // Update invoice preview with form data when going to step 3
+  if (step === 3) {
+    updateInvoicePreview();
+  }
+
+  // Scroll to top of wizard
+  document.querySelector('.wizard-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function confirmVehicle() {
+  goToStep(2);
+}
+
+function fillCustomer(key) {
+  const customers = {
+    ahmed: {
+      name: 'Ahmed Al-Rashid',
+      company: 'Al-Rashid Auto Trading',
+      phone: '+971 50 123 4567',
+      email: 'ahmed@alrashidauto.ae',
+      address: 'Al Quoz Industrial Area 3, Dubai, UAE',
+      abn: ''
+    },
+    takeshi: {
+      name: 'Takeshi Yamamoto',
+      company: 'Yamamoto Motors Co.',
+      phone: '+81 90 1234 5678',
+      email: 'takeshi@yamamotomotors.jp',
+      address: '2-1-1 Minato, Osaka 552-0021, Japan',
+      abn: ''
+    },
+    somchai: {
+      name: 'Somchai Prasert',
+      company: 'Bangkok Parts Direct',
+      phone: '+66 89 123 4567',
+      email: 'somchai@bkkparts.co.th',
+      address: '88/12 Rama 4 Road, Klongtoey, Bangkok 10110, Thailand',
+      abn: ''
+    },
+    michael: {
+      name: 'Michael Chen',
+      company: 'Dragon Auto Imports',
+      phone: '+61 412 345 678',
+      email: 'michael@dragonauto.com.au',
+      address: '15 Harbour St, Sydney NSW 2000',
+      abn: '98 765 432 109'
+    },
+    sarah: {
+      name: 'Sarah Williams',
+      company: 'Outback Autos Pty Ltd',
+      phone: '+61 438 765 432',
+      email: 'sarah@outbackautos.com.au',
+      address: '200 Main Rd, Toowoomba QLD 4350',
+      abn: '11 222 333 444'
+    }
+  };
+
+  if (customers[key]) {
+    const c = customers[key];
+    document.getElementById('buyerName').value = c.name;
+    document.getElementById('buyerCompany').value = c.company;
+    document.getElementById('buyerPhone').value = c.phone;
+    document.getElementById('buyerEmail').value = c.email;
+    document.getElementById('buyerAddress').value = c.address;
+    document.getElementById('buyerABN').value = c.abn;
+  } else {
+    document.getElementById('buyerName').value = '';
+    document.getElementById('buyerCompany').value = '';
+    document.getElementById('buyerPhone').value = '';
+    document.getElementById('buyerEmail').value = '';
+    document.getElementById('buyerAddress').value = '';
+    document.getElementById('buyerABN').value = '';
+  }
+}
+
+function updateInvoicePreview() {
+  const name = document.getElementById('buyerName').value || 'N/A';
+  const company = document.getElementById('buyerCompany').value || '—';
+  const email = document.getElementById('buyerEmail').value || 'N/A';
+
+  document.getElementById('invBuyerName').textContent = name;
+  document.getElementById('invBuyerCompany').textContent = company;
+  document.getElementById('invBuyerEmail').textContent = email;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => { toast.classList.remove('show'); }, 3000);
+}
+
+// Pre-fill first customer for demo
+fillCustomer('ahmed');
+</script>
+
+</body>
+</html>

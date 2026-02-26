@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parts Module | Car Recycling Yard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0f1117;
+      --bg-secondary: #1a1d27;
+      --bg-tertiary: #242833;
+      --bg-card: #1e2230;
+      --bg-card-hover: #262a3a;
+      --border: #2e3348;
+      --border-light: #3a3f55;
+      --text-primary: #e8eaf0;
+      --text-secondary: #9ca3b8;
+      --text-muted: #6b7190;
+      --accent: #4f8cff;
+      --accent-hover: #6ba0ff;
+      --accent-dim: rgba(79,140,255,0.15);
+      --green: #34d399;
+      --green-dim: rgba(52,211,153,0.15);
+      --blue: #60a5fa;
+      --blue-dim: rgba(96,165,250,0.15);
+      --orange: #fb923c;
+      --orange-dim: rgba(251,146,60,0.15);
+      --red: #f87171;
+      --red-dim: rgba(248,113,113,0.15);
+      --yellow: #fbbf24;
+      --yellow-dim: rgba(251,191,36,0.15);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167,139,250,0.15);
+      --drawer-width: 420px;
+      --topbar-height: 56px;
+      --tabs-height: 48px;
+    }
+
+    html { font-size: 14px; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      height: var(--topbar-height);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .back-link:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+    .back-link svg { width: 16px; height: 16px; }
+
+    .topbar-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-title span {
+      color: var(--accent);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-stat {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      background: var(--bg-tertiary);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .topbar-stat strong {
+      color: var(--text-secondary);
+    }
+
+    /* ===== TABS ===== */
+    .tabs-bar {
+      height: var(--tabs-height);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 4px;
+      position: sticky;
+      top: var(--topbar-height);
+      z-index: 99;
+    }
+
+    .tab-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      padding: 10px 18px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      top: 1px;
+    }
+    .tab-btn:hover { color: var(--text-secondary); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn svg { width: 16px; height: 16px; }
+
+    .tab-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+      padding: 1px 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    /* ===== TAB CONTENT ===== */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== VIEW 1: KANBAN ===== */
+    .kanban-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-primary);
+    }
+
+    .kanban-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      width: 260px;
+      transition: border-color 0.15s;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box svg { width: 15px; height: 15px; color: var(--text-muted); flex-shrink: 0; }
+    .search-box input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+
+    .filter-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--border-light); background: var(--bg-tertiary); }
+    .filter-btn svg { width: 14px; height: 14px; }
+
+    .kanban-container {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+      min-height: calc(100vh - var(--topbar-height) - var(--tabs-height) - 54px);
+      overflow-x: auto;
+    }
+
+    .kanban-column {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .column-header {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-primary);
+      z-index: 5;
+    }
+
+    .column-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .column-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .column-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg-tertiary);
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .column-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .column-bar {
+      height: 3px;
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    .column-cards {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* Stage colors */
+    .stage-inventory .column-bar { background: var(--blue); }
+    .stage-marketing .column-bar { background: var(--purple); }
+    .stage-dismantling .column-bar { background: var(--yellow); }
+    .stage-shelving .column-bar { background: var(--orange); }
+    .stage-sold .column-bar { background: var(--green); }
+    .stage-closed .column-bar { background: var(--text-muted); }
+
+    .stage-inventory .column-title { color: var(--blue); }
+    .stage-marketing .column-title { color: var(--purple); }
+    .stage-dismantling .column-title { color: var(--yellow); }
+    .stage-shelving .column-title { color: var(--orange); }
+    .stage-sold .column-title { color: var(--green); }
+    .stage-closed .column-title { color: var(--text-muted); }
+
+    /* ===== PART CARD ===== */
+    .part-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .part-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .part-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .part-card-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+      flex: 1;
+      margin-right: 8px;
+    }
+
+    .condition-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .condition-badge.cond-A { background: var(--green-dim); color: var(--green); }
+    .condition-badge.cond-B { background: var(--blue-dim); color: var(--blue); }
+    .condition-badge.cond-C { background: var(--orange-dim); color: var(--orange); }
+    .condition-badge.cond-D { background: var(--red-dim); color: var(--red); }
+
+    .part-card-vehicle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .part-card-vehicle svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .part-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .part-card-price {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--green);
+    }
+
+    .part-card-id {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .part-card-tags {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== DRAWER OVERLAY ===== */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s;
+    }
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: var(--drawer-width);
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-overlay.open .drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .drawer-close:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .drawer-close svg { width: 16px; height: 16px; }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .drawer-section {
+      margin-bottom: 22px;
+    }
+
+    .drawer-section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .drawer-info-item {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .drawer-info-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .drawer-info-value {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .drawer-info-value.price {
+      color: var(--green);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .drawer-stage-pipeline {
+      display: flex;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .drawer-stage-step {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-tertiary);
+      position: relative;
+    }
+    .drawer-stage-step.completed { background: var(--accent); }
+    .drawer-stage-step.current { background: var(--accent); animation: pulse-stage 1.5s ease infinite; }
+
+    @keyframes pulse-stage {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .drawer-stage-labels {
+      display: flex;
+      gap: 3px;
+      margin-top: 5px;
+    }
+
+    .drawer-stage-label {
+      flex: 1;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .drawer-stage-label.current { color: var(--accent); font-weight: 700; }
+
+    .drawer-notes {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .drawer-actions {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn svg { width: 14px; height: 14px; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+
+    .btn-danger {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: transparent;
+    }
+    .btn-danger:hover { background: rgba(248,113,113,0.25); }
+
+    /* ===== VIEW 2: INVENTORY TABLE ===== */
+    .inventory-view {
+      padding: 20px;
+    }
+
+    .inventory-header {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .inventory-vehicle-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .vehicle-icon-box {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vehicle-icon-box svg { width: 26px; height: 26px; color: var(--accent); }
+
+    .vehicle-details h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .vehicle-details .vehicle-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    .vehicle-details .vehicle-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .inventory-quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inventory-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .inventory-stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .inventory-stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .inventory-stat-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .inventory-stat-value.green { color: var(--green); }
+
+    .table-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-all {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-all input[type="checkbox"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      background: var(--bg-tertiary);
+      cursor: pointer;
+      position: relative;
+    }
+    .checkbox-all input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .checkbox-all input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 4px;
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td { background: rgba(79,140,255,0.03); }
+
+    .td-part-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .td-part-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .td-oem {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      display: inline-block;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--red-dim);
+      border: 1px solid rgba(248,113,113,0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: var(--red);
+      border-radius: 50%;
+      transition: all 0.25s;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--green-dim);
+      border-color: rgba(52,211,153,0.3);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+      background: var(--green);
+    }
+
+    .toggle-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .toggle-label.keep { color: var(--green); }
+    .toggle-label.discard { color: var(--red); }
+
+    /* Condition Dropdown */
+    .condition-select {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      min-width: 56px;
+      text-align: center;
+    }
+    .condition-select:focus { border-color: var(--accent); }
+
+    .condition-select.cond-A { background: var(--green-dim); color: var(--green); border-color: rgba(52,211,153,0.3); }
+    .condition-select.cond-B { background: var(--blue-dim); color: var(--blue); border-color: rgba(96,165,250,0.3); }
+    .condition-select.cond-C { background: var(--orange-dim); color: var(--orange); border-color: rgba(251,146,60,0.3); }
+    .condition-select.cond-D { background: var(--red-dim); color: var(--red); border-color: rgba(248,113,113,0.3); }
+
+    .td-price-input {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--green);
+      width: 100px;
+      outline: none;
+    }
+    .td-price-input:focus { border-color: var(--accent); }
+
+    /* Row checkbox */
+    .row-checkbox {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      background: var(--bg-tertiary);
+      cursor: pointer;
+      position: relative;
+    }
+    .row-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .row-checkbox:checked::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 4px;
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .kanban-container { flex-direction: column; }
+      .kanban-column { min-width: 100%; }
+      .inventory-stats { grid-template-columns: repeat(2, 1fr); }
+      .drawer { width: 100vw; }
+      .drawer-info-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== INFO BOXES (Descriptive text) ===== */
+    .info-box {
+      border-left: 3px solid var(--accent);
+      background: rgba(79,140,255,0.05);
+      padding: 10px 14px;
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .info-box-page {
+      border-left: 3px solid var(--accent);
+      background: rgba(79,140,255,0.05);
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-box-tab {
+      border-left: 3px solid var(--accent);
+      background: rgba(79,140,255,0.05);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .info-box-stage {
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding: 0;
+    }
+
+    .info-box-stage .stage-desc {
+      opacity: 0.85;
+    }
+
+    .info-box-stage .stage-role {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .info-box-legend {
+      border-left: 3px solid var(--orange);
+      background: rgba(251,146,60,0.05);
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin: 12px 0 0 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .info-box-legend strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .info-box-inventory {
+      border-left: 3px solid var(--green);
+      background: rgba(52,211,153,0.05);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ===== VEHICLE LABEL BANNER ===== */
+    .vehicle-label-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 20px;
+      background: rgba(251,191,36,0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .vehicle-label-banner .banner-vehicle {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .vehicle-label-banner .banner-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(102,187,106,0.12);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .vehicle-label-banner .banner-label-qr {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--green);
+    }
+
+    .vehicle-label-banner .banner-sep {
+      color: var(--text-muted);
+    }
+
+    /* ===== QR BADGE ON PART CARDS ===== */
+    .part-card-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 5px;
+      margin-left: auto;
+    }
+
+    .part-card-qr svg {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ===== COLUMN HEADER QR NOTE ===== */
+    .column-qr-note {
+      font-size: 0.66rem;
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .column-qr-note svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== QR COLUMN IN INVENTORY TABLE ===== */
+    .qr-gen-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .qr-gen-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .qr-gen-btn.generated {
+      border-color: rgba(52,211,153,0.3);
+      background: var(--green-dim);
+      color: var(--green);
+      cursor: default;
+    }
+
+    /* ===== PRINT ALL QR BUTTON ===== */
+    .btn-print-qr {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(167,139,250,0.3);
+      background: var(--purple-dim);
+      color: var(--purple);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-print-qr:hover {
+      background: rgba(167,139,250,0.25);
+    }
+
+    /* ===== DRAWER QR CODE SECTION ===== */
+    .drawer-qr-section {
+      margin-bottom: 22px;
+    }
+
+    .drawer-qr-box {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .qr-placeholder {
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      border-radius: 6px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-placeholder-inner {
+      width: 80px;
+      height: 80px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 1px;
+    }
+
+    .qr-placeholder-inner span {
+      background: #222;
+      border-radius: 1px;
+    }
+
+    .qr-placeholder-inner span.w {
+      background: #fff;
+    }
+
+    .qr-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .qr-details .qr-detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      padding: 2px 0;
+    }
+
+    .qr-details .qr-detail-row .qr-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .qr-details .qr-detail-row .qr-value {
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .btn-print-qr-drawer {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-print-qr-drawer:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .btn-print-qr-drawer svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ===== QR INFO TEXT ===== */
+    .info-box-qr {
+      border-left: 3px solid var(--purple);
+      background: rgba(167,139,250,0.05);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ===== UTILITY ===== */
+    .flex-1 { flex: 1; }
+    .text-center { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Back
+      </a>
+      <div class="topbar-title"><span>//</span> PARTS MODULE</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat">TOTAL: <strong>47 parts</strong></div>
+      <div class="topbar-stat">VALUE: <strong>$14,820</strong></div>
+    </div>
+  </div>
+
+  <!-- PAGE DESCRIPTION -->
+  <div class="info-box-page">
+    Every part stripped from a vehicle is tracked through 6 stages — from initial inventory to final sale. This gives you full visibility of every part in your yard.
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-tab="kanban" onclick="switchTab('kanban')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Parts Pipeline
+      <span class="tab-badge">47</span>
+    </button>
+    <button class="tab-btn" data-tab="inventory" onclick="switchTab('inventory')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M2 8h20"/><path d="m8 3 4 5 4-5"/></svg>
+      Parts Inventory
+      <span class="tab-badge">14</span>
+    </button>
+  </div>
+
+  <!-- ===== VIEW 1: KANBAN PIPELINE ===== -->
+  <div id="tab-kanban" class="tab-content active">
+    <!-- Vehicle Label Banner -->
+    <div class="vehicle-label-banner">
+      <span class="banner-vehicle">Vehicle: 2019 Toyota Camry ABC-123</span>
+      <span class="banner-sep">|</span>
+      <span>Label: <span class="banner-label">Parts</span></span>
+      <span class="banner-sep">|</span>
+      <span class="banner-label-qr">Label QR: Printed &#10004;</span>
+    </div>
+    <div class="info-box-tab">
+      See all parts moving through the pipeline. Click any card for details.
+    </div>
+    <div class="kanban-toolbar">
+      <div class="kanban-toolbar-left">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Search parts, vehicles..." id="kanbanSearch" oninput="filterKanban(this.value)">
+        </div>
+        <button class="filter-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filter
+        </button>
+        <button class="filter-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+          Condition
+        </button>
+      </div>
+    </div>
+
+    <div class="kanban-container" id="kanbanBoard">
+      <!-- Columns are generated by JS -->
+    </div>
+  </div>
+
+  <!-- ===== VIEW 2: INVENTORY TABLE ===== -->
+  <div id="tab-inventory" class="tab-content">
+    <div class="info-box-tab">
+      Enter parts for a specific vehicle. Set condition, pricing, and decide what to keep or discard.
+    </div>
+    <div class="inventory-view">
+
+      <!-- Inventory helper text -->
+      <div class="info-box-inventory">
+        Review each part from this vehicle. Toggle Keep/Discard, set condition grade (A=Excellent, B=Good, C=Fair, D=Parts Only), and set your selling price. Use 'Bulk Price by Condition' to auto-price based on grade.
+      </div>
+
+      <!-- QR Code tracking info -->
+      <div class="info-box-qr">
+        Each part needs a QR code for tracking. QR codes are printed and attached to the part after removal. Workers scan these QR codes to track parts through dismantling, shelving, and sales.
+      </div>
+
+      <!-- Vehicle Header -->
+      <div class="inventory-header">
+        <div class="inventory-vehicle-info">
+          <div class="vehicle-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3.5-5.4A2 2 0 0012.8 4H11.2a2 2 0 00-1.7 1L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <div class="vehicle-details">
+            <h2>2019 Toyota Camry</h2>
+            <div class="vehicle-meta">
+              <span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16"/><path d="M17 4v16"/></svg>
+                ABC-123
+              </span>
+              <span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                VIN: JTDBR32E790...
+              </span>
+              <span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Bay C-04
+              </span>
+              <span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                2.5L 4-Cyl A25A-FKS
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="inventory-quick-actions">
+          <button class="btn btn-primary" onclick="selectAllKeep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Select All Keep
+          </button>
+          <button class="btn btn-secondary" onclick="bulkPriceByCondition()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            Bulk Price by Condition
+          </button>
+          <button class="btn-print-qr" onclick="alert('Printing QR codes for all kept parts...')">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print All QR Codes
+          </button>
+          <button class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import Price List
+          </button>
+          <button class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Condition Grade Legend -->
+      <div class="info-box-legend">
+        <strong>Condition Grades:</strong>&nbsp;
+        A = Near new, ready for sale &nbsp;|&nbsp; B = Used, fully functional &nbsp;|&nbsp; C = Worn, still usable &nbsp;|&nbsp; D = Damaged, parts only
+      </div>
+
+      <!-- Stats -->
+      <div class="inventory-stats" style="margin-top:12px">
+        <div class="inventory-stat-card">
+          <div class="inventory-stat-label">Total Parts</div>
+          <div class="inventory-stat-value" id="statTotal">14</div>
+        </div>
+        <div class="inventory-stat-card">
+          <div class="inventory-stat-label">Keep</div>
+          <div class="inventory-stat-value green" id="statKeep">12</div>
+        </div>
+        <div class="inventory-stat-card">
+          <div class="inventory-stat-label">Discard</div>
+          <div class="inventory-stat-value" style="color:var(--red)" id="statDiscard">2</div>
+        </div>
+        <div class="inventory-stat-card">
+          <div class="inventory-stat-label">Est. Value</div>
+          <div class="inventory-stat-value green" id="statValue">$3,755</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <label class="checkbox-all">
+              <input type="checkbox" id="checkAllRows" onchange="toggleAllRows(this.checked)">
+              Select All
+            </label>
+            <span style="color:var(--text-muted);font-size:0.82rem" id="selectedCount">0 selected</span>
+          </div>
+          <div class="table-toolbar-right">
+            <div class="search-box" style="width:200px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" placeholder="Filter parts..." id="tableSearch" oninput="filterTable(this.value)">
+            </div>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:40px"></th>
+                <th>Part Name</th>
+                <th>Part Number</th>
+                <th>OEM Number</th>
+                <th style="text-align:center">Keep / Discard</th>
+                <th style="text-align:center">Condition</th>
+                <th style="text-align:right">Price (AUD)</th>
+                <th style="text-align:center">QR Code</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              <!-- Generated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DRAWER ===== -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer(event)">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <div class="drawer-title" id="drawerTitle">Part Details</div>
+        <button class="drawer-close" onclick="closeDrawer()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <!-- Populated by JS -->
+      </div>
+      <div class="drawer-actions">
+        <button class="btn btn-primary flex-1" id="drawerAdvanceBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          Advance Stage
+        </button>
+        <button class="btn btn-secondary" id="drawerEditBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-danger" id="drawerDeleteBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ===== DATA =====
+const STAGES = ['Inventory', 'Marketing', 'Dismantling', 'Shelving', 'Sold', 'Closed'];
+const STAGE_KEYS = ['inventory', 'marketing', 'dismantling', 'shelving', 'sold', 'closed'];
+
+const partsData = [
+  // Inventory
+  { id: 'P-1001', name: 'Front Bumper Assembly', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'B', price: 385, stage: 'inventory', oem: '52119-06E10', partNum: 'TB-FBMP-19', notes: 'Minor scuffing on lower lip. Clear coat intact. All mounting tabs present.', tags: ['Body', 'Front'] },
+  { id: 'P-1002', name: 'Radiator', vehicle: '2017 Mazda 3', rego: 'XYZ-456', condition: 'A', price: 220, stage: 'inventory', oem: 'PE01-15-200', partNum: 'MZ-RAD-17', notes: 'No leaks, fins straight. Core support brackets good.', tags: ['Cooling'] },
+  { id: 'P-1003', name: 'Alternator', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'A', price: 195, stage: 'inventory', oem: '27060-0V110', partNum: 'TB-ALT-19', notes: 'Tested at 14.2V output. Bearings smooth.', tags: ['Electrical'] },
+  { id: 'P-1004', name: 'Left Headlight Assembly', vehicle: '2020 Hyundai i30', rego: 'DEF-789', condition: 'A', price: 450, stage: 'inventory', oem: '92101-G4100', partNum: 'HY-HLL-20', notes: 'LED type. No moisture, no cracks. All connectors good.', tags: ['Lighting', 'Front'] },
+  { id: 'P-1005', name: 'AC Compressor', vehicle: '2018 Ford Ranger', rego: 'GHI-321', condition: 'B', price: 340, stage: 'inventory', oem: 'EB3B-19D629-AB', partNum: 'FR-ACC-18', notes: 'Clutch engages cleanly. Requires pressure test before sale.', tags: ['HVAC'] },
+  { id: 'P-1006', name: 'Rear Tail Light RHS', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'A', price: 165, stage: 'inventory', oem: '81551-06720', partNum: 'TB-TLR-19', notes: 'No cracks, all LEDs functional.', tags: ['Lighting', 'Rear'] },
+
+  // Marketing
+  { id: 'P-1007', name: 'Transmission (Auto)', vehicle: '2016 Toyota Hilux', rego: 'JKL-654', condition: 'B', price: 1850, stage: 'marketing', oem: '35000-0KD80', partNum: 'TH-TRN-16', notes: 'A750F 5-speed. 142k km. Shifts cleanly through all gears. Listed on eBay + PartsTrader.', tags: ['Drivetrain'] },
+  { id: 'P-1008', name: 'Alloy Wheel Set (4)', vehicle: '2020 Hyundai i30', rego: 'DEF-789', condition: 'A', price: 680, stage: 'marketing', oem: '52910-G4200', partNum: 'HY-WHL-20', notes: '17" factory alloys. No curb rash. Tyres at 60% tread.', tags: ['Wheels'] },
+  { id: 'P-1009', name: 'Front Strut Assembly LHS', vehicle: '2017 Mazda 3', rego: 'XYZ-456', condition: 'B', price: 175, stage: 'marketing', oem: 'KD45-34-900A', partNum: 'MZ-STL-17', notes: 'No leaks. Spring seat ok. Top mount bearing good.', tags: ['Suspension', 'Front'] },
+
+  // Dismantling
+  { id: 'P-1010', name: 'Engine 2.8L Diesel', vehicle: '2018 Ford Ranger', rego: 'GHI-321', condition: 'B', price: 4200, stage: 'dismantling', oem: 'P5AT', partNum: 'FR-ENG-18', notes: 'Duratorq 2.8L turbo diesel. 98k km. Currently being pulled. Oil sample clean.', tags: ['Engine'] },
+  { id: 'P-1011', name: 'Dashboard Assembly', vehicle: '2016 Toyota Hilux', rego: 'JKL-654', condition: 'C', price: 280, stage: 'dismantling', oem: '55401-0K130', partNum: 'TH-DSH-16', notes: 'Sun damage on top surface. Passenger airbag deployed. Instrument cluster removed.', tags: ['Interior'] },
+  { id: 'P-1012', name: 'Power Steering Rack', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'A', price: 310, stage: 'dismantling', oem: '44200-06410', partNum: 'TB-PSR-19', notes: 'Electric power steering. No play. Being removed with subframe.', tags: ['Steering'] },
+
+  // Shelving
+  { id: 'P-1013', name: 'ECU / Engine Control Unit', vehicle: '2017 Mazda 3', rego: 'XYZ-456', condition: 'A', price: 420, stage: 'shelving', oem: 'PYFM-18-881B', partNum: 'MZ-ECU-17', notes: 'SkyActiv 2.0L ECU. Tested OK. Shelf A3-07.', tags: ['Electrical'] },
+  { id: 'P-1014', name: 'Starter Motor', vehicle: '2018 Ford Ranger', rego: 'GHI-321', condition: 'A', price: 185, stage: 'shelving', oem: 'EB3B-11000-AA', partNum: 'FR-STR-18', notes: 'Cranks strong. Solenoid click-tested. Shelf B1-14.', tags: ['Electrical'] },
+  { id: 'P-1015', name: 'Door Assembly Front RHS', vehicle: '2020 Hyundai i30', rego: 'DEF-789', condition: 'B', price: 395, stage: 'shelving', oem: '76004-G4100', partNum: 'HY-DFR-20', notes: 'Silver. Small dent near handle. Window motor and regulator included. Shelf D2-01.', tags: ['Body'] },
+  { id: 'P-1016', name: 'Fuel Pump Assembly', vehicle: '2016 Toyota Hilux', rego: 'JKL-654', condition: 'A', price: 245, stage: 'shelving', oem: '23220-0P090', partNum: 'TH-FPM-16', notes: 'In-tank pump. Tested flow rate OK. Shelf B2-09.', tags: ['Fuel System'] },
+  { id: 'P-1017', name: 'Instrument Cluster', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'A', price: 290, stage: 'shelving', oem: '83800-06U10', partNum: 'TB-ICL-19', notes: 'Digital display type. No dead pixels. 63,420 km showing. Shelf A1-02.', tags: ['Interior', 'Electrical'] },
+
+  // Sold
+  { id: 'P-1018', name: 'Turbocharger', vehicle: '2018 Ford Ranger', rego: 'GHI-321', condition: 'A', price: 980, stage: 'sold', oem: 'EB3Q-6K682-BA', partNum: 'FR-TRB-18', notes: 'Sold to ABC Mechanical, Smithfield. Invoice #4521. No shaft play, vanes move freely.', tags: ['Engine', 'Turbo'] },
+  { id: 'P-1019', name: 'Rear Bumper Assembly', vehicle: '2020 Hyundai i30', rego: 'DEF-789', condition: 'B', price: 295, stage: 'sold', oem: '86611-G4100', partNum: 'HY-RBM-20', notes: 'Sold via eBay. Shipped to QLD. Tracking: CR1234567AU.', tags: ['Body', 'Rear'] },
+  { id: 'P-1020', name: 'Bonnet / Hood', vehicle: '2017 Mazda 3', rego: 'XYZ-456', condition: 'C', price: 180, stage: 'sold', oem: 'BHN1-52-31X', partNum: 'MZ-BNT-17', notes: 'Sold to walk-in customer. Minor dent near latch. Discounted price.', tags: ['Body', 'Front'] },
+
+  // Closed
+  { id: 'P-1021', name: 'Catalytic Converter', vehicle: '2016 Toyota Hilux', rego: 'JKL-654', condition: 'D', price: 0, stage: 'closed', oem: '17150-0L060', partNum: 'TH-CAT-16', notes: 'Gutted/hollow. No precious metals remaining. Scrapped.', tags: ['Exhaust'] },
+  { id: 'P-1022', name: 'Windshield Glass', vehicle: '2019 Toyota Camry', rego: 'ABC-123', condition: 'D', price: 0, stage: 'closed', oem: '56101-06K11', partNum: 'TB-WND-19', notes: 'Cracked in removal. Disposed. No salvage value.', tags: ['Glass'] },
+  { id: 'P-1023', name: 'Left Mirror Assembly', vehicle: '2017 Mazda 3', rego: 'XYZ-456', condition: 'D', price: 0, stage: 'closed', oem: 'BHS1-69-18Z', partNum: 'MZ-MRL-17', notes: 'Mirror glass shattered, motor dead, housing cracked. Written off.', tags: ['Body', 'Exterior'] },
+];
+
+// Inventory table data (Toyota Camry parts)
+const inventoryParts = [
+  { name: 'Front Bumper Assembly', partNum: 'TB-FBMP-19', oem: '52119-06E10', keep: true, condition: 'B', price: 385, qrGenerated: true },
+  { name: 'Rear Bumper Assembly', partNum: 'TB-RBMP-19', oem: '52159-06E10', keep: true, condition: 'B', price: 295, qrGenerated: true },
+  { name: 'Alternator', partNum: 'TB-ALT-19', oem: '27060-0V110', keep: true, condition: 'A', price: 195, qrGenerated: true },
+  { name: 'Starter Motor', partNum: 'TB-STR-19', oem: '28100-0V070', keep: true, condition: 'A', price: 175, qrGenerated: false },
+  { name: 'Left Headlight Assembly', partNum: 'TB-HLL-19', oem: '81150-06C70', keep: true, condition: 'A', price: 420, qrGenerated: true },
+  { name: 'Right Headlight Assembly', partNum: 'TB-HLR-19', oem: '81110-06C70', keep: true, condition: 'A', price: 420, qrGenerated: true },
+  { name: 'Rear Tail Light LHS', partNum: 'TB-TLL-19', oem: '81561-06720', keep: true, condition: 'A', price: 165, qrGenerated: false },
+  { name: 'Rear Tail Light RHS', partNum: 'TB-TLR-19', oem: '81551-06720', keep: true, condition: 'A', price: 165, qrGenerated: true },
+  { name: 'Power Steering Rack', partNum: 'TB-PSR-19', oem: '44200-06410', keep: true, condition: 'A', price: 310, qrGenerated: true },
+  { name: 'AC Compressor', partNum: 'TB-ACC-19', oem: '88310-06420', keep: true, condition: 'B', price: 295, qrGenerated: false },
+  { name: 'Instrument Cluster', partNum: 'TB-ICL-19', oem: '83800-06U10', keep: true, condition: 'A', price: 290, qrGenerated: true },
+  { name: 'Radiator', partNum: 'TB-RAD-19', oem: '16400-0V130', keep: true, condition: 'B', price: 180, qrGenerated: false },
+  { name: 'Windshield Glass', partNum: 'TB-WND-19', oem: '56101-06K11', keep: false, condition: 'D', price: 0, qrGenerated: false },
+  { name: 'Front Door LHS', partNum: 'TB-DFL-19', oem: '67002-06260', keep: true, condition: 'C', price: 350, qrGenerated: true },
+];
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+// ===== KANBAN RENDERING =====
+// Stage descriptions and role indicators
+const STAGE_DESCRIPTIONS = {
+  inventory: 'Part identified and catalogued. Condition and price set.',
+  marketing: 'Part listed for sale on website or marketplace.',
+  dismantling: 'Part being removed from the vehicle by Yard Worker.',
+  shelving: 'Part removed and stored on a shelf with location code.',
+  sold: 'Part has been sold. Invoice generated.',
+  closed: 'Sale complete. Part dispatched to buyer.'
+};
+
+// QR notes for specific stages
+const STAGE_QR_NOTES = {
+  inventory: 'Each part gets a QR code when catalogued',
+  dismantling: 'Worker scans part QR to confirm removal',
+  shelving: 'Scan part QR \u2192 Scan shelf QR \u2192 Stored'
+};
+
+const QR_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>';
+
+const STAGE_ROLES = {
+  inventory: '\u{1F4BB} Parts Manager',
+  marketing: '\u{1F4BB} Parts Manager',
+  dismantling: '\u{1F4F1} Yard Worker',
+  shelving: '\u{1F4F1} Yard Worker',
+  sold: '\u{1F4BB} Parts Manager / Sales',
+  closed: '\u{1F4BB} Parts Manager'
+};
+
+function renderKanban(filter = '') {
+  const board = document.getElementById('kanbanBoard');
+  const lowerFilter = filter.toLowerCase();
+
+  board.innerHTML = STAGES.map((stage, i) => {
+    const key = STAGE_KEYS[i];
+    const stageParts = partsData.filter(p => {
+      const matchStage = p.stage === key;
+      if (!lowerFilter) return matchStage;
+      return matchStage && (
+        p.name.toLowerCase().includes(lowerFilter) ||
+        p.vehicle.toLowerCase().includes(lowerFilter) ||
+        p.id.toLowerCase().includes(lowerFilter)
+      );
+    });
+    const totalValue = stageParts.reduce((s, p) => s + p.price, 0);
+
+    const qrNote = STAGE_QR_NOTES[key] ? `
+          <div class="column-qr-note">
+            ${QR_ICON_SVG}
+            ${STAGE_QR_NOTES[key]}
+          </div>` : '';
+
+    return `
+      <div class="kanban-column stage-${key}">
+        <div class="column-header">
+          <div class="column-header-top">
+            <span class="column-title">${stage}</span>
+            <span class="column-count">${stageParts.length}</span>
+          </div>
+          <div class="column-value">$${totalValue.toLocaleString()}</div>
+          <div class="column-bar"></div>
+          <div class="info-box-stage">
+            <div class="stage-desc">${STAGE_DESCRIPTIONS[key]}</div>
+            <span class="stage-role">${STAGE_ROLES[key]}</span>
+          </div>
+          ${qrNote}
+        </div>
+        <div class="column-cards">
+          ${stageParts.map(p => {
+            const hasQR = key !== 'inventory';
+            const qrBadge = `<span class="part-card-qr" title="Part QR Code">${QR_ICON_SVG} QR</span>`;
+            return `
+            <div class="part-card" onclick="openDrawer('${p.id}')">
+              <div class="part-card-header">
+                <div class="part-card-name">${p.name}</div>
+                ${qrBadge}
+                <div class="condition-badge cond-${p.condition}" style="margin-left:4px">${p.condition}</div>
+              </div>
+              <div class="part-card-vehicle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3.5-5.4A2 2 0 0012.8 4H11.2a2 2 0 00-1.7 1L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                ${p.vehicle} &middot; ${p.rego}
+              </div>
+              <div class="part-card-footer">
+                <div class="part-card-price">${p.price > 0 ? '$' + p.price.toLocaleString() : 'N/A'}</div>
+                <div class="part-card-id">${p.id}</div>
+              </div>
+              ${p.tags.length ? `<div class="part-card-tags">${p.tags.map(t => `<span class="part-tag">${t}</span>`).join('')}</div>` : ''}
+            </div>
+          `}).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterKanban(value) {
+  renderKanban(value);
+}
+
+// ===== DRAWER =====
+function openDrawer(partId) {
+  const p = partsData.find(x => x.id === partId);
+  if (!p) return;
+
+  document.getElementById('drawerTitle').textContent = p.name;
+
+  const stageIdx = STAGE_KEYS.indexOf(p.stage);
+  const condColors = { A: 'var(--green)', B: 'var(--blue)', C: 'var(--orange)', D: 'var(--red)' };
+  const condLabels = { A: 'Excellent', B: 'Good', C: 'Fair', D: 'Poor' };
+
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="drawer-section">
+      <div class="drawer-section-title">Pipeline Stage</div>
+      <div class="drawer-stage-pipeline">
+        ${STAGES.map((s, i) => `<div class="drawer-stage-step ${i < stageIdx ? 'completed' : ''} ${i === stageIdx ? 'current' : ''}"></div>`).join('')}
+      </div>
+      <div class="drawer-stage-labels">
+        ${STAGES.map((s, i) => `<div class="drawer-stage-label ${i === stageIdx ? 'current' : ''}">${s.substring(0,4)}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="drawer-qr-section">
+      <div class="drawer-section-title">QR Code</div>
+      <div class="drawer-qr-box">
+        <div class="qr-placeholder">
+          <div class="qr-placeholder-inner">
+            <span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span><span class="w"></span>
+            <span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span><span class="w"></span><span></span>
+            <span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span>
+            <span class="w"></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span>
+            <span></span><span class="w"></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span><span class="w"></span>
+            <span></span><span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span>
+            <span></span><span class="w"></span><span></span><span class="w"></span><span></span><span></span><span class="w"></span><span></span>
+            <span class="w"></span><span></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="qr-details">
+          <div class="qr-detail-row"><span class="qr-label">Part #</span><span class="qr-value">${p.partNum}</span></div>
+          <div class="qr-detail-row"><span class="qr-label">OEM</span><span class="qr-value">${p.oem}</span></div>
+          <div class="qr-detail-row"><span class="qr-label">Condition</span><span class="qr-value" style="color:${condColors[p.condition]}">${p.condition} - ${condLabels[p.condition]}</span></div>
+          <div class="qr-detail-row"><span class="qr-label">Price</span><span class="qr-value" style="color:var(--green)">${p.price > 0 ? '$' + p.price.toLocaleString() : 'N/A'}</span></div>
+          <div class="qr-detail-row"><span class="qr-label">Vehicle</span><span class="qr-value">${p.vehicle}</span></div>
+          <div class="qr-detail-row"><span class="qr-label">Rego</span><span class="qr-value">${p.rego}</span></div>
+        </div>
+      </div>
+      <button class="btn-print-qr-drawer" onclick="alert('Printing QR for ${p.partNum}...')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print QR Label
+      </button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">Part Information</div>
+      <div class="drawer-info-grid">
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">Part ID</div>
+          <div class="drawer-info-value">${p.id}</div>
+        </div>
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">Condition</div>
+          <div class="drawer-info-value" style="color:${condColors[p.condition]}">${p.condition} - ${condLabels[p.condition]}</div>
+        </div>
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">Part Number</div>
+          <div class="drawer-info-value" style="font-family:'Space Mono',monospace;font-size:0.84rem">${p.partNum}</div>
+        </div>
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">OEM Number</div>
+          <div class="drawer-info-value" style="font-family:'Space Mono',monospace;font-size:0.84rem">${p.oem}</div>
+        </div>
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">Price</div>
+          <div class="drawer-info-value price">${p.price > 0 ? '$' + p.price.toLocaleString() : 'N/A'}</div>
+        </div>
+        <div class="drawer-info-item">
+          <div class="drawer-info-label">Stage</div>
+          <div class="drawer-info-value">${STAGES[stageIdx]}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">Source Vehicle</div>
+      <div class="drawer-info-grid" style="grid-template-columns:1fr">
+        <div class="drawer-info-item" style="display:flex;align-items:center;gap:12px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3.5-5.4A2 2 0 0012.8 4H11.2a2 2 0 00-1.7 1L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          <div>
+            <div class="drawer-info-value">${p.vehicle}</div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--text-muted);margin-top:2px">Rego: ${p.rego}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${p.tags.length ? `
+    <div class="drawer-section">
+      <div class="drawer-section-title">Categories</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${p.tags.map(t => `<span class="part-tag" style="font-size:0.74rem;padding:4px 10px">${t}</span>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">Notes</div>
+      <div class="drawer-notes">${p.notes}</div>
+    </div>
+  `;
+
+  // Update advance button text
+  const advBtn = document.getElementById('drawerAdvanceBtn');
+  if (stageIdx < STAGES.length - 1) {
+    advBtn.style.display = 'flex';
+    advBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      Move to ${STAGES[stageIdx + 1]}
+    `;
+    advBtn.onclick = () => {
+      p.stage = STAGE_KEYS[stageIdx + 1];
+      renderKanban(document.getElementById('kanbanSearch').value);
+      openDrawer(p.id);
+    };
+  } else {
+    advBtn.style.display = 'none';
+  }
+
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer(e) {
+  if (e && e.target !== document.getElementById('drawerOverlay')) return;
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+// ===== INVENTORY TABLE =====
+function renderInventoryTable(filter = '') {
+  const tbody = document.getElementById('inventoryTableBody');
+  const lowerFilter = filter.toLowerCase();
+  const filtered = inventoryParts.filter(p => {
+    if (!lowerFilter) return true;
+    return p.name.toLowerCase().includes(lowerFilter) ||
+           p.partNum.toLowerCase().includes(lowerFilter) ||
+           p.oem.toLowerCase().includes(lowerFilter);
+  });
+
+  tbody.innerHTML = filtered.map((p, i) => `
+    <tr data-idx="${i}">
+      <td><input type="checkbox" class="row-checkbox" data-row="${i}" onchange="updateSelectedCount()"></td>
+      <td class="td-part-name">${p.name}</td>
+      <td class="td-part-number">${p.partNum}</td>
+      <td class="td-oem">${p.oem}</td>
+      <td style="text-align:center">
+        <label class="toggle-switch">
+          <input type="checkbox" ${p.keep ? 'checked' : ''} onchange="toggleKeep(${i}, this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label ${p.keep ? 'keep' : 'discard'}" id="toggleLabel-${i}">${p.keep ? 'KEEP' : 'DISCARD'}</span>
+      </td>
+      <td style="text-align:center">
+        <select class="condition-select cond-${p.condition}" data-idx="${i}" onchange="changeCondition(${i}, this.value, this)">
+          <option value="A" ${p.condition === 'A' ? 'selected' : ''}>A</option>
+          <option value="B" ${p.condition === 'B' ? 'selected' : ''}>B</option>
+          <option value="C" ${p.condition === 'C' ? 'selected' : ''}>C</option>
+          <option value="D" ${p.condition === 'D' ? 'selected' : ''}>D</option>
+        </select>
+      </td>
+      <td style="text-align:right">
+        <input type="text" class="td-price-input" value="$${p.price}" data-idx="${i}" onchange="updatePrice(${i}, this.value)">
+      </td>
+      <td style="text-align:center">
+        <button class="qr-gen-btn ${p.qrGenerated ? 'generated' : ''}" onclick="toggleQR(${i}, this); event.stopPropagation();">${p.qrGenerated ? '\u2705 Generated' : 'Generate'}</button>
+      </td>
+    </tr>
+  `).join('');
+
+  updateStats();
+}
+
+function toggleKeep(idx, checked) {
+  inventoryParts[idx].keep = checked;
+  const label = document.getElementById(`toggleLabel-${idx}`);
+  if (label) {
+    label.textContent = checked ? 'KEEP' : 'DISCARD';
+    label.className = `toggle-label ${checked ? 'keep' : 'discard'}`;
+  }
+  updateStats();
+}
+
+function changeCondition(idx, value, el) {
+  inventoryParts[idx].condition = value;
+  el.className = `condition-select cond-${value}`;
+  updateStats();
+}
+
+function updatePrice(idx, value) {
+  const num = parseInt(value.replace(/[^0-9]/g, ''), 10) || 0;
+  inventoryParts[idx].price = num;
+  updateStats();
+}
+
+function updateStats() {
+  const total = inventoryParts.length;
+  const keepParts = inventoryParts.filter(p => p.keep);
+  const discardParts = inventoryParts.filter(p => !p.keep);
+  const totalValue = keepParts.reduce((s, p) => s + p.price, 0);
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statKeep').textContent = keepParts.length;
+  document.getElementById('statDiscard').textContent = discardParts.length;
+  document.getElementById('statValue').textContent = '$' + totalValue.toLocaleString();
+}
+
+function filterTable(value) {
+  renderInventoryTable(value);
+}
+
+function toggleAllRows(checked) {
+  document.querySelectorAll('.row-checkbox').forEach(cb => { cb.checked = checked; });
+  updateSelectedCount();
+}
+
+function updateSelectedCount() {
+  const count = document.querySelectorAll('.row-checkbox:checked').length;
+  document.getElementById('selectedCount').textContent = `${count} selected`;
+}
+
+function selectAllKeep() {
+  inventoryParts.forEach((p, i) => {
+    if (p.condition !== 'D') {
+      p.keep = true;
+    }
+  });
+  renderInventoryTable(document.getElementById('tableSearch').value);
+}
+
+function bulkPriceByCondition() {
+  const priceMap = { A: null, B: null, C: null, D: 0 };
+
+  const pA = prompt('Set default price for Condition A parts (AUD):', '400');
+  if (pA === null) return;
+  priceMap.A = parseInt(pA) || 0;
+
+  const pB = prompt('Set default price for Condition B parts (AUD):', '250');
+  if (pB === null) return;
+  priceMap.B = parseInt(pB) || 0;
+
+  const pC = prompt('Set default price for Condition C parts (AUD):', '120');
+  if (pC === null) return;
+  priceMap.C = parseInt(pC) || 0;
+
+  inventoryParts.forEach(p => {
+    if (p.keep && priceMap[p.condition] !== null) {
+      p.price = priceMap[p.condition];
+    }
+  });
+
+  renderInventoryTable(document.getElementById('tableSearch').value);
+}
+
+// ===== QR CODE TOGGLE =====
+function toggleQR(idx, btn) {
+  inventoryParts[idx].qrGenerated = !inventoryParts[idx].qrGenerated;
+  if (inventoryParts[idx].qrGenerated) {
+    btn.classList.add('generated');
+    btn.textContent = '\u2705 Generated';
+  } else {
+    btn.classList.remove('generated');
+    btn.textContent = 'Generate';
+  }
+}
+
+// ===== INIT =====
+renderKanban();
+renderInventoryTable();
+</script>
+</body>
+</html>

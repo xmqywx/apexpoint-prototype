@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Roles Overview - Universal Scan Entry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f1117;
+            --bg-secondary: #1a1d27;
+            --bg-card: #22252f;
+            --bg-elevated: #2a2e3a;
+            --border-color: #2f3340;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0b0;
+            --text-muted: #5f6577;
+
+            --blue: #4a90d9;
+            --blue-dim: rgba(74, 144, 217, 0.15);
+            --amber: #d9a84a;
+            --amber-dim: rgba(217, 168, 74, 0.15);
+            --green: #4abd7e;
+            --green-dim: rgba(74, 189, 126, 0.15);
+            --orange: #d98a4a;
+            --orange-dim: rgba(217, 138, 74, 0.15);
+            --silver: #c0c4cc;
+            --silver-dim: rgba(192, 196, 204, 0.15);
+            --teal: #4abfbf;
+            --teal-dim: rgba(74, 191, 191, 0.15);
+            --purple: #9b6ad9;
+            --purple-dim: rgba(155, 106, 217, 0.15);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 17, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-bar a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .top-bar a:hover {
+            color: var(--text-primary);
+        }
+
+        .top-bar .page-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .top-bar .separator {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 32px 80px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .section-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 64px 0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(79, 195, 247, 0.06);
+            border-left: 3px solid rgba(79, 195, 247, 0.3);
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* ============================= */
+        /* PHONE FRAME BASE STYLES       */
+        /* ============================= */
+        .phone-frame {
+            width: 375px;
+            height: 700px;
+            background: #000000;
+            border-radius: 44px;
+            padding: 12px;
+            position: relative;
+            flex-shrink: 0;
+            box-shadow:
+                0 0 0 2px #2a2a2a,
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 34px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #000000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-notch::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: #1a1a2e;
+            border-radius: 50%;
+        }
+
+        .phone-status-bar {
+            height: 48px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 24px 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        .phone-status-bar .time {
+            font-size: 13px;
+        }
+
+        .phone-status-bar .icons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .phone-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 20px 16px;
+        }
+
+        .phone-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .phone-bottom-nav {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-shrink: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 0.3px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 20px;
+        }
+
+        /* ============================= */
+        /* SECTION 1: UNIVERSAL SCAN     */
+        /* ============================= */
+        .scan-entry-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phone-universal .phone-screen {
+            background: #101318;
+        }
+
+        .phone-universal .phone-status-bar {
+            color: #8899aa;
+        }
+
+        .phone-universal .phone-bottom-nav {
+            background: #0c0e14;
+        }
+
+        .phone-universal .nav-item {
+            color: #4a5568;
+        }
+
+        .phone-universal .nav-item.active {
+            color: var(--text-primary);
+        }
+
+        .uni-app-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #5f6a7a;
+            margin-bottom: 14px;
+        }
+
+        .uni-greeting {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e8eaed;
+            margin-bottom: 2px;
+        }
+
+        .uni-role {
+            font-size: 12px;
+            color: #7a8599;
+            margin-bottom: 20px;
+        }
+
+        .uni-role span {
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        .qr-scanner-area {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .qr-scanner-area .qr-icon {
+            font-size: 56px;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .qr-scanner-area .qr-corners {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+        }
+
+        .qr-scanner-area .qr-corners.tl {
+            top: 14px;
+            left: 14px;
+            border-top: 3px solid rgba(255, 255, 255, 0.2);
+            border-left: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px 0 0 0;
+        }
+
+        .qr-scanner-area .qr-corners.tr {
+            top: 14px;
+            right: 14px;
+            border-top: 3px solid rgba(255, 255, 255, 0.2);
+            border-right: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0 4px 0 0;
+        }
+
+        .qr-scanner-area .qr-corners.bl {
+            bottom: 14px;
+            left: 14px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+            border-left: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0 0 0 4px;
+        }
+
+        .qr-scanner-area .qr-corners.br {
+            bottom: 14px;
+            right: 14px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+            border-right: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0 0 4px 0;
+        }
+
+        .qr-scanner-area .qr-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #d0d4dc;
+            margin-bottom: 4px;
+        }
+
+        .qr-scanner-area .qr-sub {
+            font-size: 12px;
+            color: #6a7588;
+        }
+
+        .recent-scans-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #5a6577;
+            margin-bottom: 10px;
+        }
+
+        .recent-scan-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .scan-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .scan-dot.green { background: var(--green); }
+        .scan-dot.purple { background: var(--purple); }
+
+        .recent-scan-item .scan-info {
+            flex: 1;
+        }
+
+        .recent-scan-item .scan-vehicle {
+            font-size: 13px;
+            font-weight: 600;
+            color: #d0d4dc;
+        }
+
+        .recent-scan-item .scan-dest {
+            font-size: 11px;
+            color: #6a7588;
+        }
+
+        .recent-scan-item .scan-time {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #5a6577;
+        }
+
+        .uni-today-stats {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #5a6577;
+            text-align: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .uni-today-stats span {
+            color: #8899aa;
+            font-weight: 700;
+        }
+
+        .scan-entry-description {
+            max-width: 640px;
+            text-align: center;
+            margin-top: 32px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================= */
+        /* SECTION 2: ROLE PHONES        */
+        /* ============================= */
+        .role-phones-scroll {
+            display: flex;
+            gap: 32px;
+            overflow-x: auto;
+            padding: 0 16px 24px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .role-phones-scroll.is-dragging {
+            cursor: grabbing;
+            scroll-behavior: auto;
+            scroll-snap-type: none;
+        }
+
+        .role-phones-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .role-phones-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 3px;
+        }
+
+        .role-phones-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .role-phone-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        .role-phone-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .role-phone-label .label-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Shared scan result styles */
+        .scan-result-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #5a6577;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scan-result-header .header-icon {
+            font-size: 14px;
+        }
+
+        .vehicle-info-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .vehicle-info-card .vic-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e0e4eb;
+            margin-bottom: 2px;
+        }
+
+        .vehicle-info-card .vic-rego {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            color: #7a8599;
+            margin-bottom: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .action-btn-disabled {
+            display: block;
+            width: 100%;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
+            color: #3a3f4d;
+            text-align: center;
+            margin-bottom: 8px;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            text-decoration-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .action-btn-secondary {
+            display: block;
+            width: 100%;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #8899aa;
+            text-align: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .role-note {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: #4a5060;
+            text-align: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            letter-spacing: 0.3px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 12px;
+        }
+
+        .detail-row .dr-label {
+            color: #5a6577;
+        }
+
+        .detail-row .dr-value {
+            color: #9aa0b0;
+            font-weight: 500;
+        }
+
+        /* Phone accent themes */
+        .phone-inspector .phone-screen { background: #15120d; }
+        .phone-inspector .phone-status-bar { color: var(--amber); }
+        .phone-inspector .phone-bottom-nav { background: #110f0a; }
+        .phone-inspector .nav-item { color: #4a5568; }
+        .phone-inspector .nav-item.active { color: var(--amber); }
+
+        .phone-depolluter .phone-screen { background: #0d1510; }
+        .phone-depolluter .phone-status-bar { color: var(--green); }
+        .phone-depolluter .phone-bottom-nav { background: #0a110c; }
+        .phone-depolluter .nav-item { color: #4a5568; }
+        .phone-depolluter .nav-item.active { color: var(--green); }
+
+        .phone-dismantler .phone-screen { background: #0d1320; }
+        .phone-dismantler .phone-status-bar { color: var(--blue); }
+        .phone-dismantler .phone-bottom-nav { background: #0a0f1a; }
+        .phone-dismantler .nav-item { color: #4a5568; }
+        .phone-dismantler .nav-item.active { color: var(--blue); }
+
+        .phone-shelver .phone-screen { background: #15110d; }
+        .phone-shelver .phone-status-bar { color: var(--orange); }
+        .phone-shelver .phone-bottom-nav { background: #110e0a; }
+        .phone-shelver .nav-item { color: #4a5568; }
+        .phone-shelver .nav-item.active { color: var(--orange); }
+
+        .phone-general .phone-screen { background: #111318; }
+        .phone-general .phone-status-bar { color: var(--silver); }
+        .phone-general .phone-bottom-nav { background: #0d0f14; }
+        .phone-general .nav-item { color: #4a5568; }
+        .phone-general .nav-item.active { color: var(--silver); }
+
+        /* ============================= */
+        /* SECTION 3: ROLE TABLE         */
+        /* ============================= */
+        .role-table-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .role-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .role-table thead th {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .role-table tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: top;
+        }
+
+        .role-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .role-table .role-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .role-table .role-name .td-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .role-table .role-desc {
+            color: var(--text-secondary);
+        }
+
+        .role-table .role-scan {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Scroll hint */
+        .scroll-hint {
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .scroll-hint span {
+            display: inline-block;
+            animation: scrollBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(6px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                padding: 24px 16px 60px;
+            }
+            .role-phones-scroll {
+                gap: 24px;
+                padding: 0 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="../index.html">&larr; Back</a>
+        <span class="separator">/</span>
+        <span class="page-title">App Roles Overview</span>
+    </div>
+
+    <div class="container">
+
+        <!-- ======================================= -->
+        <!-- SECTION 1: UNIVERSAL SCAN ENTRY         -->
+        <!-- ======================================= -->
+        <div class="section-header">
+            <div class="section-number">Section 1</div>
+            <h1>Universal Scan Entry</h1>
+            <p>Every worker opens the same app. One big scan button. The system figures out the rest.</p>
+        </div>
+
+        <div class="scan-entry-section">
+
+            <!-- Single Large Phone -->
+            <div class="phone-frame">
+                <div class="phone-screen phone-universal">
+                    <!-- Notch -->
+                    <div class="phone-notch"></div>
+
+                    <!-- Status Bar -->
+                    <div class="phone-status-bar">
+                        <span class="time">9:41</span>
+                        <span class="icons">
+                            <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                            <span>&#x1F50B;</span>
+                        </span>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="phone-content">
+                        <div class="uni-app-name">APEXPOINT</div>
+                        <div class="uni-greeting">Good morning, Jake</div>
+                        <div class="uni-role">Role: <span>Yard Worker</span></div>
+
+                        <!-- QR Scanner Area -->
+                        <div class="qr-scanner-area">
+                            <div class="qr-corners tl"></div>
+                            <div class="qr-corners tr"></div>
+                            <div class="qr-corners bl"></div>
+                            <div class="qr-corners br"></div>
+                            <span class="qr-icon">
+                                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="4" width="18" height="18" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+                                    <rect x="8" y="8" width="10" height="10" rx="1.5" fill="rgba(255,255,255,0.2)"/>
+                                    <rect x="34" y="4" width="18" height="18" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+                                    <rect x="38" y="8" width="10" height="10" rx="1.5" fill="rgba(255,255,255,0.2)"/>
+                                    <rect x="4" y="34" width="18" height="18" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" fill="none"/>
+                                    <rect x="8" y="38" width="10" height="10" rx="1.5" fill="rgba(255,255,255,0.2)"/>
+                                    <rect x="34" y="34" width="6" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                                    <rect x="44" y="34" width="6" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                                    <rect x="34" y="44" width="6" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                                    <rect x="44" y="44" width="6" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                                    <rect x="26" y="4" width="4" height="4" rx="1" fill="rgba(255,255,255,0.12)"/>
+                                    <rect x="26" y="14" width="4" height="4" rx="1" fill="rgba(255,255,255,0.12)"/>
+                                    <rect x="4" y="26" width="4" height="4" rx="1" fill="rgba(255,255,255,0.12)"/>
+                                    <rect x="14" y="26" width="4" height="4" rx="1" fill="rgba(255,255,255,0.12)"/>
+                                    <rect x="26" y="26" width="4" height="4" rx="1" fill="rgba(255,255,255,0.18)"/>
+                                </svg>
+                            </span>
+                            <div class="qr-title">Scan Any QR Code</div>
+                            <div class="qr-sub">Tap to scan a vehicle or part tag</div>
+                        </div>
+
+                        <!-- Recent Scans -->
+                        <div class="recent-scans-title">Recent Scans</div>
+
+                        <div class="recent-scan-item">
+                            <div class="scan-dot green"></div>
+                            <div class="scan-info">
+                                <div class="scan-vehicle">Camry ABC-123</div>
+                                <div class="scan-dest">Parts</div>
+                            </div>
+                            <div class="scan-time">14:02</div>
+                        </div>
+
+                        <div class="recent-scan-item">
+                            <div class="scan-dot purple"></div>
+                            <div class="scan-info">
+                                <div class="scan-vehicle">Civic DEF-456</div>
+                                <div class="scan-dest">Overseas</div>
+                            </div>
+                            <div class="scan-time">13:45</div>
+                        </div>
+
+                        <!-- Today Stats -->
+                        <div class="uni-today-stats">
+                            Today: <span>12</span> scans | <span>8</span> completed
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav -->
+                    <div class="phone-bottom-nav">
+                        <div class="nav-item active">
+                            <span class="nav-icon">&#x1F3E0;</span>
+                            <span>Home</span>
+                        </div>
+                        <div class="nav-item" style="opacity: 1; color: var(--text-primary);">
+                            <span class="nav-icon">&#x1F4F7;</span>
+                            <span>Scan</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">&#x1F4CB;</span>
+                            <span>Tasks</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">&#x1F464;</span>
+                            <span>Me</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description below phone -->
+            <div class="scan-entry-description">
+                Every worker has the same app with a large scan button front and center. Scan any vehicle or part QR code &mdash; the system automatically shows you what you can do based on your role and the item's current status.
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ======================================= -->
+        <!-- SECTION 2: WHAT HAPPENS AFTER SCANNING  -->
+        <!-- ======================================= -->
+        <div class="section-header">
+            <div class="section-number">Section 2</div>
+            <h2>What Happens After Scanning</h2>
+            <p>The same vehicle, scanned by five different roles. Each worker sees only the actions they are allowed to perform.</p>
+        </div>
+
+        <div class="scroll-hint">
+            Scroll to see all roles <span>&rarr;</span>
+        </div>
+
+        <div class="role-phones-scroll">
+
+            <!-- ======================== -->
+            <!-- PHONE 1: INSPECTOR       -->
+            <!-- ======================== -->
+            <div class="role-phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen phone-inspector">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <span class="time">9:41</span>
+                            <span class="icons">
+                                <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                                <span>&#x1F50B;</span>
+                            </span>
+                        </div>
+                        <div class="phone-content">
+                            <!-- Scan result header -->
+                            <div class="scan-result-header">
+                                <span class="header-icon">&#x2714;</span>
+                                Vehicle scanned
+                            </div>
+
+                            <!-- Vehicle info -->
+                            <div class="vehicle-info-card">
+                                <div class="vic-name">2015 Toyota Camry</div>
+                                <div class="vic-rego">ABC-123 &bull; Bay A-4</div>
+                                <div class="status-badge" style="background: var(--amber-dim); color: var(--amber);">
+                                    Awaiting Inspection
+                                </div>
+                            </div>
+
+                            <!-- Details -->
+                            <div style="padding: 0 2px; margin-bottom: 16px;">
+                                <div class="detail-row">
+                                    <span class="dr-label">Arrived</span>
+                                    <span class="dr-value">27 Feb 2026, 08:15</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Destination</span>
+                                    <span class="dr-value" style="color: var(--green);">Parts</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Colour</span>
+                                    <span class="dr-value">Silver</span>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <button class="action-btn" style="background: var(--amber); color: #1a1400;">
+                                Start Inspection
+                            </button>
+
+                            <div class="action-btn-disabled">Depollute</div>
+                            <div class="action-btn-disabled">Dismantle Parts</div>
+
+                            <div class="role-note">You can only perform inspections</div>
+                        </div>
+
+                        <div class="phone-bottom-nav">
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F3E0;</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="nav-item active">
+                                <span class="nav-icon">&#x1F4F7;</span>
+                                <span>Scan</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F4CB;</span>
+                                <span>Tasks</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F464;</span>
+                                <span>Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-phone-label">
+                    <span class="label-dot" style="background: var(--amber);"></span>
+                    Inspector
+                </div>
+            </div>
+
+            <!-- ======================== -->
+            <!-- PHONE 2: DEPOLLUTER      -->
+            <!-- ======================== -->
+            <div class="role-phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen phone-depolluter">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <span class="time">9:41</span>
+                            <span class="icons">
+                                <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                                <span>&#x1F50B;</span>
+                            </span>
+                        </div>
+                        <div class="phone-content">
+                            <div class="scan-result-header">
+                                <span class="header-icon">&#x2714;</span>
+                                Vehicle scanned
+                            </div>
+
+                            <div class="vehicle-info-card">
+                                <div class="vic-name">2015 Toyota Camry</div>
+                                <div class="vic-rego">ABC-123 &bull; Bay A-4</div>
+                                <div class="status-badge" style="background: var(--green-dim); color: var(--green);">
+                                    Ready for Depollute
+                                </div>
+                            </div>
+
+                            <div style="padding: 0 2px; margin-bottom: 16px;">
+                                <div class="detail-row">
+                                    <span class="dr-label">Inspected</span>
+                                    <span class="dr-value">27 Feb 2026, 09:30</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Destination</span>
+                                    <span class="dr-value" style="color: var(--green);">Parts</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Fluids</span>
+                                    <span class="dr-value" style="color: #d94a4a;">Not drained</span>
+                                </div>
+                            </div>
+
+                            <div class="action-btn-disabled" style="text-decoration: none; color: #3a5040; border-color: rgba(74,189,126,0.1);">
+                                &#x2713; Inspect (Done)
+                            </div>
+
+                            <button class="action-btn" style="background: var(--green); color: #0a1a10;">
+                                Start Depollute
+                            </button>
+
+                            <div class="action-btn-disabled">Dismantle Parts</div>
+
+                            <div class="role-note">You can only perform depollution</div>
+                        </div>
+
+                        <div class="phone-bottom-nav">
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F3E0;</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="nav-item active">
+                                <span class="nav-icon">&#x1F4F7;</span>
+                                <span>Scan</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F4CB;</span>
+                                <span>Tasks</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F464;</span>
+                                <span>Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-phone-label">
+                    <span class="label-dot" style="background: var(--green);"></span>
+                    Depolluter
+                </div>
+            </div>
+
+            <!-- ======================== -->
+            <!-- PHONE 3: DISMANTLER      -->
+            <!-- ======================== -->
+            <div class="role-phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen phone-dismantler">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <span class="time">9:41</span>
+                            <span class="icons">
+                                <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                                <span>&#x1F50B;</span>
+                            </span>
+                        </div>
+                        <div class="phone-content">
+                            <div class="scan-result-header">
+                                <span class="header-icon">&#x2714;</span>
+                                Part scanned
+                            </div>
+
+                            <!-- Part info card -->
+                            <div class="vehicle-info-card">
+                                <div class="vic-name">Front Bumper</div>
+                                <div class="vic-rego">From: 2015 Toyota Camry &bull; ABC-123</div>
+                                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                                    <div class="status-badge" style="background: var(--blue-dim); color: var(--blue);">
+                                        Cond: B
+                                    </div>
+                                    <div class="status-badge" style="background: rgba(255,255,255,0.06); color: #8899aa;">
+                                        $120
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding: 0 2px; margin-bottom: 16px;">
+                                <div class="detail-row">
+                                    <span class="dr-label">Vehicle</span>
+                                    <span class="dr-value">Camry ABC-123, Bay A-4</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Shelf</span>
+                                    <span class="dr-value" style="color: #5a6577;">Unassigned</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Weight</span>
+                                    <span class="dr-value">4.2 kg</span>
+                                </div>
+                            </div>
+
+                            <button class="action-btn" style="background: var(--blue); color: #0a1020;">
+                                Confirm Removal
+                            </button>
+
+                            <button class="action-btn-secondary">
+                                Take Photo
+                            </button>
+
+                            <div class="role-note">You handle part removal and confirmation</div>
+                        </div>
+
+                        <div class="phone-bottom-nav">
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F3E0;</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="nav-item active">
+                                <span class="nav-icon">&#x1F4F7;</span>
+                                <span>Scan</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F4CB;</span>
+                                <span>Tasks</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F464;</span>
+                                <span>Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-phone-label">
+                    <span class="label-dot" style="background: var(--blue);"></span>
+                    Dismantler
+                </div>
+            </div>
+
+            <!-- ======================== -->
+            <!-- PHONE 4: SHELVER         -->
+            <!-- ======================== -->
+            <div class="role-phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen phone-shelver">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <span class="time">9:41</span>
+                            <span class="icons">
+                                <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                                <span>&#x1F50B;</span>
+                            </span>
+                        </div>
+                        <div class="phone-content">
+                            <div class="scan-result-header">
+                                <span class="header-icon">&#x2714;</span>
+                                Part scanned
+                            </div>
+
+                            <div class="vehicle-info-card">
+                                <div class="vic-name">Alternator</div>
+                                <div class="vic-rego">From: 2012 Honda Accord &bull; GHJ-789</div>
+                                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                                    <div class="status-badge" style="background: var(--orange-dim); color: var(--orange);">
+                                        Cond: A
+                                    </div>
+                                    <div class="status-badge" style="background: rgba(255,255,255,0.06); color: #8899aa;">
+                                        $350
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding: 0 2px; margin-bottom: 16px;">
+                                <div class="detail-row">
+                                    <span class="dr-label">Current Location</span>
+                                    <span class="dr-value" style="color: #d94a4a;">Unassigned</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Removed By</span>
+                                    <span class="dr-value">Steve M.</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Removed At</span>
+                                    <span class="dr-value">27 Feb, 10:20</span>
+                                </div>
+                            </div>
+
+                            <button class="action-btn" style="background: var(--orange); color: #1a1000;">
+                                Assign to Shelf
+                            </button>
+
+                            <div style="background: rgba(217,138,74,0.08); border: 1px dashed rgba(217,138,74,0.25); border-radius: 12px; padding: 14px; text-align: center; margin-top: 4px;">
+                                <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #8a7050; margin-bottom: 6px;">
+                                    Next Step
+                                </div>
+                                <div style="font-size: 13px; color: var(--orange); font-weight: 600;">
+                                    Scan Shelf QR Code
+                                </div>
+                                <div style="font-size: 11px; color: #6a5a44; margin-top: 2px;">
+                                    Place part on shelf, then scan the shelf tag
+                                </div>
+                            </div>
+
+                            <div class="role-note">You handle part storage and shelving</div>
+                        </div>
+
+                        <div class="phone-bottom-nav">
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F3E0;</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="nav-item active">
+                                <span class="nav-icon">&#x1F4F7;</span>
+                                <span>Scan</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F4CB;</span>
+                                <span>Tasks</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F464;</span>
+                                <span>Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-phone-label">
+                    <span class="label-dot" style="background: var(--orange);"></span>
+                    Shelver / Warehouse
+                </div>
+            </div>
+
+            <!-- ======================== -->
+            <!-- PHONE 5: GENERAL WORKER  -->
+            <!-- ======================== -->
+            <div class="role-phone-wrapper">
+                <div class="phone-frame">
+                    <div class="phone-screen phone-general">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <span class="time">9:41</span>
+                            <span class="icons">
+                                <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+                                <span>&#x1F50B;</span>
+                            </span>
+                        </div>
+                        <div class="phone-content">
+                            <div class="scan-result-header">
+                                <span class="header-icon">&#x2714;</span>
+                                Vehicle scanned
+                            </div>
+
+                            <div class="vehicle-info-card">
+                                <div class="vic-name">2015 Toyota Camry</div>
+                                <div class="vic-rego">ABC-123 &bull; Bay A-4</div>
+                                <div class="status-badge" style="background: var(--silver-dim); color: var(--silver);">
+                                    Inspected
+                                </div>
+                            </div>
+
+                            <div style="padding: 0 2px; margin-bottom: 16px;">
+                                <div class="detail-row">
+                                    <span class="dr-label">Arrived</span>
+                                    <span class="dr-value">27 Feb 2026, 08:15</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Destination</span>
+                                    <span class="dr-value" style="color: var(--green);">Parts</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="dr-label">Colour</span>
+                                    <span class="dr-value">Silver</span>
+                                </div>
+                            </div>
+
+                            <button class="action-btn" style="background: rgba(192,196,204,0.15); color: var(--silver); border: 1px solid rgba(192,196,204,0.2);">
+                                Inspect
+                            </button>
+                            <button class="action-btn" style="background: rgba(192,196,204,0.15); color: var(--silver); border: 1px solid rgba(192,196,204,0.2);">
+                                Depollute
+                            </button>
+                            <button class="action-btn" style="background: rgba(192,196,204,0.15); color: var(--silver); border: 1px solid rgba(192,196,204,0.2);">
+                                Dismantle Parts
+                            </button>
+                            <button class="action-btn" style="background: rgba(192,196,204,0.15); color: var(--silver); border: 1px solid rgba(192,196,204,0.2);">
+                                View Details
+                            </button>
+
+                            <div class="role-note">Full access &mdash; you can perform any yard operation</div>
+                        </div>
+
+                        <div class="phone-bottom-nav">
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F3E0;</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="nav-item active">
+                                <span class="nav-icon">&#x1F4F7;</span>
+                                <span>Scan</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F4CB;</span>
+                                <span>Tasks</span>
+                            </div>
+                            <div class="nav-item">
+                                <span class="nav-icon">&#x1F464;</span>
+                                <span>Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="role-phone-label">
+                    <span class="label-dot" style="background: var(--silver);"></span>
+                    General Worker
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ======================================= -->
+        <!-- SECTION 3: ROLE SUMMARY TABLE           -->
+        <!-- ======================================= -->
+        <div class="section-header">
+            <div class="section-number">Section 3</div>
+            <h2>Role Summary</h2>
+            <p>Seven distinct roles, one unified app. Each role unlocks a different set of capabilities.</p>
+        </div>
+
+        <div class="role-table-wrapper">
+            <table class="role-table">
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>What They Do</th>
+                        <th>Scan Shows</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--blue);"></span>
+                                Driver
+                            </div>
+                        </td>
+                        <td class="role-desc">Picks up vehicles from customers and transports them to the yard</td>
+                        <td class="role-scan">Pickup details, customer info, navigation</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--amber);"></span>
+                                Inspector
+                            </div>
+                        </td>
+                        <td class="role-desc">Checks vehicle condition upon arrival, records damage and parts viability</td>
+                        <td class="role-scan">Inspection checklist, photo capture, condition form</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--green);"></span>
+                                Depolluter
+                            </div>
+                        </td>
+                        <td class="role-desc">Drains fluids, removes batteries, clears hazardous materials</td>
+                        <td class="role-scan">Depollute checklist, fluid levels, safety warnings</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--blue);"></span>
+                                Dismantler
+                            </div>
+                        </td>
+                        <td class="role-desc">Removes salvageable parts from vehicles, tags and photographs them</td>
+                        <td class="role-scan">Part removal list, confirmation buttons, photo capture</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--orange);"></span>
+                                Shelver
+                            </div>
+                        </td>
+                        <td class="role-desc">Stores removed parts on warehouse shelves, maintains inventory locations</td>
+                        <td class="role-scan">Shelf assignment, location picker, shelf QR scan</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--teal);"></span>
+                                Loader
+                            </div>
+                        </td>
+                        <td class="role-desc">Loads parts into shipping containers for overseas export</td>
+                        <td class="role-scan">Container management, loading progress, seal confirmation</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="role-name">
+                                <span class="td-dot" style="background: var(--silver);"></span>
+                                General Worker
+                            </div>
+                        </td>
+                        <td class="role-desc">Can perform any yard operation &mdash; inspect, depollute, dismantle, shelve, load</td>
+                        <td class="role-scan">All available actions for the scanned item</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 32px;">
+            <div class="info-box">
+                Roles can be combined. A small yard might have 2&ndash;3 General Workers who do everything. A large yard might have specialists for each stage. The system adapts to your team size &mdash; assign roles in the admin panel and each worker's app updates instantly.
+            </div>
+        </div>
+
+    </div>
+
+<script>
+(function() {
+  document.querySelectorAll('.role-phones-scroll').forEach(function(row) {
+    var isDown = false;
+    var startX;
+    var scrollLeft;
+
+    row.addEventListener('mousedown', function(e) {
+      isDown = true;
+      row.classList.add('is-dragging');
+      startX = e.pageX - row.offsetLeft;
+      scrollLeft = row.scrollLeft;
+    });
+
+    row.addEventListener('mouseleave', function() {
+      isDown = false;
+      row.classList.remove('is-dragging');
+    });
+
+    row.addEventListener('mouseup', function() {
+      isDown = false;
+      row.classList.remove('is-dragging');
+    });
+
+    row.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - row.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      row.scrollLeft = scrollLeft - walk;
+    });
+
+    // Mouse wheel horizontal scroll
+    row.addEventListener('wheel', function(e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        row.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  });
+})();
+</script>
+
+</body>
+</html>
